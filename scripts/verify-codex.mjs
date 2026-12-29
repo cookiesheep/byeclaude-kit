@@ -5,12 +5,15 @@ import { DatabaseSync } from 'node:sqlite'
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { branches, encode } from '../tests/protocol-samples.ts'
+import { registerSources } from './source-loader.mjs'
 import { resolveHomes } from '../packages/cli/dist/core/src/paths.js'
 import { CodexClient, codexVersion, resolveCodexBinary, usingClient, verifyVisible } from '../packages/cli/dist/core/src/codex-client.js'
 import { stateDatabases } from '../packages/cli/dist/core/src/codex-index.js'
 import { migrate, recoverSession, revert } from '../packages/cli/dist/core/src/migrate.js'
 
+const hooks = registerSources()
+const { branches, encode } = await import('../tests/protocol-samples.ts')
+hooks?.deregister()
 const exe = resolveCodexBinary()
 const cliVersion = codexVersion(exe)
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'bye-e2e-')))
@@ -107,12 +110,14 @@ try {
   writeFileSync(indexPath, existing)
   const lock = new DatabaseSync(dbFile())
   lock.exec('BEGIN IMMEDIATE')
-  const unlock = setTimeout(() => { lock.exec('ROLLBACK'); lock.close() }, 3500)
-  const second = await migrate(opts)
-  await new Promise(done => {
-    if (!lock.isOpen) done()
-    else { clearTimeout(unlock); lock.exec('ROLLBACK'); lock.close(); done() }
-  })
+  let held = true
+  function release() {
+    if (!held) return
+    held = false
+    try { lock.exec('ROLLBACK') } finally { lock.close() }
+  }
+  const unlock = setTimeout(release, 3500)
+  const second = await migrate(opts).finally(() => { clearTimeout(unlock); release() })
   assert.equal(second.verifiedSessions[0], id)
   const later = '{"id":"later","thread_name":"Future","updated_at":"2024-03-02T00:00:00Z"}\n'
   appendFileSync(indexPath, later)

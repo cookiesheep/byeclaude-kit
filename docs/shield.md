@@ -145,7 +145,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: cookiesheep/byeclaude-kit@v0.1.0-rc.1
+      - uses: cookiesheep/byeclaude-kit@v0.1.0-rc.2
         with:
           scope: packages/owned
           strict: 'false'
@@ -158,7 +158,7 @@ PR 从共同祖先比较到分支最新提交。推送比较前后提交，首�
 ## Agent Skill and rollback · 技能与回退
 
 ```sh
-npx skills add cookiesheep/byeclaude-kit@v0.1.0-rc.1 --skill byeclaude-kit
+npx skills add cookiesheep/byeclaude-kit@v0.1.0-rc.2 --skill byeclaude-kit
 ```
 
 Review [SKILL.md](../skills/byeclaude-kit/SKILL.md) and select your agent in the [Skills CLI](https://github.com/vercel-labs/skills). Install the toolkit CLI separately. Start a new agent session and ask “Use byeclaude-kit to audit this project and preview Shield for packages/owned. Show blockers and write nothing.”

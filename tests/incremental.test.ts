@@ -123,7 +123,10 @@ function action(event: string, payload: unknown, inputs: Record<string, string> 
     },
   })
   expect(proc.error).toBeUndefined()
-  expect(proc.stderr).toBe('')
+  // Only Node's documented loader notice is allowed. Unexpected diagnostics still fail.
+  const diagnostics = proc.stderr.replace(
+    /^\(node:\d+\) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\r?\n(?:\(Use .+? --trace-warnings \.\.\..+? where the warning was created\)\r?\n)?/, '')
+  expect(diagnostics).toBe('')
   expect(existsSync(join(root, 'executed'))).toBe(false)
   return { code: proc.status, log: proc.stdout, summary: readFileSync(summary, 'utf8'),
     values: Object.fromEntries(readFileSync(outputs, 'utf8').trim().split('\n').map(row => row.split('='))) }

@@ -225,7 +225,7 @@ it('offers guided steps in order, keeps previews inert and does not send optiona
   writeFileSync(join(project, 'CLAUDE.md'), marker)
   const preview = await run(['--interactive'], '2\ncodex\nno\nno\n')
   expect(preview.status, preview.out + preview.err).toBe(0)
-  expect(preview.out).toMatch(/MIGRATE[\s\S]+AUDIT[\s\S]+SHIELD[\s\S]+BREAKUP RECEIPT/)
+  expect(preview.out).toMatch(/MIGRATE[\s\S]+AUDIT[\s\S]+SHIELD[\s\S]+EXIT RECEIPT/)
   expect(preview.out).not.toContain(marker)
   expect(preview.out).toContain('No receipt generated')
   expect(readdirSync(project)).toEqual(['CLAUDE.md'])

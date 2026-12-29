@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 464" width="1200" height="464" fill="none" role="img">
+<title>ByeClaude Kit · Bye, Claude. Keep your work. Sessions to Codex or OpenCode. Configuration to Codex, Gemini CLI or Cursor.</title>
+
+ <rect width="1200" height="464" fill="#ff5425"/>
+ <defs><pattern id="sleeve-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+    <circle cx="1.75" cy="1.75" r="1.35" fill="#121211"/></pattern></defs><defs><pattern id="case-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+    <circle cx="1.75" cy="1.75" r="1.35" fill="#fff6df"/></pattern></defs>
+ <path d="M0 12L234 0 0 291ZM1200 83L1200 399L736 399Z" fill="url(#sleeve-hatch)" opacity=".43"/>
+ <g transform="translate(43 21)">
+   <path fill="#121211" d="M0 0H224V34H0Z"/><text x="11" y="25" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="23" font-weight="850" fill="#ff5425">BYECLAUDE KIT</text>
+   <path fill="#ff5425" d="M194 9l9 8-9 8h6l9-8-9-8zm12 16h11v3h-11z"/>
+ </g>
+ <text x="291" y="46" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="21" font-weight="850" fill="#121211">#DeClaude</text>
+ <path fill="#fff6df" d="M0 107L284 61L329 366L0 400Z"/>
+ <g transform="translate(28 118) scale(9.85)"><g transform="rotate(-8)">
+    <path fill="#ff5425" d="M9.6 0.7 12.3 0.3 12.9 7.9 16.7 1.2 19 2.6 15 9.1 21.7 5.9 23.1 8.3 15.8 11.7 23.9 12.8 23.3 15.7 16 14.3 21.6 19.1 19.2 21.4 14.1 15.8 15.3 22.9 12.5 23.6 11.3 16.1 8.1 23.1 5.2 21.7 8.7 15 2.3 18.9 0.8 16.1 8 12.9 0.2 12.4 0.4 9.1 7.9 10.2 2.3 5.2 4.4 3.1 10.1 8.5Z"/>
+    <g transform="translate(6.4 6.4) scale(.74)"><path d="M-0.4 3L2 2L3-1L4 0L12 9L22-1L21.4 1L23.7-.3L23 1.8L25 1L14.2 12L25.5 22L23 21.4L24 23L21.9 22.7L22.8 24.4L11.8 14.5L2.5 25.3L3 23.6L.3 24.7L1.1 22.8L-1.2 23.5L9.3 11.6L-1.3 1.9Z"
+      paint-order="stroke" fill="#121211" stroke="#fff6df" stroke-width="1.55" stroke-linejoin="round"/>
+    <path d="M-1 1l8 7M3-1l4 4M21.9 3.7l3-3.6M17 16l8.6 7.8M7 20l-6 6" stroke="#121211" stroke-width=".28"/>
+    <path d="M1.2 3.1l4.9 4.6M16.8 5.6L21.8 1M.8 23.6l5.3-5.4M21 20.2l3.7 3" stroke="#fff6df" stroke-width=".13"/>
+    <path d="M5.4 5.4L1 .8M19.8 20.8l2.4 2.4M3.1 21.6l2.6-2.9" stroke="#fff6df" stroke-width=".21"/></g>
+  </g></g>
+ <g transform="translate(61 321) rotate(4)">
+   <path fill="#121211" d="M0 0 3 2 2 4 -3 6 -3 8 1 10 4 12 1 14 -3 16 -2 18 2 20 3 22 0 24 -4 26 -1 28 3 30 3 32 -1 34 -4 36 0 38 212 38 208 36 211 34 215 32 215 30 211 28 208 26 212 24 215 22 214 20 210 18 209 16 213 14 216 12 213 10 209 8 209 6 214 4 215 2 212 0Z"/>
+   <text x="39" y="27" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="25" font-weight="850" fill="#fff6df">ANTHROPIC</text>
+ </g>
+ <g transform="translate(349 75) rotate(-3)">
+   <g transform="translate(0 0) scale(1.0706713780918728 0.95)" fill="#121211" fill-rule="evenodd"><path transform="translate(0)" d="M1 0H39Q66 0 66 23V27Q66 43 53 47Q68 50 68 68V74Q68 100 41 100H1ZM26 19V39H34Q41 39 41 30V27Q41 19 34 19ZM26 58V81H35Q43 81 43 72V67Q43 58 35 58Z"/><path transform="translate(72)" d="M-1 0H26L35 38L44 0H70L47 64V100H21V64Z"/><path transform="translate(144)" d="M1 0H66V22H27V38H62V60H27V78H66V100H1Z"/><path transform="translate(216)" d="M6 73H30V95L20 110H5L13 95H6Z"/></g>
+   <g transform="translate(272 19)">
+     <path d="M0 30L120 23 12 45ZM2 12L114-18L18-3ZM5 55L109 79L13 71Z" fill="#121211"/>
+   </g>
+   <g transform="translate(0 117) scale(0.9498997995991983 1.09)" fill="#121211" fill-rule="evenodd"><path transform="translate(0)" d="M67 42H41V28Q41 20 34 20Q27 20 27 29V72Q27 80 34 80Q41 80 41 72V57H67V70Q67 101 34 101Q1 101 1 70V30Q1-1 34-1Q67-1 67 30Z"/><path transform="translate(72)" d="M2 0H28V77H65V100H2Z"/><path transform="translate(144)" d="M-2 100L16 0H53L71 100H44L42 84H26L24 100ZM28 64H40L34 20Z"/><path transform="translate(216)" d="M1 0H27V71Q27 80 34 80Q41 80 41 71V0H67V70Q67 101 34 101Q1 101 1 70Z"/><path transform="translate(288)" d="M1 0H36Q67 0 67 30V70Q67 100 36 100H1ZM27 21V79H33Q41 79 41 69V31Q41 21 33 21Z"/><path transform="translate(360)" d="M1 0H66V22H27V38H62V60H27V78H66V100H1Z"/><path transform="translate(432)" d="M6 76H30V100H6Z"/></g>
+ </g>
+ <g transform="translate(337 328) rotate(-4)">
+  <path fill="#121211" d="M0 0 3 3 2 6 -3 8 -3 11 1 14 4 17 1 20 -3 22 -2 25 2 28 3 31 0 34 -4 36 -1 39 3 42 3 45 -1 48 -4 50 0 53 458 53 454 50 457 48 461 45 461 42 457 39 454 36 458 34 461 31 460 28 456 25 455 22 459 20 462 17 459 14 455 11 455 8 460 6 461 3 458 0Z"/>
+  <text transform="translate(229 40)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="39" letter-spacing="-.4" font-weight="900" stroke="#fff6df" stroke-width=".4" fill="#fff6df">KEEP YOUR WORK.</text>
+ </g>
+ <g transform="translate(1009 246) rotate(9)">
+    <path d="M-218-53h41m-58 23h60m-37 23h36" stroke="#121211" stroke-width="6"/>
+    <g>
+    <path d="M-58-77v-40q0-24 24-24h68q24 0 24 24v40" fill="none" stroke="#fff6df" stroke-width="28"/>
+    <path d="M-58-77v-40q0-24 24-24h68q24 0 24 24v40" fill="none" stroke="#121211" stroke-width="16"/>
+    <path d="M-142-88H142q19 0 19 19V65q0 25-22 25H-139q-22 0-22-24V-68q0-20 19-20Z" fill="#121211" stroke="#fff6df" stroke-width="9"/>
+    <g stroke="#fff6df" stroke-width="4" fill="none">
+      <path d="M-144-46q22 0 22-23H122q0 23 22 23V47q-22 0-22 24H-122q0-24-22-24Z"/>
+      <path d="M-149-73h7m284 0h7M-149 74h7m284 0h7"/>
+    </g>
+    <path d="M-144 42H144V49L123 68H-120L-144 48Z" fill="url(#case-hatch)"/>
+    <path d="M-99-88h28v17h-28zM71-88h28v17H71z" fill="#fff6df"/>
+    <path d="M-109 91v9h23v-9M85 91v9h23v-9" stroke="#fff6df" fill="#121211" stroke-width="5"/>
+    <g transform="translate(-55 -26) rotate(-6)" data-lane="SESSIONS">
+      <path fill="#fff6df" d="M-67.5-20h129l6 7v33H-67.5Z"/>
+      <text transform="translate(0 8)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="21" letter-spacing="-.4" font-weight="900" stroke="#121211" stroke-width=".4" fill="#121211">SESSIONS</text>
+    </g><g transform="translate(71 -32) rotate(7)" data-lane="SKILLS">
+      <path fill="#ffda38" d="M-47-20h88l6 7v33H-47Z"/>
+      <text transform="translate(0 8)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="21" letter-spacing="-.4" font-weight="900" stroke="#121211" stroke-width=".4" fill="#121211">SKILLS</text>
+    </g><g transform="translate(-81 29) rotate(7)" data-lane="MCP">
+      <path fill="#ff5425" d="M-40-20h74l6 7v33H-40Z"/>
+      <text transform="translate(0 8)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="21" letter-spacing="-.4" font-weight="900" stroke="#121211" stroke-width=".4" fill="#121211">MCP</text>
+    </g><g transform="translate(45 26) rotate(-5)" data-lane="MEMORY">
+      <path fill="#fff6df" d="M-72.5-20h139l6 7v33H-72.5Z"/>
+      <text transform="translate(0 8)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="21" letter-spacing="-.4" font-weight="900" stroke="#121211" stroke-width=".4" fill="#121211">MEMORY</text>
+    </g>
+  </g><g stroke-linejoin="round" transform="translate(0 -17)">
+    <path d="M28-148L92-273L230-244L80-111Z" fill="none" stroke="#fff6df" stroke-width="21"/>
+    <path d="M28-148L92-273L230-244L80-111Z" fill="#ff5425" stroke="#121211" stroke-width="7"/>
+    <path d="M30-150L102-251L69-186L157-234L78-156L148-186L78-115Z" fill="#121211"/>
+    <path d="M48-155L97-256L209-229L81-120Z" fill="url(#sleeve-hatch)"/>
+    <path d="M10-151L37-206L103-164L69-109Z" fill="#fff6df" stroke="#121211" stroke-width="8"/>
+    <path d="M22-152L41-190L93-160L66-117Z" fill="#121211"/>
+    <path d="M-63-126L-49-161L-13-184L35-179L68-148L54-104L39-91L-38-98Z"
+      fill="#fff6df" stroke="#121211" stroke-width="7"/>
+    <path d="M-41-123L-43-150L-21-171L-11-148L33-170L31-148L63-145L53-109L27-98L-27-115Z" fill="#121211"/>
+    <path d="M-52-129L-49-145Q-43-158-32-153L-27-147L-23-137L-28-107Q-34-96-43-100L-52-113Z
+      M-30-130L-24-151Q-16-164-5-155L0-144L-3-107Q-9-95-19-101L-28-111Z
+      M-4-130L0-149Q6-161 17-152L22-142L19-106Q13-94 3-100L-6-112Z
+      M20-128L23-145Q30-156 40-147L47-135L42-110Q36-99 26-103L19-115Z"
+      fill="#fff6df" stroke="#121211" stroke-width="5.7"/>
+    <path d="M-40-110l7-10-3 15-7-4zM-18-113l9-9-3 16-6-3zM5-111l10-9-4 15-7-2zM29-113l10-9-5 15-6-3z" fill="#121211"/>
+    <path d="M-4-175L-35-172L-62-151L-66-123Q-55-113-48-126L-42-142L-20-150L-8-149L14-157"
+      fill="#fff6df" stroke="#121211" stroke-width="6"/>
+    <path d="M-12-166L11-163L-15-156L-35-152Z" fill="#121211"/>
+  </g>
+ </g>
+ <path d="M0 404L1200 391V464H0Z" fill="#121211"/>
+ <path stroke="#fff6df" stroke-width="1.5" d="M495 418v30" opacity=".65"/>
+ <text x="42" y="442" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="22" font-weight="850" fill="#ffda38">SESSIONS</text><text x="177" y="442" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="24" font-weight="850" fill="#fff6df">Codex / OpenCode</text>
+ <text x="570" y="442" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="22" font-weight="850" fill="#ffda38">CONFIG</text><text x="698" y="442" font-family="ui-monospace,'Cascadia Mono','Liberation Mono',Consolas,monospace" font-size="24" font-weight="850" fill="#fff6df">Codex / Gemini CLI / Cursor</text>
+
+</svg>

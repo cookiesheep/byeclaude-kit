@@ -1,10 +1,10 @@
 {
   "name": "byeclaude-workspace",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.0-rc.2",
   "type": "module",
   "engines": {
-    "node": ">=24.14.0"
+    "node": "^22.13.0 || >=24.0.0"
   },
   "workspaces": [
     "packages/*",
@@ -20,18 +20,23 @@
     "test": "vitest run",
     "test:observatory": "node scripts/verify-observatory.mjs",
     "test:workerd": "npm exec --yes --package=wrangler@4.177.0 -- node scripts/verify-workerd.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run build && npm test && npm run test:observatory",
+    "verify": "npm run typecheck && npm run lint && npm run build && node scripts/brand-art.mjs --check && npm test && npm run test:observatory",
     "guard": "node scripts/scan-staged.mjs",
     "prepare": "node scripts/hooks.mjs",
     "guard:history": "node scripts/scan-staged.mjs --history",
+    "test:archive": "node scripts/verify-archive.mjs",
     "test:codex": "node scripts/verify-codex.mjs",
     "ci:codex": "node scripts/ci-codex.mjs",
     "preflight": "npm run build:cli && node scripts/preflight.mjs",
-    "example:receipt": "node scripts/receipt-example.mjs"
+    "example:receipt": "node scripts/receipt-example.mjs",
+    "art": "node scripts/brand-art.mjs && npm run example:receipt"
   },
   "devDependencies": {
     "@types/node": "24",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
+  },
+  "bin": {
+    "byeclaude-kit-rc": "scripts/try.mjs"
   }
 }

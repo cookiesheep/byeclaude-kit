@@ -65,7 +65,7 @@ export async function wizard(h: Homes, write: Write, input: NodeJS.ReadableStrea
         printShield(write, differences(h, applied))
       }
     }
-    write('\n04    BREAKUP RECEIPT    分手交割单')
+    write('\n04    EXIT RECEIPT    分手交割单')
     if (id || shieldId) {
       const receipt = await makeTicket(h, { id, 'shield-id': shieldId })
       if ('text' in receipt && receipt.text) write(receipt.text)

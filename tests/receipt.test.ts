@@ -27,6 +27,17 @@ it('uses only the five approved counts in every text and image format', () => {
   expect(receiptPng(extraFields).equals(receiptPng(synthetic))).toBe(true)
 })
 
+it('distinguishes a manual preview from locally committed counts in both printable formats', () => {
+  expect(receiptText(synthetic)).toContain('CONTEXT KEPT. ZERO LOCK-IN.')
+  const preview = receiptSvg(extraFields,'preview')
+  expect(preview).toContain('Manually entered counts')
+  expect(preview).toContain('CONTEXT KEPT. ZERO LOCK-IN.')
+  expect(preview.split('</desc>')[1] !== receiptSvg(synthetic).split('</desc>')[1]).toBe(true)
+  const png = receiptPng(extraFields,'preview')
+  expect(png.equals(receiptPng(synthetic,'preview'))).toBe(true)
+  expect(png.equals(receiptPng(synthetic))).toBe(false)
+})
+
 it('takes one snapshot for the accessible description and visible SVG paths', () => {
   let sessions = synthetic.sessions
   const changing = { ...synthetic, get sessions() { return sessions++ } }

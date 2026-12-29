@@ -52,7 +52,7 @@ main { flex: 1; padding-bottom: 62px; outline: none }
 .print-link div>span, .sort, .method h2, .stage-rail, .stage-rail span, #fields label, .good { display: flex; align-items: center }
 #nav { gap: clamp(40px,6vw,85px); min-height: 70px }
 .brand { font-size: 22px; font-weight: 700; letter-spacing: -.05em; gap: 10px }
-.brand img { margin-top: 2px }
+.brand img { flex: none }
 nav { gap: clamp(20px, 2.55vw, 42px); align-self: stretch }
 nav a {
   display: flex; align-items: center; position: relative; height: 100%;
@@ -75,13 +75,14 @@ nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; heig
 .actions { gap: 11px; flex-wrap: wrap; margin-top: 25px }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 550; color: var(--hot); text-transform: uppercase; letter-spacing: .135em }
 .eyebrow i { height: 2px; width: 22px; background: currentColor }
-.hero { position: relative; min-height: 284px; padding: 44px 0 38px; display: flex; align-items: center; isolation: isolate }
-.intro { width: 63% }
+.hero { position: relative; min-height: 302px; padding: 46px 0 44px; display: flex; align-items: center; isolation: isolate }
+.intro { width: 47% }
+.exit-line { color: #707477; margin-inline: 2px }
+.hero .lede { max-width: 490px }
 .intro h1 { margin-top: 11px; font-weight: 620; font-size: clamp(50px, 4.95vw, 71px); letter-spacing: -.055em; line-height: 1.06 }
 .lede { font-size: 17px; color: #aeaeb2; max-width: 585px; margin-top: 14px; text-wrap: pretty }
 .orbit {
-  height: 100%; width: 49%; position: absolute; top: 0; right: -1.6%; z-index: -1;
-  mask-image: radial-gradient(ellipse closest-side, black 66%, transparent 112%);
+  height: 100%; width: 52%; position: absolute; top: 0; right: 0; z-index: -1;
   animation: orbitIn .7s ease-out both;
 }
 @keyframes orbitIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
@@ -253,7 +254,7 @@ dialog form input { margin: 7px 0 18px; font-family: var(--mono); font-size: 15p
   .wrap { width: calc(100% - 72px) }
   .metric { padding: 20px }
   .hero { min-height: 266px; padding: 38px 0 }
-  .intro { width: 58% }
+  .intro { width: 48% }
   .lede { max-width: 435px }
   .dashboard { grid-template-columns: minmax(0,1.9fr) minmax(285px,1fr); gap: 16px }
   .head-row, .feed-row { padding-inline: 17px; gap: 8px; grid-template-columns: minmax(0,2fr) minmax(85px,.9fr) 66px 78px 15px }
@@ -303,10 +304,10 @@ dialog form input { margin: 7px 0 18px; font-family: var(--mono); font-size: 15p
   .hero h1 { font-size: clamp(35px,6.2vw,43px) }
   .hero .lede { font-size: 15px; line-height: 1.5; max-width: 360px }
   .eyebrow { font-size: 11px }
-  .intro { width: 67% }
-  .intro .actions { width: 145%; gap: 9px; margin-top: 20px }
+  .intro { width: 52% }
+  .intro .actions { width: 124%; gap: 9px; margin-top: 20px }
   .intro .button { font-size: 13px; padding: 0 12px; min-height: 39px; gap: 7px }
-  .orbit { width: 45%; height: auto; right: -2.5%; top: 16% }
+  .orbit { width: 47%; height: auto; top: 16% }
   .line-head { margin-top: 0 }
   .metrics { display: flex; flex-direction: column; gap: 0; border-radius: 10px; border: 1px solid var(--line); overflow: hidden }
   .metric { display: grid; gap: 8px; grid-template-columns: 1fr auto; align-items: center; padding: 16px; border-radius: 0; border: none }
@@ -342,16 +343,14 @@ dialog form input { margin: 7px 0 18px; font-family: var(--mono); font-size: 15p
   dialog { padding: 21px }
 }
 @media (max-width: 580px) {
-  .hero { padding-block: 27px 33px }
-  .intro { width: 100% }
-  .intro h1 { width: 64%; line-height: 1.04; font-size: clamp(36px,9vw,43px) }
-  .intro:lang(zh) h1 { font-size: clamp(31px,7.5vw,40px); margin-top: 20px }
-  .hero .lede { max-width: none; font-size: 14px; margin-top: 16px }
-  .intro .actions { width: 100%; margin-top: 17px }
+  .hero { display: grid; grid-template-columns: 1fr; gap: 0; padding-block: 27px 24px }
+  .intro { display: contents }
+  .intro h1 { margin-top: 12px; line-height: 1.07; font-size: clamp(32px,9.6vw,46px) }
+  .intro:lang(zh) h1 { font-size: clamp(35px,10.3vw,45px) }
+  .hero .lede { max-width: none; font-size: 14px; margin-top: 9px }
+  .intro .actions { order: 2; width: 100%; margin-top: 0 }
   .intro .button { font-size: 13px; min-height: 40px; flex: 1 }
-  .orbit { width: 57%; top: 22px; right: -8%; max-height: 126px }
-  .hero { overflow: clip; overflow-clip-margin: 12px }
-  .orbit:lang(zh) { top: 4px; width: 53% }
+  .orbit { position: static; order: 1; width: 100%; height: auto; max-height: 196px; margin: 14px auto 17px }
   .metric { padding: 15px }
   .small-title .icon { display: none }
   .head-row { display: none }
@@ -384,7 +383,7 @@ dialog form input { margin: 7px 0 18px; font-family: var(--mono); font-size: 15p
   .source-tag { font-size: 11px }
   nav { gap: 20px }
   .utilities .link svg { display: none }
-  .orbit { right: -7%; width: 52% }
+  .eyebrow { gap: 6px; font-size: 10px }
   .slip { right: -30px }
   .studio .actions { gap: 8px }
   .studio .button { font-size: 12px; padding: 0 9px }

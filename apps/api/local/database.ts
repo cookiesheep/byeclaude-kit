@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
+import type { DatabaseSync } from 'node:sqlite'
+import { openSQLite, rollbackSQLite } from '../../../packages/core/src/sqlite.js'
 import type { Database, QueryResult, SQLValue, Statement } from '../src/types.js'
 
 /** Small local adapter for tests and development. It never opens a Cloudflare connection. */
@@ -17,14 +18,15 @@ class LocalStatement implements Statement {
   async run() { return this.execute() }
 
   execute<T>(): QueryResult<T> {
-    const query = this.owner.prepare(this.sql)
-    if (query.columns().length) {
-      const rows = query.all(...this.values).map(row => ({ ...row }) as T)
-      const changes = /^\s*(?:INSERT|UPDATE|DELETE|REPLACE)\b/i.test(this.sql)
-        ? Number(this.owner.prepare('SELECT changes() AS n').get()?.n) : 0
-      return { results: rows, meta: { changes } }
-    }
-    return { results: [], meta: { changes: Number(query.run(...this.values).changes) } }
+    // all() runs writes once and returns [] without RETURNING, including on Node 22.13.
+    // changes() alone retains a previous write after a SELECT. Compare the connection's
+    // total before and after this synchronous statement, including writes inside a CTE.
+    const counts = this.owner.prepare('SELECT total_changes() AS total, changes() AS direct')
+    const before = counts.get()!.total
+    const rows = this.owner.prepare(this.sql).all(...this.values).map(row => ({ ...row }) as T)
+    const after = counts.get()!
+    const changes = after.total === before ? 0 : Number(after.direct)
+    return { results: rows, meta: { changes } }
   }
 }
 
@@ -32,9 +34,8 @@ export class LocalDatabase implements Database {
   private readonly db: DatabaseSync
 
   constructor(file = ':memory:', sqlDirectory = resolve('apps/api')) {
-    this.db = new DatabaseSync(file, { allowExtension: false, timeout: 3000 })
+    this.db = openSQLite(file, 3000)
     try {
-      this.db.exec('PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF')
       for (const name of ['schema.sql', 'repositories.sql']) {
         this.db.exec(readFileSync(resolve(sqlDirectory, name), 'utf8'))
       }
@@ -56,7 +57,7 @@ export class LocalDatabase implements Database {
       this.db.exec('COMMIT')
       return result
     } catch (error) {
-      if (this.db.isTransaction) this.db.exec('ROLLBACK')
+      rollbackSQLite(this.db)
       throw error
     }
   }

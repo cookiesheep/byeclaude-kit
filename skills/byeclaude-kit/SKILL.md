@@ -5,7 +5,7 @@ description: Safely move Claude Code sessions, rules, skills, MCP and memories t
 
 # ByeClaude Kit
 
-Use a trusted installation on Node 24.14 or newer. Check `byeclaude-kit --version` and `byeclaude-kit --help`. In a trusted source checkout after the user has built it, substitute `node packages/cli/dist/cli/src/main.js` for the executable. Do not run an unreviewed package or build hooks from the project being inspected.
+Use a trusted installation on Node 22.13+ LTS or Node 24+. Check `byeclaude-kit --version` and `byeclaude-kit --help`. In a trusted source checkout after the user has built it, substitute `node packages/cli/dist/cli/src/main.js` for the executable. Do not run an unreviewed package or build hooks from the project being inspected.
 
 ## Move a workspace
 

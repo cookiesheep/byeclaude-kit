@@ -8,6 +8,15 @@ export interface ReceiptCounts {
   coveredLines: number
 }
 
+// In the 24-unit mark the brush crosses the lower right of the burst.
+// An unprinted outline separates the two silhouettes in monochrome.
+export const exitMark: Point[][] = [
+  [[9.6,0.7],[12.3,0.3],[12.9,7.9],[16.7,1.2],[19,2.6],[15,9.1],[21.7,5.9],[23.1,8.3],[15.8,11.7],[23.9,12.8],[23.3,15.7],[16,14.3],[21.6,19.1],[19.2,21.4],[14.1,15.8],[15.3,22.9],[12.5,23.6],[11.3,16.1],[8.1,23.1],[5.2,21.7],[8.7,15],[2.3,18.9],[0.8,16.1],[8,12.9],[0.2,12.4],[0.4,9.1],[7.9,10.2],[2.3,5.2],[4.4,3.1],[10.1,8.5]],
+  [[9.1,10.9],[9.8,9.7],[10,10.2],[10.8,8.7],[16.8,14.1],[22.6,8.2],[22.2,9.4],[23.6,8.8],[23,10.2],[24,10],[18.7,16.3],[24,21.3],[22.9,21.2],[23.5,22.3],[22.1,22.1],[22.4,23.1],[16.2,18.4],[10.5,24],[10.8,22.7],[9.2,23.5],[9.9,22],[8.4,22.5],[13.9,16],[8.1,10.6]],
+]
+export const knockoutWidth = 1.8
+export const motto = 'CONTEXT KEPT. ZERO LOCK-IN.'
+
 const rows = [
   ['sessions', 'SESSIONS'],
   ['skills', 'SKILLS'],
@@ -35,12 +44,12 @@ export function receiptText(counts: ReceiptCounts): string {
   return [
     border,
     row('BYECLAUDE-KIT', 'LOCAL COPY'),
-    row('BREAKUP RECEIPT  /  分手交割单', '[OK]'),
+    row('EXIT RECEIPT  /  分手交割单', '[OK]'),
     border,
     ...totals(counts).map(({ label, value }, i) => row('0' + (i + 1) + '  ' + label, value)),
     border,
     row('COUNTS ONLY', 'NO IDENTIFIERS'),
-    row('THANK YOU FOR MOVING ON.', '||| | ||| ||'),
+    row(motto, '||| | ||| ||'),
     border,
   ].join('\n')
 }
@@ -52,8 +61,8 @@ export function shareCopy(counts: ReceiptCounts): Record<string, string> {
   const zh = sessions + ' 个会话、' + skills + ' 个技能、' + mcp + ' 个 MCP 服务、' +
     memory + ' 个记忆字符，许可头覆盖 ' + lines + ' 行代码。'
   return {
-    X: 'I kept the context. Here’s my local breakup receipt from byeclaude-kit.\n' + en + '\n#DeClaude',
-    小红书: '和 Claude 分手，记忆打包带走 🧾\n' + zh + '\n用 byeclaude-kit 本地生成，只晒数字。\n#开发工具 #DeClaude',
+    X: 'I switched tools and kept my context. Local exit receipt from byeclaude-kit.\n' + en + '\n#DeClaude',
+    小红书: '换掉 Claude，拿回我的工作记录 🧾\n' + zh + '\n用 byeclaude-kit 本地生成，只晒数字。\n#开发工具 #DeClaude',
     V2EX: '用 byeclaude-kit 搬了一次 Claude 工作区。我的本地交割单共计 ' + zh + '分享图只包含计数。',
     HN: 'My local Claude migration with byeclaude-kit\n' + en + '. This receipt contains aggregate counts only.',
   }
@@ -96,8 +105,9 @@ function sealPoint([x, y]: Point): Point {
 }
 
 // The same display list drives browser SVG previews and the offline PNG printer.
-export function receiptLayout(counts: ReceiptCounts): ReceiptPath[] {
-  return drawReceipt(totals(counts))
+export type ReceiptMode = 'checked' | 'preview'
+export function receiptLayout(counts: ReceiptCounts, mode: ReceiptMode = 'checked'): ReceiptPath[] {
+  return drawReceipt(totals(counts), mode === 'preview')
 }
 
 function drawReceipt(items: ReturnType<typeof totals>, preview = false): ReceiptPath[] {
@@ -127,16 +137,18 @@ function drawReceipt(items: ReturnType<typeof totals>, preview = false): Receipt
   add(shadow, 0, outline.map(([x, y]) => [x + 4, y + 8]))
   add(paper, 0, outline)
 
-  // The broken heart is a fixed mark, as is the decorative barcode below.
-  add(black, 0, [[80, 74], [90, 64], [98, 64], [103, 70], [96, 81], [104, 84], [100, 101], [80, 82]])
-  add(black, 0, [[111, 69], [116, 64], [124, 64], [134, 74], [134, 82], [108, 107],
-    [112, 82], [104, 79]])
+  for (const [i,shape] of exitMark.entries()) {
+    const points: Point[] = shape.map(([x,y]) => [77 + x*2.4, 57 + y*2.4])
+    if (i === 1) add(paper, knockoutWidth*2.4, [...points, points[0]!])
+    add(i === 0 ? orange : black, 0, points)
+  }
   lettering('BYECLAUDE-KIT', 151, 74, 235, 20, 3)
   rect(black, 522, 65, 158, 37)
   lettering('LOCAL COPY', 540, 77, 122, 13, 2, 3, paper)
   rect(black, 80, 121, 600, 4)
 
-  lettering('BREAKUP', 81, 156, 352, 68, 12.4, 4.2)
+  lettering('EXIT', 81, 156, 212, 68, 12.4, 4.2)
+  for (let x = 312; x <= 372; x += 30) add(black, 0, [[x + 40, 156], [x + 61, 156], [x + 21, 224], [x, 224]])
   lettering('RECEIPT', 81, 244, 352, 68, 12.4, 4.2)
   for (const [i, letter] of [...'分手交割单'].entries()) {
     for (const stroke of glyph(letter)) {
@@ -150,12 +162,14 @@ function drawReceipt(items: ReturnType<typeof totals>, preview = false): Receipt
     add(ink, width, points.map(sealPoint))
   stamp(6, circle(103))
   stamp(2, circle(94))
-  if (preview) stamp(4, star(0, -58, 18))
-  else stamp(8, [[-23, -58], [-6, -42], [25, -74]])
+  if (preview) {
+    stamp(6, [[-20,-72],[-7,-59],[-20,-46]])
+    stamp(6, [[3,-46],[22,-46]])
+  } else stamp(8, [[-23, -58], [-6, -42], [25, -74]])
   for (const side of [-1, 1]) stamp(0, star(54 * side, -49, 10))
   stamp(0, [[-115, -27], [115, -27], [115, 27], [-115, 27]])
-  lettering(preview ? 'PREVIEW' : 'CHECKED', -97, -15, 194, 30, 5, 3.6, paper, true)
-  lettering(preview ? 'MANUAL' : 'LOCALLY', -59, 43, 118, 17, 2.8, 3, orange, true)
+  lettering(preview ? 'PREVIEW' : 'EXIT OK', -97, -15, 194, 30, 5, 3.6, paper, true)
+  lettering(preview ? 'MANUAL' : 'LOCAL RUN', -59, 43, 118, 17, 2.8, 3, orange, true)
   stamp(3, [[-25, 74], [25, 74]])
   // Deterministic gaps in the ink, independent of account, machine and counts.
   for (let i = 0; i < 129; i++) {
@@ -192,7 +206,7 @@ function drawReceipt(items: ReturnType<typeof totals>, preview = false): Receipt
     if (i % 2 === 0) rect(black, x, 916, width, 64)
     x += width
   }
-  lettering('THANK YOU FOR MOVING ON.', 189, 1009, 382, 15, 2.3, 4.7)
+  lettering(motto, 165, 1009, 430, 15, 2.3, 4.7)
   return paths
 }
 
@@ -201,7 +215,7 @@ function pathData({ width, points }: ReceiptPath): string {
   return 'M' + coords.join(' ') + (width ? '' : 'Z')
 }
 
-export function receiptSvg(counts: ReceiptCounts, mode: 'checked' | 'preview' = 'checked'): string {
+export function receiptSvg(counts: ReceiptCounts, mode: ReceiptMode = 'checked'): string {
   const items = totals(counts)
   const description = (mode === 'preview' ? 'Preview · Manually entered counts · ' : '') + items.map(({ label, value }) => label + ' ' + value).join(' · ')
   const groups: string[] = []
@@ -218,6 +232,6 @@ export function receiptSvg(counts: ReceiptCounts, mode: 'checked' | 'preview' = 
   return '<svg xmlns="http://www.w3.org/2000/svg" role="img" width="' + cardWidth +
     '" height="' + cardHeight + '" viewBox="0 0 ' + cardWidth + ' ' + cardHeight +
     '" stroke-linejoin="round" stroke-linecap="round">' +
-    '<title>Breakup Receipt · 分手交割单</title><desc>' + description + '</desc>' +
+    '<title>Exit Receipt · 分手交割单</title><desc>' + motto + ' · ' + description + '</desc>' +
     groups.join('"/>') + '"/></svg>'
 }

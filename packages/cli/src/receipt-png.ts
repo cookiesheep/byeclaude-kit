@@ -1,5 +1,5 @@
 import { crc32, deflateSync } from 'node:zlib'
-import { cardHeight, cardWidth, inks, receiptLayout, type ReceiptCounts } from './receipt.js'
+import { cardHeight, cardWidth, inks, receiptLayout, type ReceiptCounts, type ReceiptMode } from './receipt.js'
 import type { Point } from './receipt-font.js'
 
 const width = cardWidth * 3
@@ -8,8 +8,8 @@ const height = cardHeight * 3
 const scale = 6
 const stride = width * 2
 
-function rasterize(counts: ReceiptCounts): Uint8Array {
-  const paths = receiptLayout(counts)
+function rasterize(counts: ReceiptCounts, mode: ReceiptMode): Uint8Array {
+  const paths = receiptLayout(counts, mode)
   const pixels = new Uint8Array(stride * height * 2)
 
   function span(color: number, y: number, left: number, right: number) {
@@ -99,13 +99,13 @@ function chunk(type: string, data: Buffer): Buffer {
 }
 
 /** Deterministic truecolor PNG. No timestamp, comment, EXIF or identifier chunks. */
-export function receiptPng(counts: ReceiptCounts): Buffer {
+export function receiptPng(counts: ReceiptCounts, mode: ReceiptMode = 'checked'): Buffer {
   const header = Buffer.alloc(13)
   header.writeUInt32BE(width, 0)
   header.writeUInt32BE(height, 4)
   header[8] = 8
   header[9] = 2
-  const compressed = deflateSync(scanlines(rasterize(counts)), { level: 7 })
+  const compressed = deflateSync(scanlines(rasterize(counts, mode)), { level: 7 })
   return Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk('IHDR', header),

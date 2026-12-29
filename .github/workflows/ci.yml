@@ -14,13 +14,14 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify / ${{ matrix.os }}
+    name: Verify / ${{ matrix.os }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['22.13.0', '24.19.0']
     env:
       CI: 'true'
       GIT_TERMINAL_PROMPT: '0'
@@ -34,7 +35,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.19.0'
+          node-version: ${{ matrix.node }}
           package-manager-cache: false
       - name: Scan the Git index
         run: node scripts/scan-staged.mjs --all
@@ -51,11 +52,14 @@ jobs:
         run: npm run test:codex
       - name: Audit npm pack and install both CLI names in isolated prefixes
         run: npm run preflight
+      - name: Try the tagged source layout through npm exec in a clean profile
+        run: npm run test:archive
       - name: Build a scratch image and verify its license through the CLI
         if: matrix.os == 'ubuntu-latest'
         run: node scripts/verify-oci.mjs --build
+      # Wrangler 4.177.0 needs Node >=22.19. Its host runtime is independent of the CLI.
       - name: Verify D1 in the local Cloudflare runtime
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.19.0'
         run: npm run test:workerd
       - name: Smoke test the local action on a trusted checkout with an empty delta
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

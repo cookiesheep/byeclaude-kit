@@ -1,6 +1,6 @@
 import type { Inventory, Repo } from '../../api/src/github.js'
 import { ago, date, escape, get, icon, number, request, t, validRepo } from './ui.js'
-import { orbitalMark } from './mark.js'
+import { exitPrint } from './mark.js'
 import { findRepository, install } from './evidence.js'
 
 export interface Summary {
@@ -113,10 +113,10 @@ export function dashboard() {
   let loading = false
   let sort = 'latest'
   let limit = 6
-  get('main').innerHTML = `<section class="hero">${orbitalMark()}
-    <div class="intro"><p class="eyebrow"><i></i> #DECLAUDE</p>
+  get('main').innerHTML = `<section class="hero">${exitPrint()}
+    <div class="intro"><p class="eyebrow"><i></i> #DECLAUDE <span class="exit-line">/</span> ZERO LOCK-IN</p>
     <h1>${t('Live Observatory','迁移观测站')}</h1>
-    <p class="lede">${t('Track the move away from Claude with open, checkable data.','追踪开发者离开 Claude 的迁移进展。每一类数字都有独立来源。')}</p>
+    <p class="lede">${t('Quit Claude. Keep your sessions, skills and tools.','告别 Claude，带走会话、技能和工具配置。')}</p>
     <div class="actions"><button class="button primary" id="install">${icon('terminal')}${t('Get the CLI','获取迁移工具')}</button>
     <button class="button" id="lookup">${icon('search',17)}${t('Check a repository','查询仓库')}</button></div></div></section>
     <section aria-label="${t('Current observations','观测指标')}">
@@ -128,7 +128,7 @@ export function dashboard() {
     </section>
     <div class="dashboard">
       <section class="panel wall">
-        <div class="panel-title"><div><h2>${t('Verified feed','最新核验')}</h2><p>${t('Public repositories with a verified MITNC-1.1 license.','通过 MITNC-1.1 正文核验的公开仓库。')}</p></div>
+        <div class="panel-title"><div><h2>${t('Verified feed','最新核验')}</h2><p>${t('Public repositories with a verified MITNC-1.1 license.','已核验 MITNC-1.1 许可正文。')}</p></div>
           <label class="sort">${icon('sort',15)}
             <select id="sort" aria-label="${t('Sort the latest results','排序最新结果')}">
               <option value="latest">${t('Newest','最新')}</option><option value="stars">${t('Stars','星标')}</option>
@@ -143,8 +143,8 @@ export function dashboard() {
       </section>
       <aside><section class="panel languages"><h2>${t('Top languages','主要语言')}</h2><div id="languages">${languages()}</div></section>
         <a class="print-link panel" href="/receipt">
-          <div class="slip" aria-hidden="true"><div>${logomark}<b>BYECLAUDE</b></div><strong>BREAKUP<br>RECEIPT</strong><i>✓</i><span></span></div>
-          <div><h2>${t('Breakup receipt','分手交割单')}</h2><p>${t('Make your own, privately.','在浏览器本地生成。')}</p>
+          <div class="slip" aria-hidden="true"><div>${logomark}<b>BYECLAUDE</b></div><strong>EXIT<br>RECEIPT</strong><i>✓</i><span></span></div>
+          <div><h2>${t('Exit receipt','分手交割单')}</h2><p>${t('Make your own, privately.','在浏览器本地生成。')}</p>
           <span>${t('Open studio','制作小票')} ${icon('arrow',16)}</span></div>
         </a></aside>
     </div>`

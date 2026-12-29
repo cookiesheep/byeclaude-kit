@@ -8,9 +8,9 @@ Run locally first. Hosting and reporting are optional. Each deployment owns its 
 
 ## 1 · Local checks / 本机验收
 
-Start at the repository root with Node.js 24.14+ and npm. The tests use temporary data. The optional `test:workerd` downloads pinned Wrangler 4.177.0 when needed and uses local D1. No Cloudflare account is required.
+Start at the repository root with Node.js 22.13+ LTS or 24+ and npm. The tests use temporary data. The optional `test:workerd` downloads pinned Wrangler 4.177.0 when needed and uses local D1. That tool requires Node 22.19 or newer. CI uses Node 24 for this step. No Cloudflare account is required.
 
-在仓库根目录使用 Node.js 24.14+ 和 npm。测试只用临时数据。可选的 `test:workerd` 会按需下载固定版 Wrangler 4.177.0，在本地 D1 验证，无需 Cloudflare 账号。
+在仓库根目录使用 Node.js 22.13+ LTS 或 24+，以及 npm。测试只用临时数据。可选的 `test:workerd` 会按需下载固定版 Wrangler 4.177.0，在本地 D1 验证，无需 Cloudflare 账号。该工具要求 Node 22.19 或更高版本，CI 使用 Node 24 完成此步骤。
 
 ```sh
 npm ci --ignore-scripts

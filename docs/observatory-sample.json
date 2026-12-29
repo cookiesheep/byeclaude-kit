@@ -1,0 +1,121 @@
+{
+  "asOf": "2026-12-29T09:40:30.669Z",
+  "lastScan": "2026-12-29T07:29:26.584Z",
+  "sessions": 0,
+  "skills": 0,
+  "blocks": 0,
+  "repositories": [
+    {
+      "repo": "IshanAsati/chengine",
+      "licensePath": "LICENSE.md",
+      "commit": "2543441fb3b758350236453b2dac4208fb1c57f6",
+      "language": "Python",
+      "stars": 0,
+      "verifiedAt": "2026-12-29T07:29:26.584Z"
+    },
+    {
+      "repo": "729-chazi/web-ai-local-mcp",
+      "licensePath": "LICENSE",
+      "commit": "cce3f3adbce1c16ac8468b037b7b93fd5bf6f307",
+      "language": "Python",
+      "stars": 63,
+      "verifiedAt": "2026-12-29T07:29:11.892Z"
+    },
+    {
+      "repo": "Xinhui-Luo/research-lets-go",
+      "licensePath": "LICENSE",
+      "commit": "c81faca0d6a4ba9b984f743dfe25b3983f021aa2",
+      "language": "Python",
+      "stars": 62,
+      "verifiedAt": "2026-12-29T07:29:11.892Z"
+    },
+    {
+      "repo": "stephenlzc/humanize-mba-text-skill",
+      "licensePath": "LICENSE",
+      "commit": "411a8916e240835b98f9fd779d32cf347f88dd2e",
+      "language": "Python",
+      "stars": 65,
+      "verifiedAt": "2026-12-29T07:29:08.824Z"
+    },
+    {
+      "repo": "PointCloudYC/Deep-Learning-On-Point-Clouds",
+      "licensePath": "LICENSE",
+      "commit": "b2f7881fee1e222d1d35a45501f74e7b42a3118c",
+      "language": null,
+      "stars": 63,
+      "verifiedAt": "2026-12-29T07:29:08.824Z"
+    },
+    {
+      "repo": "mikamikasuki/StreamingRUA",
+      "licensePath": "LICENSE",
+      "commit": "4bda6aea1770e719d51fe830c23d69348ef7bc39",
+      "language": "Python",
+      "stars": 87,
+      "verifiedAt": "2026-12-29T07:29:05.869Z"
+    },
+    {
+      "repo": "darshi1337/apogee",
+      "licensePath": "LICENSE",
+      "commit": "80d0a2b2759583daf0bb3e00e3dda726ccf95850",
+      "language": "JavaScript",
+      "stars": 162,
+      "verifiedAt": "2026-12-29T07:29:05.869Z"
+    },
+    {
+      "repo": "bifrost-proxy/bifrost",
+      "licensePath": "LICENSE",
+      "commit": "951b7125d9e52e3dfc9e18b88600687372e08095",
+      "language": "Rust",
+      "stars": 190,
+      "verifiedAt": "2026-12-29T07:29:02.874Z"
+    },
+    {
+      "repo": "biliup/biliup-app-new",
+      "licensePath": "LICENSE",
+      "commit": "6329f75cfaf69fed8ad8f458c3bd66018d6962f2",
+      "language": "Vue",
+      "stars": 226,
+      "verifiedAt": "2026-12-29T07:29:02.874Z"
+    },
+    {
+      "repo": "Nitjsefnie/Overflow",
+      "licensePath": "LICENSE",
+      "commit": "078b95935c52bbc1d88f1aed151eb8098d0ce22a",
+      "language": "TypeScript",
+      "stars": 231,
+      "verifiedAt": "2026-12-29T07:28:59.777Z"
+    },
+    {
+      "repo": "damianvtran/local-operator",
+      "licensePath": "LICENSE",
+      "commit": "a5e49e4e39765a5b76f756651fcb2a78175402ae",
+      "language": "Python",
+      "stars": 234,
+      "verifiedAt": "2026-12-29T07:28:59.777Z"
+    },
+    {
+      "repo": "AIDotNet/Octopus",
+      "licensePath": "LICENSE",
+      "commit": "ff5dbc2e124c848319d9eda36ae0b17f55f5775e",
+      "language": "C#",
+      "stars": 334,
+      "verifiedAt": "2026-12-29T07:28:55.672Z"
+    },
+    {
+      "repo": "FoxSensei001/LoveIwara",
+      "licensePath": "LICENSE",
+      "commit": "a3b5b2e22b5b0e424a3a92aed1a9d737dec8bf06",
+      "language": "Dart",
+      "stars": 1735,
+      "verifiedAt": "2026-12-29T07:28:55.672Z"
+    },
+    {
+      "repo": "425776024/nlpcda",
+      "licensePath": "LICENSE",
+      "commit": "d5cd8b4a3c47b92b910be7d8a5384a84be7473fc",
+      "language": "Python",
+      "stars": 1878,
+      "verifiedAt": "2026-12-29T07:28:22.910Z"
+    }
+  ]
+}

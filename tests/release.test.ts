@@ -17,7 +17,8 @@ it.each(files)('validates local links and parses every CLI example in %s without
   for (const [,target,image] of body.matchAll(/\]\(([^)\s]+)\)|<img [^>]*?src="([^"]+)"/g)) {
     const link = target ?? image
     if (!link || link.startsWith('#')) continue
-    const path = link.replace(/^https:\/\/github\.com\/cookiesheep\/byeclaude-kit\/blob\/main\//,'')
+    const path = link.replace('https://github.com/cookiesheep/byeclaude-kit/blob/v' + VERSION + '/','')
+      .replace('https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/v' + VERSION + '/','')
     if (/^https:\/\//.test(path) || /^http:\/\/127\.0\.0\.1:43103(?:\/|$)/.test(path)) continue
     expect(existsSync(resolve(dirname(file),path.split('#')[0]!)),path).toBe(true)
   }
@@ -41,10 +42,31 @@ it('keeps both quickstarts consistent with the package, receipt renderer and pin
   expect(pkg.version).toBe(VERSION)
   expect(new Set(Object.values(pkg.bin))).toEqual(new Set(['dist/cli/src/main.js']))
   expect(Object.keys(pkg.bin).sort()).toEqual(['byeclaude','byeclaude-kit'])
+  const runner = 'npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v' + VERSION
+  expect(read('apps/observatory/src/evidence.ts')).toContain(runner)
   for (const file of files.slice(0,2)) {
-    expect(read(file)).toContain('v' + VERSION + '-rc.1')
-    expect(read(file)).toContain('docs/receipt.svg')
+    const doc = read(file)
+    expect(doc).toContain(runner)
+    expect(doc).toContain('npx byeclaude-kit')
+    expect(doc).toContain('byeclaude migrate --dry-run\nbyeclaude migrate --apply\ncodex resume')
+    expect(doc).not.toMatch(/xiaohongshu|小红书/i)
+    expect(doc).toMatch(/--copy x\n.*--copy hn\n.*--copy v2ex/)
+    const first = doc.split('\n').slice(0,30).join('\n')
+    expect(first).toContain('docs/hero.svg')
+    expect(first).toContain('docs/receipt.svg')
+    expect(doc).toContain('docs/observatory-card.svg')
+    expect(doc).toContain('docs/observatory-sample.json')
   }
+})
+
+it('keeps the lowest tested Node release in the workspace, package and operating system matrix', () => {
+  const root = JSON.parse(read('package.json'))
+  expect(root.version).toBe(VERSION)
+  expect(root.engines.node).toBe('^22.13.0 || >=24.0.0')
+  expect(JSON.parse(read('packages/cli/package.json')).engines.node).toBe(root.engines.node)
+  const workflow = read('.github/workflows/ci.yml')
+  expect(workflow).toContain("node: ['22.13.0', '24.19.0']")
+  expect(workflow).toContain('os: [ubuntu-latest, windows-latest, macos-latest]')
 })
 
 it('rejects stale pack files, protected names, opaque bytes and embedded credentials', () => {

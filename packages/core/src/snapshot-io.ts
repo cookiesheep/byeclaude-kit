@@ -139,25 +139,44 @@ export function protect(path: string) {
   }
 }
 
+const readFlags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)
+
+// NTFS file IDs can exceed Number.MAX_SAFE_INTEGER. Some Windows builds of Node 22
+// also return dev=0 for a path while fstat exposes the real volume serial number.
+// Obtain that number from an independent handle without dropping the device check.
+function fileStat(path: string) {
+  const named = lstatSync(path, { bigint: true, throwIfNoEntry: false })
+  if (named?.isSymbolicLink()) throw Error('Refusing symbolic link or junction')
+  if (!windows || !named?.isFile() || named.dev !== 0n) return named
+  const fd = openSync(path, readFlags)
+  try {
+    const result = fstatSync(fd, { bigint: true })
+    if (!result.isFile() || named.ino !== result.ino || named.birthtimeNs !== result.birthtimeNs) {
+      throw new SnapshotConflict('File identity changed during volume lookup')
+    }
+    return result
+  } finally { closeSync(fd) }
+}
+
 export function readRegular(path: string) {
   if (!directories(dirname(path))) return null
-  const before = stat(path)
+  const before = fileStat(path)
   if (!before) return null
   if (!before.isFile()) throw Error('Refusing non-regular snapshot file')
-  const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+  const fd = openSync(path, readFlags)
   try {
-    const opened = fstatSync(fd)
+    const opened = fstatSync(fd, { bigint: true })
     if (!opened.isFile() || opened.ino !== before.ino || opened.dev !== before.dev) {
       throw new SnapshotConflict('File identity changed before opening')
     }
     const data = readFileSync(fd)
-    const end = fstatSync(fd)
-    const now = stat(path)
-    if (!now || end.ino !== now.ino || end.dev !== now.dev || opened.mtimeMs !== end.mtimeMs ||
-        data.byteLength !== end.size || now.size !== data.byteLength) {
+    const end = fstatSync(fd, { bigint: true })
+    const now = fileStat(path)
+    if (!now?.isFile() || end.ino !== now.ino || end.dev !== now.dev || opened.mtimeNs !== end.mtimeNs ||
+        BigInt(data.byteLength) !== end.size || now.size !== end.size) {
       throw new SnapshotConflict('File changed while reading')
     }
-    return { data, hash: digest(data), mode: end.mode & 0o777, links: end.nlink }
+    return { data, hash: digest(data), mode: Number(end.mode & 0o777n), links: Number(end.nlink) }
   } finally {
     closeSync(fd)
   }
@@ -210,12 +229,12 @@ function reserveAndPublish(temp: string, path: string) {
   const fd = openSync(path, 'wx', 0o600)
   // Windows blocks replacement while the destination's write handle is open.
   const reserved = (() => {
-    try { return fstatSync(fd) } finally { closeSync(fd) }
+    try { return fstatSync(fd, { bigint: true }) } finally { closeSync(fd) }
   })()
   const ours = () => {
-    const actual = stat(path)
+    const actual = fileStat(path)
     return actual?.isFile() && actual.ino === reserved.ino && actual.dev === reserved.dev &&
-      actual.size === 0 && actual.nlink === 1 && actual.birthtimeMs === reserved.birthtimeMs
+      actual.size === 0n && actual.nlink === 1n && actual.birthtimeNs === reserved.birthtimeNs
   }
   let installed = false
   try {

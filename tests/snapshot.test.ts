@@ -271,8 +271,8 @@ it('serializes competing processes during external validation and retries interr
 
 it('recovers the journal and stale process lock after a real child process exits mid-transaction', async () => {
   const program = [
-    "import {registerHooks} from 'node:module'",
-    "registerHooks({resolve(s,c,next){return next(s.startsWith('./snapshot-') ? s.replace('.js','.ts'):s,c)}})",
+    "import { registerSources } from './scripts/source-loader.mjs'",
+    'registerSources()',
     'const {applyChanges}=await import(process.argv[1])',
     'const [path,work,stateDir]=process.argv.slice(2)',
     "await applyChanges([{path,data:'child'}],{stateDir,roots:[work],afterWrite(ctx){ctx.saveMetadata({phase:1});process.exit(23)},rollback(){}})",

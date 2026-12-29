@@ -1,22 +1,9 @@
 import { appendFileSync, readFileSync } from 'node:fs'
-import { registerHooks } from 'node:module'
+import { registerSources } from './scripts/source-loader.mjs'
 
-// Resolve our own NodeNext imports back to committed TypeScript on Node 24.
-// No npm install, workspace module resolution, checkout scripts or build step.
-const packages = new URL('./packages/', import.meta.url).href
-const hooks = registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (context.parentURL?.startsWith(packages) && !specifier.startsWith('node:')) {
-      if (!specifier.startsWith('.') || !specifier.endsWith('.js')) throw Error('Unexpected toolkit import')
-      const target = new URL(specifier.slice(0, -3) + '.ts', context.parentURL)
-      if (!target.href.startsWith(packages)) throw Error('Unexpected toolkit path')
-      return nextResolve(target.href, context)
-    }
-    return nextResolve(specifier, context)
-  },
-})
+const hooks = registerSources()
 const { incrementalCheck, IncrementalError } = await import('./packages/shield/src/incremental.ts')
-hooks.deregister()
+hooks?.deregister()
 
 const env = process.env
 function inputs() {

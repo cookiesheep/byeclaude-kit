@@ -1,9 +1,10 @@
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
+import type { DatabaseSync, SQLInputValue } from 'node:sqlite'
 import { basename, join } from 'node:path'
 import { lstatSync, readdirSync, unlinkSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { digest, isObj } from '../../bridge/src/index.js'
 import { assertVersion, directories, localPath, mkdir, publish, readRegular, syncParent } from './snapshot-io.js'
+import { openSQLite, rollbackSQLite } from './sqlite.js'
 import type { SnapshotContext } from './snapshot.js'
 import type { Homes } from './paths.js'
 import type { Readback } from './codex-client.js'
@@ -47,9 +48,7 @@ function safeDatabase(path: string) {
 function open(path: string, readOnly = false) {
   safeDatabase(path)
   if (!lstatSync(path, { throwIfNoEntry: false })) throw Error('Missing Codex index')
-  const db = new DatabaseSync(path, { readOnly, timeout: 120, allowExtension: false })
-  db.exec('PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON')
-  return db
+  return openSQLite(path, 120, readOnly)
 }
 
 async function begin(db: DatabaseSync) {
@@ -192,7 +191,7 @@ export async function registerThreads(records: ThreadRecord[], homes: Homes, bla
       appendNames(nameIndex(homes), records, journal, save)
       db.exec('COMMIT')
     } catch (err) {
-      if (db.isTransaction) db.exec('ROLLBACK')
+      rollbackSQLite(db)
       throw err
     }
     journal.phase = 'ready'
@@ -236,10 +235,10 @@ export async function undoThreads(homes: Homes, ctx: SnapshotContext, apply: boo
     for (const entry of journal.entries) db.prepare('DELETE FROM threads WHERE id=?').run(entry.id)
     withoutNames(nameIndex(homes), journal, true)
     db.exec('COMMIT')
-  } finally {
-    if (db.isTransaction) db.exec('ROLLBACK')
-    db.close()
-  }
+  } catch (error) {
+    if (apply) rollbackSQLite(db)
+    throw error
+  } finally { db.close() }
   journal.phase = 'undone'
   saveJournal(ctx, journal)
 }

@@ -1,6 +1,6 @@
 {
   "name": "@byeclaude-kit/api",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.0-rc.2",
   "type": "module"
 }

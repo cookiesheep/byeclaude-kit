@@ -6,6 +6,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { trustedProgram } from './trusted-bin.js'
+import { VERSION } from './version.js'
 import { isObj, type Obj } from '../../bridge/src/normalize.js'
 import { digest, parseRecords } from '../../bridge/src/native.js'
 
@@ -73,7 +74,11 @@ export function codexVersion(binary: string) {
 }
 
 class RpcFailure extends Error {
-  constructor(public code: number, method: string) { super('Codex rejected ' + method + ' (' + code + ')') }
+  readonly code: number
+  constructor(code: number, method: string) {
+    super('Codex rejected ' + method + ' (' + code + ')')
+    this.code = code
+  }
 }
 
 type Pending = { resolve: (result: Obj) => void, reject: (err: Error) => void, method: string }
@@ -126,7 +131,7 @@ export class CodexClient {
   }
   async init() {
     const hello = await this.request('initialize', {
-      clientInfo: { name: 'byeclaude_kit', version: '0.1.0' }, capabilities: { experimentalApi: true },
+      clientInfo: { name: 'byeclaude_kit', version: VERSION }, capabilities: { experimentalApi: true },
     })
     this.send({ method: 'initialized', params: {} })
     return hello

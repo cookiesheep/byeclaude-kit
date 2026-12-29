@@ -19,7 +19,7 @@ export function studio() {
   get('main').innerHTML = crumb(t('Receipt studio','小票工作室')) + `<div class="studio">
     <section>
       <p class="eyebrow">${icon('receipt',16)} ${t('Receipt studio','小票工作室')}</p>
-      <h1>${t('Your breakup receipt','你的分手交割单')}</h1>
+      <h1>${t('Your exit receipt','你的分手交割单')}</h1>
       <p class="lede">${t('Turn your migration counts into a card. Manual previews carry a distinct stamp.',
         '用迁移数字制作分享卡片。手填预览会盖上独立的预览章。')}</p>
       <form id="fields" autocomplete="off">

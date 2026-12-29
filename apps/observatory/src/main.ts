@@ -12,7 +12,7 @@ if (forced === cn || forced === en) document.documentElement.lang = forced
 const section = current.startsWith('/repo/') ? '/' : current
 const links = [['/',t('Overview','概览')],['/receipt',t('Receipt studio','小票工作室')],['/method',t('Methodology','数据说明')]]
 get('skip').textContent = t('Skip to content','跳转到正文')
-get('nav').innerHTML = `<a class="brand" href="/"><img src="/mark.svg" alt="" width="31" height="26">ByeClaude</a>
+get('nav').innerHTML = `<a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">ByeClaude</a>
   <nav aria-label="${t('Main','主导航')}">${links.map(([href,label]) =>
     `<a href="${href}"${section === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   <div class="utilities">
@@ -28,7 +28,7 @@ get('translate').onclick = () => {
   } catch { url.searchParams.set('lang', next) }
   location.assign(url)
 }
-get('footer').innerHTML = `<span><img src="/mark.svg" width="19" height="16" alt=""> ByeClaude Kit</span>
+get('footer').innerHTML = `<span><img src="/mark.svg" width="20" height="20" alt=""> ByeClaude Kit</span>
   <div><a href="/v1/summary">${t('Public API','公开 API')} ${icon('external',14)}</a>
     <a href="${source}">${t('Source code','源码')} ${icon('external',14)}</a></div>`
 document.title = (section === '/' ? t('Live Observatory','迁移观测站') : links.find(([href]) => href === section)?.[1] || 'Kit') + ' · ByeClaude'

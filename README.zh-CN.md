@@ -1,16 +1,27 @@
-# ByeClaude Kit
+# <img src="docs/hero.svg" width="100%" alt="ByeClaude Kit · 告别 Claude，带走会话、技能、MCP 和记忆">
 
-**换掉 Claude，接着上一句写代码。**
+**Claude，我不用了。我的工作，我带走。**
 
-[English](README.md) · [迁移与恢复](docs/migration.md) · [体检与 Shield](docs/shield.md) · [观测站部署](docs/observatory.md)
+本地会话能去 **Codex 或 OpenCode**。规则、技能和 MCP 能搬到 **Codex、Gemini CLI 或 Cursor**。
 
 [![CI](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/toolkit-MIT-333333)](LICENSE)
-![Node.js](https://img.shields.io/badge/Node.js-24.14%2B-237a51)
+![Node.js](https://img.shields.io/badge/Node.js-%5E22.13.0%20%7C%7C%20%3E%3D24.0.0-237a51)
+[English](README.md)
 
-<img align="right" width="224" alt="热敏纸交割单示意图，标有 PREVIEW，数字均为演示输入" src="docs/receipt.svg">
+## 快速开始
 
-把 Claude Code 的历史对话、工具结果和工作规则搬进 Codex。先看哪些文件会变，再用本机客户端验证历史能读出来。源文件保留在原处，写入可以按批次回退。
+在项目目录用 npm 和 Node.js 22.13+ LTS 或 24+ 运行**候选版向导**。`npx byeclaude-kit` 留到正式发布 npm 后使用。
+
+```sh
+npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v0.1.0-rc.2
+```
+
+<img align="right" width="158" alt="标有 PREVIEW 的分手交割单，数字均为演示值" src="docs/receipt.svg">
+
+向导从 GitHub 指定标签临时运行，原始对话留在原处。核对文件清单后再输入 `yes`。
+
+**想在 Codex 原生续聊？** 先[安装候选版](#安装候选版)和 [Codex CLI](https://developers.openai.com/codex/cli/)，再回到项目目录。先看预览再写入，回读通过后续聊。
 
 ```sh
 byeclaude migrate --dry-run
@@ -18,77 +29,95 @@ byeclaude migrate --apply
 codex resume
 ```
 
-请先安装，再回到要迁移的项目中运行。**看完预览再执行第二行。** 默认处理当前项目的会话、项目与全局配置，还会按项目整理所有本地记忆。第一次只想搬当前项目的对话，两条迁移命令都加 `--sessions-only`。
-
-**本地优先 · 运行时零 npm 依赖 · 验收不调用模型 · 默认不上报**
-
-右侧小票标有 PREVIEW，数字仅用于演示。
+默认处理当前项目的会话、用户和项目配置，以及**所有本地 Claude 项目**的记忆笔记。只想带走当前项目的对话，给两条迁移命令都加上 `--sessions-only`。右侧 PREVIEW 小票使用演示数字。
 
 <br clear="both">
 
+哪个测试挂了，试过哪两种修法，哪条路已经走不通，你都查过了。凭什么换家公司的工具，就得从头交代一遍？用 `codex resume` 打开导入的会话，翻到上一轮对话和能迁移的工具结果，接着写代码。
+
+**本地迁移 · 运行时零 npm 依赖 · 验收不调用模型 · CLI 默认不上报**
+
 ## 安装候选版
 
-准备 Git、Node.js 24.14+ 和 npm。迁入 Codex 原生会话还需要安装 [Codex CLI](https://developers.openai.com/codex/cli/)。目前从 Git 标签构建。**本项目尚未发布到 npm**，请避免直接执行来源未经核实的同名包。
+**候选版通过 GitHub 分发。** 要长期使用两个命令，请在项目外另选一个目录，用 Git 拉取指定标签并构建。需要 Node.js `^22.13.0 || >=24.0.0`。
 
 ```sh
-git clone --branch v0.1.0-rc.1 --depth 1 https://github.com/cookiesheep/byeclaude-kit.git
+git clone --branch v0.1.0-rc.2 --depth 1 https://github.com/cookiesheep/byeclaude-kit.git
 cd byeclaude-kit
 npm ci --ignore-scripts
-npm run build
-npm install --global --ignore-scripts ./packages/cli --install-links
+npm run build:cli
+npm install --global --ignore-scripts --install-links ./packages/cli
 byeclaude-kit --version
 byeclaude --help
 ```
 
-两个命令指向同一个入口，预期版本为 `0.1.0`。安装后切回自己的项目目录，直接运行 `byeclaude` 可打开交互向导。脚本调用可为子命令添加 `--json`。
+预期版本为 `0.1.0-rc.2`。Node 22 可能提示 `node:sqlite` 或 TypeScript 支持仍为实验性功能。`byeclaude-kit` 和 `byeclaude` 指向同一个 CLI。切回自己的项目目录，直接运行任一命令即可进入向导。脚本调用时可给子命令加 `--json`。
 
-## 哪些东西能带走
+## 哪些东西能带走？
 
-| 手里的内容 | 能拿到什么 | 需要留意 |
+| 手里的内容 | 迁移去向 | 如何检查 |
 | --- | --- | --- |
-| Claude Code JSONL | 可在 Codex 选择器打开的会话，保留标题、目录、可用的源时间、可见消息与模型上下文 | 本机 app-server 在隔离副本上验收非空轮次与消息正文。通过后才提示续聊。 |
-| Codex rollout | 符合 Claude Code 父子记录结构的新会话文件 | 专有事件可能无法对等转换。目标文件未改动时，`recover` 可提取原始字节。 |
-| 要转到 OpenCode 的对话 | v1 或 v2 原生导入 JSON | 用对应客户端执行导入。 |
-| Claude Desktop / Web 导出 | 可全文检索的离线 HTML、Markdown、记忆审阅稿与续聊胶囊 | 先核对摘录再复制，云端聊天列表保持原样。 |
-| 规则、技能、命令、MCP 与记忆 | Codex、Gemini CLI、Cursor 对应配置或待审草稿 | 检查生效范围、命令和权限。新增 Codex MCP 服务默认禁用。 |
+| Claude Code JSONL | Codex 原生会话，保留标题、项目目录、可用的源时间、可见历史和模型上下文 | 本机验收通过后，从原项目打开会话。 |
+| Codex rollout | 按父子关系串联记录的 Claude Code 会话文件 | 部分专有事件无法对等转换，请保留原件。 |
+| 想转到 OpenCode 的 Claude Code 会话 | 可导入的 v1 或 v2 JSON 文件 | 用对应版本的客户端执行导入。 |
+| Claude Web 或 Desktop 导出 | 可搜索的离线 HTML、Markdown、记忆审阅稿和续聊胶囊 | 复用前先核对摘录，云端会话列表保持原样。 |
+| 规则、技能、命令、MCP 和记忆 | Codex、Gemini CLI 或 Cursor 配置，以及私有审阅稿 | 确认权限和生效范围，新增 Codex MCP 服务默认禁用。 |
 
-[迁移与恢复指南](docs/migration.md)列出了 Windows、WSL、macOS 和 Linux 的路径覆盖、目录搬迁、多份 ZIP、跨客户端格式和限制。公开测试使用合成对话。一次回读通过所能证明的是该输入与被测客户端兼容。
+[迁移与恢复指南](docs/migration.md)列出了 Windows、WSL、macOS 和 Linux 的路径设置，也介绍了项目改目录、自定义配置、多份导出包和其他客户端的用法。
 
-## 四步交割，各自可单独执行
+## 按需单独运行
 
-**1 · 搬家与续聊**　先暂停正在写入的客户端，备份重要数据。想先试一条对话，可以指定一份私有副本。保留用于回退的快照 ID，`codex resume` 使用另一个会话 ID。
+### 1. 先试一条对话
+
+先暂停正在写入项目或配置的客户端，备份重要数据。用 `--source` 指定一份会话的私有副本，默认跳过无关配置。先看预览，再执行写入。将 `SESSION_ID` 换成验收通过后打印的会话 ID，另存用于回退的**快照 ID**。
 
 ```sh
 byeclaude migrate --source ../private/session.jsonl --dry-run
 byeclaude migrate --source ../private/session.jsonl --apply
-codex resume
+codex resume SESSION_ID
 ```
 
-**2 · 只读体检**　区分 Desktop 残留、进程启动记录、遥测配置、异常指令与疑似明文凭证。配置本身不能证明数据已发出，未检出也不能排除历史行为。
+### 2. 只读体检
+
+离线检查 Desktop 文件、进程启动日志、遥测配置、异常指令和疑似明文凭证。
 
 ```sh
 byeclaude audit --json
 ```
 
-**3 · 可选 Shield**　维护者可单独选中有权授权的目录，保留旧模块和上游的原始许可。[MITNC-1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) 含用途限制，可能影响发行。本工具自身采用 MIT。独立站策略只适用于自己控制的域名，仓库内的 `robots.txt` 无法管控 `github.com`。
+### 3. 预览 Shield
+
+第一条命令只选你有权授权的目录。需要为自己控制的站点生成爬虫策略时，单独运行第二条预览。
 
 ```sh
 byeclaude shield --scope packages/owned --holder "Example Team" --dry-run
 byeclaude shield --site ./site --edge-only --dry-run
 ```
 
-写入前请阅读[权属、发包与边缘部署指南](docs/shield.md)。其中也列出了用于检查新增文件头和依赖许可漂移的 [GitHub Action](action.yml)，以及 [Agent Skill](skills/byeclaude-kit/SKILL.md) 的安装方法。
+写入前请阅读[权属、发包与边缘部署指南](docs/shield.md)。[GitHub Action](action.yml) 使用 Node 24，从 Git 历史检查新增文件头和依赖许可变化。也可安装 [Agent Skill](skills/byeclaude-kit/SKILL.md)。
 
-**4 · 打印分手交割单**　默认选择最近一次已提交的迁移。合并两批时同时传入 `--id MIGRATION_SNAPSHOT --shield-id SHIELD_SNAPSHOT`。只传 `--shield-id` 时，小票仅统计许可头覆盖行数。离线生成 SVG、2280 × 3300 PNG 和文案。印章表示本机处理结果。复制文案不会代发帖子。
+### 4. 打印分手交割单
+
+在本机保存 SVG、2280 × 3300 PNG 和分享文案。从 X、Hacker News 和 V2EX 的 `--copy` 命令中任选一条，文案只会复制到剪贴板。发不发，由你决定。
 
 ```sh
 byeclaude receipt --out ../private/receipt
 byeclaude receipt --copy x
+byeclaude receipt --copy hn
+byeclaude receipt --copy v2ex
 ```
 
-还支持 `xiaohongshu`、`v2ex` 和 `hn`。图片只展示新增 Codex 会话、技能、MCP 配置、记忆字符和指定 Shield 批次覆盖行数。分享前请确认这些数字本身也适合公开。
+小票只列五个数字，分别是新增 Codex 会话数、技能数、MCP 配置数、记忆字符数和 Shield 许可头覆盖行数。对话、路径和项目名都不会印在上面。印章表示本机处理结果。数字组合也可能暴露项目身份，分享前请先核对。
 
-## 后悔了怎么办
+默认打印最近一次已提交的迁移。合并两批时传入 `--id MIGRATION_SNAPSHOT --shield-id SHIELD_SNAPSHOT`。只看 Shield 时，单独传入 `--shield-id SHIELD_SNAPSHOT`。
+
+## 安全、回退与能力边界
+
+**保护私有资料。** 默认目录 `~/.byeclaude-kit` 里存有未加密的快照和原始记录。请勿把它和对话、预览、诊断输出、离线档案提交到 Git。先审阅导入的指令和可执行技能。Gemini 和 Cursor 打开项目时可能启动已配置的服务。
+
+**弄清验收范围。** 本机 Codex app-server 在隔离副本上核对非空轮次和消息正文，工具再检查索引登记。公开测试使用合成对话。一次回读通过只能说明这份输入与该版本客户端兼容。部分媒体和专有事件无法等价转移。真正续聊时，目标客户端可能把历史发给配置的模型服务商。
+
+**给自己留条退路。** 生成的会话文件未改动时，`recover` 可以从私有恢复副本提取原始字节。要撤销整批写入，用该批次的快照 ID，核对回退预览后再执行。
 
 ```sh
 byeclaude revert --list
@@ -96,36 +125,43 @@ byeclaude revert --id SNAPSHOT_ID --dry-run
 byeclaude revert --id SNAPSHOT_ID --apply
 ```
 
-沿用相同的项目和配置目录。外部导出或站点需用 `--out` 指定原目录。多个批次影响同一文件时，从最近一批开始回退。后续编辑或已续聊的记录可能触发冲突保护，请先另存新工作。首次初始化的 SQLite 可能保留空库。
+沿用原项目、配置和状态目录。外部导出或站点还需用 `--out` 指向原目录。多个批次影响同一文件时，从最近一批开始回退。后续编辑或已续聊的会话可能触发冲突保护，请先另存新工作再排查。首次创建的 SQLite 数据库回退后可能保留空库。
 
-**私有资料请留在本机。** 默认状态目录 `~/.byeclaude-kit` 含未加密的快照和原始记录。请勿提交状态目录、导出包、诊断输出或离线档案。导入的规则、技能和历史指令都需审阅。Gemini 和 Cursor 打开项目时可能启动已配置的服务。真正续聊时，目标客户端可能将历史发送至其模型提供商。
+**分清证据和权属。** 遥测配置无法证明数据已经发出，体检未发现异常也不能排除历史行为。请保留上游原有授权。可选的 [MITNC-1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) 含用途限制，可能影响发行。工具本身采用 MIT 许可。站点策略只适用于自己控制的域名，仓库文件无法管控 `github.com`。
 
-## ByeClaude Live Observatory
+## Live Observatory 观测站
 
-在已构建的工具仓库运行 `npm run dev`，打开 `http://127.0.0.1:43103`。本地数据库从空白开始，可阅读核验方法并试用小票工作室。手填预览不会计入任何看板指标。
+[![2026-12-29 07:29 UTC 本地静态样本，核验了 14 个公开仓库，共 5,330 颗星](docs/observatory-card.svg)](docs/observatory-sample.json)
 
-| 分区 | 计数来源 | 可信边界 |
+[样本数据](docs/observatory-sample.json)来自 **2026-12-29 07:29 UTC** 的一次本地扫描，覆盖了部分真实公开仓库。这张静态卡片不含生产环境汇总数据。每个观测站实例分别统计以下三类数据。
+
+| 指标 | 数据来源 | 可信边界 |
 | --- | --- | --- |
-| 公开仓库与星标 | 在 GitHub 公开仓库的固定提交核验完整许可正文，证据页可点击回查 | 搜索覆盖有限，子目录许可可能只覆盖仓库的一部分。 |
-| 撤离会话与技能 | 用户主动预览确认，按随机批次去重 | 属于用户自报，无法据此计算独立人数。 |
-| ClaudeBot 拦截 | 参与站点同时匹配 UA 和官方 IP 段后签名上报 | 签名验证站点持钥，服务端无法独立还原原始流量。 |
+| 公开仓库和星标 | 在 GitHub 固定提交核验 MITNC-1.1 许可全文 | 搜索覆盖有限，一个子目录符合也会计入。 |
+| 迁移会话和技能 | 用户自愿上报，按批次去重 | 自报数字无法推算独立人数。 |
+| ClaudeBot 拦截 | 参与站点同时匹配 UA 和官方 IP 段后签名上报 | 签名只能证明上报方持有密钥，原始流量只有站点能观察到。 |
 
-[部署和数据说明](docs/observatory.md)涵盖 Pages、Workers、D1、采集器和徽章。`receipt --preview-report` 展示接收地址、随机批次 ID、协议版本和两个计数。只有传入匹配的 `--confirm-report` 确认码才会发送。接收端可见请求的网络地址。
+在已运行 `npm ci` 的工具仓库里，依次执行 `npm run build` 和 `npm run dev`，打开 [127.0.0.1:43103](http://127.0.0.1:43103)。本地数据库从空白开始，采集默认关闭。看板可见时会轮询接口。网页小票工作室的手填内容留在浏览器里，不计入看板。
+
+**CLI 上报需主动确认。** 用 `--observatory` 指定可信站点后，`receipt --preview-report` 会展示接收地址、随机批次 ID、协议版本和两个计数。只有传入匹配的 `--confirm-report` 确认码才会发送。接收端可见你的网络地址，本地回退无法撤回已接受的上报。可在[部署与上报指南](docs/observatory.md)查看 Pages、Workers、D1、徽章和核验方法。
 
 ## 开发与验收
 
-历史检查需要完整克隆。`npm run prepare` 会在尚未配置钩子目录时启用提交前扫描。[CI 工作流](.github/workflows/ci.yml)在 Ubuntu、Windows 和 macOS 上用固定版本的 Codex 原生程序验收恢复链路。
+历史检查需要完整克隆。`npm run prepare` 会在尚未配置钩子目录时启用提交前扫描。[CI 工作流](.github/workflows/ci.yml)覆盖 Ubuntu、Windows 和 macOS，使用 Node 22.13.0、24.19.0 和固定版本的 Codex 客户端。
 
 ```sh
 npm ci --ignore-scripts
 npm run prepare
 npm run verify
 npm run test:codex
+npm run test:archive
 npm run test:workerd
 npm run preflight
 npm run guard:history
 ```
 
-`test:codex` 使用本机程序和合成配置目录。`test:workerd` 可能下载指定版本的 Wrangler。`preflight` 根据已跟踪源码核对实际 tarball，在临时目录测试两种安装方式、双别名和回退，全程不发包。
+`test:codex` 使用本机程序和合成配置目录。`test:archive` 通过本机回环地址试跑源码入口。`test:workerd` 可能下载指定版本的 Wrangler，它需要 Node 22.19 以上版本，CI 在 Node 24 上运行该项。`preflight` 按已跟踪源码核对实际 tarball，在隔离目录测试安装、双命令和回退，全程不发包。
+
+运行 `npm run build` 后执行 `npm run art`，即可重绘标志、两张插图和预览小票。2280 × 3300 PNG 保存在 `output/release/rc.2/receipt.png`。
 
 [MIT 许可](LICENSE) · 独立社区项目，与 Anthropic 和 OpenAI 无隶属关系。
