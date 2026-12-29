@@ -28,6 +28,11 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(homes.home, { recursive: true, force: true, maxRetries: 5 }))
 
+it.each(['_org/valid', '-team/repo', 'team-/package', 'valid/..'])('rejects badge slugs the verifier cannot accept %s', repo => {
+  file('README.md', '# Fixture\n')
+  expect(() => planShield({ homes, ...settings, badge: { base: 'https://example.org', repo } })).toThrow(/owner/)
+})
+
 it('isolates a nested release, handles all manifests and the edge suite, repeats cleanly and undoes every byte', async () => {
   file('old/legacy.js', 'old\n')
   file('LICENSE', original)
@@ -70,6 +75,7 @@ it('isolates a nested release, handles all manifests and the edge suite, repeats
   expect(read('site/robots.txt')).toContain('User-agent: ClaudeBot')
   expect(read('site/robots.txt')).toContain('Other')
   expect(read('README.md')).toContain('/v1/badge/demo/project.svg')
+  expect(read('README.md')).toContain('<!-- byeclaude-kit-license: core%2FLICENSE -->')
   const again = await shield(opts)
   expect(again.blockers).toEqual([])
   expect(again.changed).toBe(0)

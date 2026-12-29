@@ -1,10 +1,11 @@
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { createInterface } from 'node:readline'
-import { delimiter, dirname, isAbsolute, join, resolve } from 'node:path'
+import { dirname, isAbsolute, join, resolve } from 'node:path'
 import {
   chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { trustedProgram } from './trusted-bin.js'
 import { isObj, type Obj } from '../../bridge/src/normalize.js'
 import { digest, parseRecords } from '../../bridge/src/native.js'
 
@@ -17,7 +18,7 @@ export interface Readback {
   relativePath: string
 }
 
-export function resolveCodexBinary(explicit = process.env.CODEX_BIN): string {
+export function resolveCodexBinary(explicit = process.env.CODEX_BIN, project = process.cwd()): string {
   if (explicit) {
     if (!isAbsolute(explicit) || !statSync(explicit).isFile() ||
        (process.platform === 'win32' && !explicit.toLowerCase().endsWith('.exe'))) {
@@ -29,8 +30,7 @@ export function resolveCodexBinary(explicit = process.env.CODEX_BIN): string {
   const arch = process.arch === 'arm64' ? 'aarch64' : 'x86_64'
   const vendor = arch + '-pc-windows-msvc'
   const pkg = 'codex-win32-' + process.arch
-  for (const directory of (process.env.PATH ?? '').split(delimiter)) {
-    if (!isAbsolute(directory) || resolve(directory) === process.cwd()) continue
+  const found = trustedProgram(project, directory => {
     const paths = [join(directory, win ? 'codex.exe' : 'codex')]
     if (win) {
       const npm = join(directory, 'node_modules', '@openai')
@@ -38,10 +38,9 @@ export function resolveCodexBinary(explicit = process.env.CODEX_BIN): string {
         for (const dir of ['bin', 'codex']) paths.push(join(root, 'vendor', vendor, dir, 'codex.exe'))
       }
     }
-    for (const candidate of paths) {
-      if (statSync(candidate, { throwIfNoEntry: false })?.isFile()) return realpathSync(candidate)
-    }
-  }
+    return paths
+  })
+  if (found) return found
   throw Error('Install Codex CLI or select its native binary with --codex-bin')
 }
 

@@ -2,7 +2,8 @@ import { spawnSync } from 'node:child_process'
 import { lstatSync, readdirSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { dictionary, mergeJson, mergeToml, parseSettings, type Dictionary, type ServerTable } from './mcp-edit.js'
-import { convertServer, readServer } from './mcp-transport.js'
+import { convertServer, personalServer, readServer } from './mcp-transport.js'
+import { repositoryRoot, trustedGit } from './trusted-bin.js'
 import { sameDirectory, type Homes, type Target } from './paths.js'
 import { isSensitiveName, looksSensitive } from './sensitive.js'
 import { digest, directories, key, localPath, readRegular } from './snapshot-io.js'
@@ -59,10 +60,12 @@ function sources(homes: Homes, warnings: Set<string>): Source[] {
 function ignoredProjectFile(homes: Homes, path: string) {
   const rel = relative(homes.project, path)
   if (isAbsolute(rel) || rel === '..' || rel.startsWith('..' + sep)) return true
-  if (!lstatSync(join(homes.project, '.git'), { throwIfNoEntry: false })) return false
-  const git = spawnSync('git', ['-c', 'core.fsmonitor=false', '-C', homes.project, 'check-ignore', '--quiet', '--', rel],
-    { stdio: 'ignore', windowsHide: true, timeout: 5000 })
-  return git.status !== 1
+  if (!repositoryRoot(homes.project)) return false
+  try {
+    const git = spawnSync(trustedGit(homes.project), ['-c', 'core.fsmonitor=false', '-C', homes.project,
+      'check-ignore', '--quiet', '--', rel], { stdio: 'ignore', windowsHide: true, timeout: 5000 })
+    return git.status !== 1
+  } catch { return true }
 }
 
 function collect(homes: Homes, warnings: Set<string>) {
@@ -167,7 +170,9 @@ export function planMcp(homes: Homes, targets: readonly Target[]): McpPlan {
       blocked++
       continue
     }
-    const draft = entry.scope === 'local' || restricted || server.disabled || disabled.has(name)
+    const personal = entry.scope === 'shared' && personalServer(server, homes.home)
+    if (personal) warnings.add('An MCP definition contains a personal path. It was excluded from shared configuration.')
+    const draft = entry.scope === 'local' || personal || restricted || server.disabled || disabled.has(name)
     if (draft) warnings.add('Private, disabled or managed MCP settings are isolated under mcp-review for manual approval.')
     let mapped = false
     for (const target of new Set(targets)) {

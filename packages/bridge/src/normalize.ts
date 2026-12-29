@@ -35,6 +35,8 @@ export type LoadOptions = {
   dropDangling?: boolean
   /** Opt into linear transcripts only when the entire input lacks usable parent links. */
   linearFallback?: boolean
+  /** Native projections group streamed calls before pairing their results. */
+  groupParallelCalls?: boolean
 }
 
 export const CLAUDE_NOT_SENT_TYPES: ReadonlySet<string> = new Set([
@@ -303,11 +305,42 @@ export function repairAndNormalizeMessages(
   return [out, stats]
 }
 
+// A sibling can finish before the last call in a streamed reply is emitted. Hold only
+// result-only rows for calls in that same reply. A user prompt or different message
+// ends the batch. Preserve the original rows and their individual timestamps.
+function* groupedCalls(rows: Obj[]) {
+  let batch: string | undefined
+  const calls = new Set<string>()
+  const results: Obj[] = []
+  for (const row of rows) {
+    if (batch && row.type === 'user') {
+      const parts = blocksOfClaudeLine(row)
+      if (parts.length && parts.every(b => b.type === 'tool_result' && hasValue(b.tool_use_id)
+        && calls.has(pythonStr(b.tool_use_id)))) {
+        results.push(row)
+        continue
+      }
+    }
+    const mid = assistantId(row)
+    if (mid !== batch) {
+      yield* results
+      results.length = 0
+      calls.clear()
+      batch = mid
+    }
+    if (mid) for (const block of blocksOfClaudeLine(row)) {
+      if (block.type === 'tool_use' && hasValue(block.id)) calls.add(pythonStr(block.id))
+    }
+    yield row
+  }
+  yield* results
+}
+
 export function loadClaudeRows(rows: readonly Obj[], options: LoadOptions = {}): CanonicalConversation {
   const [active, chain] = extractClaudeActiveChain(rows, options.allHistory, options.linearFallback)
   const raw: Message[] = []
   let lastId: string | undefined
-  for (const row of active) {
+  for (const row of options.groupParallelCalls ? groupedCalls(active) : active) {
     if ((row.type !== 'user' && row.type !== 'assistant') || !isObj(row.message)) continue
     const content = blocksOfClaudeLine(row)
     if (!content.length) continue

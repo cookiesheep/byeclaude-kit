@@ -100,7 +100,7 @@ export function receiptLayout(counts: ReceiptCounts): ReceiptPath[] {
   return drawReceipt(totals(counts))
 }
 
-function drawReceipt(items: ReturnType<typeof totals>): ReceiptPath[] {
+function drawReceipt(items: ReturnType<typeof totals>, preview = false): ReceiptPath[] {
   const paths: ReceiptPath[] = []
   const add = (ink: Ink, width: number, points: Point[]) => paths.push({ ink, width, points })
   const rect = (ink: Ink, x: number, y: number, w: number, h: number) =>
@@ -150,11 +150,12 @@ function drawReceipt(items: ReturnType<typeof totals>): ReceiptPath[] {
     add(ink, width, points.map(sealPoint))
   stamp(6, circle(103))
   stamp(2, circle(94))
-  stamp(8, [[-23, -58], [-6, -42], [25, -74]])
+  if (preview) stamp(4, star(0, -58, 18))
+  else stamp(8, [[-23, -58], [-6, -42], [25, -74]])
   for (const side of [-1, 1]) stamp(0, star(54 * side, -49, 10))
   stamp(0, [[-115, -27], [115, -27], [115, 27], [-115, 27]])
-  lettering('CHECKED', -97, -15, 194, 30, 5, 3.6, paper, true)
-  lettering('LOCALLY', -59, 43, 118, 17, 2.8, 3, orange, true)
+  lettering(preview ? 'PREVIEW' : 'CHECKED', -97, -15, 194, 30, 5, 3.6, paper, true)
+  lettering(preview ? 'MANUAL' : 'LOCALLY', -59, 43, 118, 17, 2.8, 3, orange, true)
   stamp(3, [[-25, 74], [25, 74]])
   // Deterministic gaps in the ink, independent of account, machine and counts.
   for (let i = 0; i < 129; i++) {
@@ -200,12 +201,12 @@ function pathData({ width, points }: ReceiptPath): string {
   return 'M' + coords.join(' ') + (width ? '' : 'Z')
 }
 
-export function receiptSvg(counts: ReceiptCounts): string {
+export function receiptSvg(counts: ReceiptCounts, mode: 'checked' | 'preview' = 'checked'): string {
   const items = totals(counts)
-  const description = items.map(({ label, value }) => label + ' ' + value).join(' · ')
+  const description = (mode === 'preview' ? 'Preview · Manually entered counts · ' : '') + items.map(({ label, value }) => label + ' ' + value).join(' · ')
   const groups: string[] = []
   let last: ReceiptPath | undefined
-  for (const path of drawReceipt(items)) {
+  for (const path of drawReceipt(items, mode === 'preview')) {
     if (!last || path.ink !== last.ink || path.width !== last.width) {
       const paint = path.width ? 'fill="none" stroke="' + path.ink + '" stroke-width="' +
         path.width + '"' : 'fill="' + path.ink + '"'

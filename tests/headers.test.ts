@@ -39,6 +39,16 @@ it.each([
   expect(a.text.split(HEADER[1])).toHaveLength(2)
 })
 
+it.each([
+  'const x = 1; // Copyright 2025 Upstream',
+  '/*\nAuthor © 2020-2022 Example\n*/',
+  'return x // SPDX-FileCopyrightText: 2021 Upstream',
+  'module.exports = {} /* SPDX-License-Identifier: Apache-2.0 */',
+  '/*\nAdapted from the upstream project\n*/',
+])('preserves embedded notices anywhere in source %#', body => {
+  expect(inspectHeader('app.ts', body)).toMatchObject({ status: 'foreign', text: body })
+})
+
 it('refuses generated, vendored, existing upstream and ambiguous license records', () => {
   for (const path of ['vendor/a.js','node_modules/x/a.js','third-party/other.py','test.min.js','cache.bin']) {
     expect(inspectHeader(path, 'x').status).toBe('unsupported')

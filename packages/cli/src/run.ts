@@ -99,7 +99,9 @@ export async function runCli(argv: string[], io: IO): Promise<number> {
       case 'receipt': {
         const receipt = await makeTicket(h, v)
         show(receipt, () => {
-          if (receipt.sent) w('Report delivered. HTTP ' + receipt.status)
+          if ('duplicate' in receipt) {
+            w(receipt.duplicate ? 'Report already counted. HTTP 200' : 'Report accepted. HTTP 201')
+          }
           else if ('body' in receipt) {
             w(receipt.notice)
             w('POST ' + receipt.endpoint)

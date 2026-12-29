@@ -68,11 +68,11 @@ export async function wizard(h: Homes, write: Write, input: NodeJS.ReadableStrea
     write('\n04    BREAKUP RECEIPT    分手交割单')
     if (id || shieldId) {
       const receipt = await makeTicket(h, { id, 'shield-id': shieldId })
-      if (receipt.text) write(receipt.text)
+      if ('text' in receipt && receipt.text) write(receipt.text)
       const folder = await ask('Directory to save SVG, PNG and share text   [Enter to skip]')
       if (folder) {
         const result = await makeTicket(h, { id, 'shield-id': shieldId, out: folder })
-        write('Saved locally    ' + result.files?.join(' · '))
+        if ('files' in result && result.files) write('Saved locally    ' + result.files.join(' · '))
       }
     } else write('No new committed changes. No receipt generated.')
     return status

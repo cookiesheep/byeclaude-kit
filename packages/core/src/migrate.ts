@@ -138,7 +138,7 @@ export function prepareMigration(opts: MigrationOptions) {
     if (history.invalid) warnings.push('Damaged records omitted from native history. Raw bytes retained locally.')
     if (destinations.has('codex')) {
       if (!executable) {
-        executable = resolveCodexBinary(opts.cli)
+        executable = resolveCodexBinary(opts.cli, h.project)
         version = codexVersion(executable)
       }
       const session = sessionId(sourceHash, cwd, 'codex:' + !!opts.allHistory)

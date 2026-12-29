@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": "apps/api/dist",
+    "removeComments": true
+  },
+  "include": [
+    "apps/api/src/**/*.ts",
+    "apps/api/local/**/*.ts",
+    "apps/observatory/src/**/*.ts",
+    "apps/observatory/functions/**/*.ts"
+  ]
+}

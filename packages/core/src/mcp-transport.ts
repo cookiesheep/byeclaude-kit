@@ -1,6 +1,7 @@
 import type { Target } from './paths.js'
 import { type Dictionary, dictionary } from './mcp-edit.js'
 import { isSensitiveName, looksSensitive, variableName } from './sensitive.js'
+import { hasPersonalPath } from './assets-markdown.js'
 
 type Pairs = Record<string, string>
 interface Server {
@@ -162,10 +163,20 @@ function codexServer(server: Server): Dictionary | undefined {
   return fields
 }
 
-export function convertServer(server: Server, target: Target): Dictionary | undefined {
-  const values = [server.command, server.cwd, server.url, ...server.args ?? [],
+function transportValues(server: Server) {
+  return [server.command, server.cwd, server.url, ...server.args ?? [],
     ...Object.values(server.env), ...Object.values(server.headers)]
-  if (values.some(value => value && (/\$\{(?:env:)?CLAUDE_/i.test(value) ||
+}
+
+export function personalServer(server: Server, home: string) {
+  const portable = (value: string) => value.replaceAll('\\', '/').toLowerCase()
+  const profile = portable(home).replace(/\/+$/, '')
+  return transportValues(server).some(value => value && (hasPersonalPath(value + '/') ||
+    (profile && !/^[a-z]:$/.test(profile) && (portable(value) + '/').includes(profile + '/'))))
+}
+
+export function convertServer(server: Server, target: Target): Dictionary | undefined {
+  if (transportValues(server).some(value => value && (/\$\{(?:env:)?CLAUDE_/i.test(value) ||
     value.replace(referencePattern, '').includes('$' + '{')))) return
   if (target === 'codex') return codexServer(server)
   const cursor = target === 'cursor'

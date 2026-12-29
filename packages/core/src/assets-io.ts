@@ -4,6 +4,7 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import type { Homes, Target } from './paths.js'
 import { looksSensitive } from './sensitive.js'
+import { repositoryRoot, trustedGit } from './trusted-bin.js'
 import type { FileChange } from './snapshot.js'
 
 export function hash(input: string | Uint8Array) {
@@ -34,18 +35,6 @@ export interface AssetPlan {
   stats: { skills: number, commands: number, rules: number, memoryChars: number }
 }
 
-function hasRepository(path: string) {
-  for (let dir = path; dir !== dirname(dir); dir = dirname(dir)) {
-    try {
-      if (lstatSync(join(dir, '.git'), { throwIfNoEntry: false })) return true
-    } catch {
-      // Stop at a restricted volume boundary rather than listing unrelated user files.
-      break
-    }
-  }
-  return false
-}
-
 export class Assets {
   readonly changes = new Map<string, FileChange>()
   readonly warnings = new Set<string>()
@@ -69,11 +58,11 @@ export class Assets {
     this.privateBase = join(homes.state, 'assets')
     this.#roots = [homes.home, homes.project, homes.claude, homes.codex, homes.cursor,
       homes.gemini, homes.agents, homes.state].map(p => resolve(p)).sort((a, b) => b.length - a.length)
-    if (this.safe(homes.project) && hasRepository(homes.project)) {
+    if (this.safe(homes.project) && repositoryRoot(homes.project)) {
       // Query names only, with filesystem-monitor execution disabled. A local ignore marks material
       // which could otherwise be made public by copying it to a newly tracked root instruction file.
       try {
-        const data = execFileSync('git', ['-c', 'core.fsmonitor=false', '-C', homes.project, 'ls-files',
+        const data = execFileSync(trustedGit(homes.project), ['-c', 'core.fsmonitor=false', '-C', homes.project, 'ls-files',
           '--others', '--ignored', '--exclude-standard', '--directory', '--no-empty-directory', '-z', '--', '.'], {
           env: { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1' },
           encoding: 'utf8', stdio: 'pipe', windowsHide: true, timeout: 10000, maxBuffer: 16 * 1024 * 1024,

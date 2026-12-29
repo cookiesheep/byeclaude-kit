@@ -1,0 +1,7 @@
+name = "byeclaude-observatory"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[services]]
+binding = "OBSERVATORY_API"
+service = "byeclaude-api"

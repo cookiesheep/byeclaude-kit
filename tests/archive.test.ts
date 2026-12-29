@@ -170,6 +170,19 @@ describe('offline archive', () => {
     expect(result.warnings.join(' ')).toMatch(/earlier message/)
   })
 
+  test.each(['SERVICE_API_KEY', 'DB_PASSWORD', 'TOKEN', 'PROVIDER_SECRET', 'accessToken'])(
+    'keeps raw %s assignments only in the private originals', key => {
+      const value = 'private-fixture-value'
+      const text = key + '=' + value
+      const plan = planArchive([
+        save('conversations.json', [{ messages: [{ role: 'user', text: 'I prefer ' + text + '\nNext ' + text }] }]),
+        save('memory.txt', text),
+      ])
+      expect(first(plan, 'conversations')).toContain(value)
+      expect(first(plan, 'capsules')).not.toContain(value)
+      expect(plan.files.get('MEMORY.md')).not.toContain(value)
+      expect([...plan.files].some(([p, data]) => p.startsWith('memories/') && data.includes(value))).toBe(true)
+    })
   test('capsules are bounded and exclude likely credentials, assistant preferences and user code examples', () => {
     const file = save('conversations.json', [{ messages: [
       { role: 'user', text: 'I prefer password: none\n~~~\nI prefer hidden\n~~~' },

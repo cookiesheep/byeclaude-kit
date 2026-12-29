@@ -1,4 +1,6 @@
+import { isRepositoryName, scopeHint } from './github-evidence.js'
 import { execFileSync } from 'node:child_process'
+import { trustedGit } from '../../core/src/trusted-bin.js'
 import { lstatSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { applyChanges, previewChanges, type FileChange } from '../../core/src/snapshot.js'
@@ -48,7 +50,7 @@ function canRelicense(text: string, holder: string) {
 
 function knownFiles(scope: string) {
   try {
-    const out = execFileSync('git', ['-c', 'core.fsmonitor=false', '--literal-pathspecs', '-C', scope,
+    const out = execFileSync(trustedGit(scope), ['-c', 'core.fsmonitor=false', '--literal-pathspecs', '-C', scope,
       'ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', '.'], {
       encoding: 'utf8', timeout: 30000, stdio: 'pipe', maxBuffer: 32 * 1024 * 1024, windowsHide: true,
       env: { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' },
@@ -77,23 +79,28 @@ function intent(opts: ShieldOptions) {
     opts.badge?.base, opts.badge?.repo]))
 }
 
-function badgeChange(root: string, config: NonNullable<ShieldOptions['badge']>): FileChange | undefined {
+function badgeChange(root: string, scope: string, config: NonNullable<ShieldOptions['badge']>): FileChange | undefined {
   const url = new URL(config.base)
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
     throw Error('Badge destination requires a clean HTTPS origin')
   }
-  if (!/^[\w-]{1,39}\/[\w.-]{1,100}$/.test(config.repo) || config.repo.endsWith('/..') || config.repo.endsWith('/.')) {
+  if (!isRepositoryName(config.repo)) {
     throw Error('Badge requires owner/repository')
   }
   const path = join(root, 'README.md')
   const current = readText(path)
   if (!current) throw Error('Cannot add a badge without a readable README.md')
   const mark = '[![MITNC verification](' + url.origin + '/v1/badge/' + config.repo + '.svg)](' + url.origin + '/repo/' + config.repo + ')'
-  if (current.text.includes(mark)) return
   const nl = current.text.includes('\r\n') ? '\r\n' : '\n'
+  const hint = scope ? scopeHint(scope) : ''
+  if (current.text.includes(mark)) {
+    if (!hint || current.text.includes(hint)) return
+    if (current.text.includes('<!-- byeclaude-kit-license:')) throw Error('Review the existing README license path before changing scope.')
+    return { path, data: current.text.replace(mark, mark + nl + hint), kind: 'badge', beforeHash: current.hash }
+  }
   const title = /^# [^\n]+(?:\n|$)/m.exec(current.text)
   const pos = title ? title.index + title[0].length : current.text.length
-  return { path, data: current.text.slice(0, pos) + nl + mark + nl + current.text.slice(pos),
+  return { path, data: current.text.slice(0, pos) + nl + mark + nl + (hint ? hint + nl : '') + current.text.slice(pos),
     kind: 'badge', beforeHash: current.hash }
 }
 
@@ -246,7 +253,7 @@ export function planShield(opts: ShieldOptions) {
     }
   }
   if (opts.badge) {
-    const edit = badgeChange(project, opts.badge)
+    const edit = badgeChange(project, rootName, opts.badge)
     if (edit) changes.push(edit)
   }
   if (opts.site) {

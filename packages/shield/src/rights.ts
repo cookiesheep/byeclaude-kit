@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process'
+import { trustedGit } from '../../core/src/trusted-bin.js'
 import { lstatSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { slashPath } from './walk.js'
 
 /** Reports counts, never contributor names, mailboxes or git output. */
 export function rightsCheck(project: string, scope: string) {
-  const git = (...args: string[]) => execFileSync('git', [
+  const git = (...args: string[]) => execFileSync(trustedGit(project), [
     '--no-replace-objects', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=',
     '--literal-pathspecs', '-C', project, ...args,
   ], {

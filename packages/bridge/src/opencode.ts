@@ -57,7 +57,7 @@ function toolPart(call: Obj, result: Obj | undefined, start: number, old: boolea
 export function toOpenCode(text: string, options: OpenCodeOptions) {
   const old = options.format === 'v1'
   const { rows } = parseRecords(text)
-  const conv = loadAny(text, { allHistory: options.allHistory, linearFallback: true })
+  const conv = loadAny(text, { allHistory: options.allHistory, linearFallback: true, groupParallelCalls: true })
   const seed = digest(JSON.stringify([digest(text), options.cwd, options.format ?? 'v2', !!options.allHistory]))
   const results = new Map<string, Obj>()
   const blocks = conv.messages.flatMap(message => message.content)

@@ -1,3 +1,4 @@
+import { looksSensitive } from './sensitive.js'
 import { parseArchive, type ArchiveMemory, type ArchiveMessage, type ArchiveThread } from './archive-data.js'
 import { renderArchive } from './archive-view.js'
 
@@ -22,7 +23,7 @@ export interface ArchiveOptions {
   capsuleChars?: number
 }
 
-const sensitive = /(?:\b(?:password|api[_-]?key|client[_-]?secret|access[_-]?token|authorization|bearer)\b|(?:gh[pousr]_|github_pat_|npm_|sk-|xox[baprs]-)[\w-]{12,}|-----BEGIN [^-]*KEY-----|密钥|密码)/iu
+const sensitiveWords = /(?:\b(?:password|api[_-]?key|client[_-]?secret|access[_-]?token|authorization|bearer)\b|(?:gh[pousr]_|github_pat_|npm_|sk-|xox[baprs]-)[\w-]{12,}|-----BEGIN [^-]*KEY-----|密钥|密码)/iu
 const preference = /^(?:i (?:always )?prefer\b|please (?:always|remember\b)|my (?:preferred |default )|remember (?:that )?i\b|我(?:一般|始终|更|通常)?(?:偏好|喜欢|习惯|希望你始终)|请(?:始终|记住|一直|默认)|我的偏好)/iu
 const decision = /^(?:(?:decision|decided|chosen|approved|confirmed)\b|(?:we|i) (?:chose|decided|approved)\b|(?:确认|决定|选定|采用|已确定|拍板))/iu
 const pending = /^(?:[-*] \[ \]|to[- ]?do\b|next\b|pending\b|follow[- ]?up\b|下一步|待办|待确认|尚需|还需要)/iu
@@ -40,8 +41,9 @@ function quote(text: string) {
 function inline(text: string) {
   return clip(text.replaceAll(/\s+/gu, ' ').trim(), 160).replace(/[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]/g, '\\$&')
 }
+const sensitive = (text: string) => sensitiveWords.test(text) || looksSensitive(text)
 function review(text: string) {
-  return sensitive.test(text) ? '[Potential credential omitted. Review the local transcript.]' : text
+  return sensitive(text) ? '[Potential credential omitted. Review the local transcript.]' : text
 }
 function* candidateLines(messages: ArchiveMessage[]) {
   for (const message of messages) {
@@ -50,7 +52,7 @@ function* candidateLines(messages: ArchiveMessage[]) {
     for (const match of message.text.matchAll(/[^\r\n]+/g)) {
       const line = match[0].trim()
       if (/^(?:\x60{3}|~{3})/.test(line)) { code = !code; continue }
-      if (!code && line.length <= 600 && !sensitive.test(line)) yield line
+      if (!code && line.length <= 600 && !sensitive(line)) yield line
     }
   }
 }
@@ -113,7 +115,7 @@ function memoryBook(memories: ArchiveMemory[], chats: ArchiveThread[]) {
   ]
   const global = memories.filter(m => !m.project)
   for (const note of global) {
-    parts.push('### [' + inline(note.title) + '](memories/' + note.id + '.md)', quote(note.content))
+    parts.push('### [' + inline(review(note.title)) + '](memories/' + note.id + '.md)', quote(review(note.content)))
   }
   if (!global.length) parts.push('No exported account notes were supplied.')
   parts.push('## Possible preferences from your messages')

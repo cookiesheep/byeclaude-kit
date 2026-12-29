@@ -28,6 +28,8 @@
   "include": [
     "packages/*/src/**/*.ts",
     "apps/*/src/**/*.ts",
+    "apps/api/local/**/*.ts",
+    "apps/observatory/functions/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"
   ]

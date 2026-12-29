@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { mergeJson, mergeToml, parseSettings } from '../packages/core/src/mcp-edit.js'
 import { planMcp, type McpPlan } from '../packages/core/src/mcp.js'
 import { resolveHomes, type Homes } from '../packages/core/src/paths.js'
@@ -121,6 +121,71 @@ it('keeps gitignored project servers in private drafts', () => {
   expect(plan.changes).toHaveLength(1)
   expect(plan.changes[0]?.path.startsWith(h.state)).toBe(true)
   expect(plan.stats.mcp).toBe(0)
+})
+
+it('respects a parent repository ignore policy when invoked in a nested workspace', () => {
+  const parent = fixture()
+  execFileSync('git', ['init', '--quiet', parent.project])
+  const h = resolveHomes({ home: parent.home, project: join(parent.project, 'packages', 'nested'), env: {} })
+  put(join(parent.project, '.gitignore'), '**/.mcp.json\n**/.claude/settings.json\n')
+  put(join(h.project, '.mcp.json'), { mcpServers: { a: { command: 'one' } } })
+  put(join(h.project, '.claude', 'settings.json'), { mcpServers: { b: { command: 'two' } } })
+  const plan = planMcp(h, names)
+  expect(plan.changes).toHaveLength(3)
+  expect(plan.changes.every(item => item.kind === 'mcp-review' && item.path.startsWith(h.state))).toBe(true)
+  expect(plan.stats.mcp).toBe(0)
+  for (const item of plan.changes) {
+    expect(item.data).toContain('one')
+    expect(item.data).toContain('two')
+  }
+  put(join(parent.project, '.gitignore'), '**/.mcp.json\n')
+  const split = planMcp(h, ['codex'])
+  const shared = content(split, join(h.project, '.codex', 'config.toml'))
+  expect(shared).toContain('[mcp_servers.b]')
+  expect(shared).not.toContain('[mcp_servers.a]')
+  expect(split.stats.mcp).toBe(1)
+})
+
+it('isolates MCP references to personal locations without exposing them in shared configs or diagnostics', () => {
+  const h = fixture()
+  const username = 'synthetic-operator'
+  const win = ['C:', 'Users', username].join('\\')
+  const mac = ['', 'Users', username, 'private'].join('/')
+  const linux = ['', 'home', username, 'data'].join('/')
+  put(join(h.project, '.mcp.json'), { mcpServers: {
+    portable: { command: 'worker', args: ['./program.js'] },
+    desktop: { command: win + '\\worker.exe' },
+    root: { command: 'worker', cwd: win },
+    documents: { command: 'worker', args: ['--workdir=' + mac] },
+    variable: { command: 'worker', env: { DATA_DIR: linux } },
+    custom: { command: 'worker', args: ['--config', join(h.home, 'config.json')] },
+  } })
+  const plan = planMcp(h, names)
+  expect(plan.stats).toEqual({ mcp: 1, blocked: 0 })
+  expect(plan.changes.filter(item => item.kind === 'mcp')).toHaveLength(3)
+  const drafts = plan.changes.filter(item => item.kind === 'mcp-review')
+  expect(drafts).toHaveLength(3)
+  expect(plan.warnings.join(' ')).not.toContain(username)
+  for (const item of plan.changes) {
+    expect(item.path.startsWith(h.state)).toBe(item.kind === 'mcp-review')
+    expect(String(item.data).includes(username)).toBe(item.kind === 'mcp-review')
+  }
+  expect(content(plan, join(h.project, '.codex', 'config.toml'))).toContain('portable')
+  expect(drafts.find(item => item.path.endsWith('.toml'))?.data).toContain('mcp_servers.root')
+  expect(drafts.find(item => item.path.endsWith('.toml'))?.data).toContain('mcp_servers.custom')
+})
+
+it('keeps MCP private when a Git marker exists but ignore policy cannot be checked', () => {
+  const h = fixture()
+  put(join(h.project, '.git'), 'gitdir: unavailable\n')
+  put(join(h.project, '.mcp.json'), { mcpServers: { one: { command: 'fixture' } } })
+  vi.stubEnv('PATH', '')
+  try {
+    const plan = planMcp(h, names)
+    expect(plan.changes).toHaveLength(3)
+    expect(plan.stats.mcp).toBe(0)
+    expect(plan.changes.every(item => item.kind === 'mcp-review' && item.path.startsWith(h.state))).toBe(true)
+  } finally { vi.unstubAllEnvs() }
 })
 
 it('does not migrate opaque helpers, aliases, WebSocket or shell expressions as ordinary servers', () => {

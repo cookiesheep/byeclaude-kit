@@ -1,12 +1,12 @@
 import { Readable } from 'node:stream'
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { delimiter, join } from 'node:path'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { runCli } from '../packages/cli/src/run.js'
 import { parseOptions, migration, profile, protection } from '../packages/cli/src/options.js'
-import { reportPreview } from '../packages/cli/src/ticket.js'
+import { clipboardCommands, reportPreview } from '../packages/cli/src/ticket.js'
 import { clean, failure } from '../packages/cli/src/present.js'
 import { VERSION, resolveHomes } from '../packages/core/src/index.js'
 import { branches, encode } from './protocol-samples.js'
@@ -102,7 +102,8 @@ it('defaults to a hash-only plan then protects an edited file against revert', a
 })
 it('keeps dashboard reporting optional, origin-bound, replay-safe and separate from local art', async () => {
   skill()
-  const fetcher = vi.fn(async () => new Response(null, { status: 202 }))
+  const fetcher = vi.fn(async () => Response.json({ accepted: true, duplicate: true }))
+    .mockResolvedValueOnce(Response.json({ accepted: true, duplicate: false }, { status: 201 }))
   vi.stubGlobal('fetch', fetcher)
   const { id } = await json(['migrate', '--assets-only', '--apply'])
   const output = join(home, 'pictures')
@@ -127,7 +128,10 @@ it('keeps dashboard reporting optional, origin-bound, replay-safe and separate f
   await json([...report, '--confirm-report', preview.confirm, '--dry-run'], 2)
   await json(['receipt','--observatory','https://example.net','--confirm-report',preview.confirm], 2)
   expect(fetcher).not.toHaveBeenCalled()
-  expect((await json([...report,'--confirm-report',preview.confirm])).sent).toBe(true)
+  const consent = [...report,'--confirm-report',preview.confirm]
+  expect(await json(consent)).toEqual({ sent: true, status: 201, duplicate: false })
+  expect(await json(consent)).toEqual({ sent: true, status: 200, duplicate: true })
+  expect((await run(consent)).out).toMatch(/already counted/i)
   expect(fetcher).toHaveBeenCalledWith('https://example.org/v1/reports', expect.objectContaining({
     method: 'POST', body: JSON.stringify(preview.body), redirect: 'error', credentials: 'omit',
   }))
@@ -138,6 +142,72 @@ it('keeps dashboard reporting optional, origin-bound, replay-safe and separate f
   await json(args, 2)
   expect((await json(['revert','--list'])).snapshots).toHaveLength(1)
 }, 30000)
+it('accepts only a bounded positive acknowledgement for the actual status', async () => {
+  skill()
+  const { id } = await json(['migrate', '--assets-only', '--apply'])
+  const report = ['receipt', '--id', id, '--observatory', 'https://example.org']
+  const { confirm } = await json([...report, '--preview-report'])
+  const submit = [...report, '--confirm-report', confirm]
+  const headers = { 'content-type': 'application/json' }
+  const duplicate = { accepted: true, duplicate: true }
+  const cancelled = vi.fn()
+  const long = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode(JSON.stringify(duplicate)))
+      controller.enqueue(new Uint8Array(1025).fill(32))
+    },
+    cancel: cancelled,
+  })
+  for (const response of [
+    new Response('<html>' + marker + '</html>', { headers: { 'content-type': 'text/html' } }),
+    new Response(JSON.stringify(duplicate)),
+    new Response(null, { status: 202 }),
+    new Response(null, { status: 204 }),
+    new Response(null, { status: 200, headers }),
+    new Response('{', { headers }),
+    new Response('{"accepted":false,"accepted":true,"duplicate":true}', { headers }),
+    Response.json({ ...duplicate, extra: marker }),
+    Response.json({ accepted: false, duplicate: true }),
+    Response.json({ accepted: true, duplicate: false }),
+    Response.json(duplicate, { status: 201 }),
+    Response.json(duplicate, { status: 400 }),
+    Response.json(duplicate, { headers: { 'content-length': '1048576' } }),
+    new Response(long, { headers }),
+  ]) {
+    vi.stubGlobal('fetch', vi.fn(async () => response))
+    const failure = await json(submit, 2)
+    expect(failure.sent).toBeUndefined()
+    expect(failure.error).toContain('Retry the same batch')
+  }
+  expect(cancelled).toHaveBeenCalledOnce()
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('{ "duplicate":false, "accepted":true }\n', {
+    status: 201, headers: { 'content-type': 'application/json; charset=UTF-8' },
+  })))
+  expect((await run(submit)).out).toMatch(/report accepted/i)
+})
+it('uses trusted Linux clipboard utilities with only display and locale settings', () => {
+  const bin = (dir: string) => {
+    mkdirSync(dir, { recursive: true })
+    for (const file of ['wl-copy','xclip']) writeFileSync(join(dir, file), 'inert fixture', { mode: 0o755 })
+    return dir
+  }
+  const installed = bin(join(home, 'outside'))
+  const unsafe = [bin(join(project,'bin')), bin(join(home,'node_modules/.bin'))]
+  vi.stubEnv('PATH', [...unsafe, installed].join(delimiter))
+  vi.stubEnv('DISPLAY', ':123')
+  vi.stubEnv('WAYLAND_DISPLAY', 'wayland-9')
+  vi.stubEnv('TEST_PRIVATE_SETTING', marker)
+  const { commands, env } = clipboardCommands(project, 'linux')
+  expect(commands).toEqual([
+    [realpathSync.native(join(installed, 'wl-copy')), []],
+    [realpathSync.native(join(installed, 'xclip')), ['-selection', 'clipboard']],
+  ])
+  expect(env).toMatchObject({ DISPLAY: ':123', WAYLAND_DISPLAY: 'wayland-9' })
+  expect(Object.keys(env).every(key => ['DISPLAY','WAYLAND_DISPLAY','XDG_RUNTIME_DIR','XAUTHORITY','HOME',
+    'LC_ALL','LC_CTYPE','LANG'].includes(key))).toBe(true)
+  vi.stubEnv('PATH', unsafe.join(delimiter))
+  expect(clipboardCommands(project, 'linux').commands).toHaveLength(0)
+})
 it('only reports to an explicit HTTPS origin or loopback and binds consent to the exact counts', () => {
   const counts = { sessions: 1, skills: 2, mcp: 3, memoryChars: 4, coveredLines: 5 }
   const id = randomUUID()

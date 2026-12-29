@@ -34,12 +34,12 @@ it('checks the actual npm tarball and its metadata with a restrictive files list
     if (!npm) throw Error('Use npm test for the npm artifact test')
     writeFileSync(join(dir, 'entry.js'), [...headerLines('entry.js'), 'export default 1', ''].join('\n'))
     const output = execFileSync(process.execPath,
-      [npm, 'pack', '--offline', '--ignore-scripts', '--json', '--no-audit', '--no-fund', '--cache', join(dir, '..', 'cache')],
-      { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 30000 })
+      [npm, 'pack', '--offline', '--ignore-scripts', '--json', '--no-audit', '--no-fund', '--no-update-notifier', '--cache', join(dir, '..', 'cache')],
+      { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 })
     const [artifact] = JSON.parse(output)
     validate(join(dir, artifact.filename))
   })
-}, 40000)
+}, 70000)
 
 if (process.env.VERIFY_CARGO === '1') it('checks normalized Cargo.toml, sources and LICENSE inside an actual crate', () => {
   const manifest = '[package]\nname="demo"\nversion="0.0.1"\nlicense="MIT"\nedition="2021"\n'

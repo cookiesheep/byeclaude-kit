@@ -2,7 +2,8 @@ import { expect, it } from 'vitest'
 import {
   jsonl, parseRecords, recoverOriginal, recoveryRecord, toNativeClaude, toNativeRollout,
 } from '../packages/bridge/src/native.js'
-import { branches, encode, line } from './protocol-samples.js'
+import { toOpenCode } from '../packages/bridge/src/opencode.js'
+import { ask, branches, encode, line, result, say } from './protocol-samples.js'
 import { isObj, loadClaudeJsonl, type Obj } from '../packages/bridge/src/normalize.js'
 
 const id = '84010a85-6445-407b-a653-d8648943f34f'
@@ -10,6 +11,61 @@ const options = { cwd: process.cwd(), cliVersion: '0.180.0', sessionId: id }
 const sample = encode([...branches, { type: 'custom-title', customTitle: 'Two rounds', sessionId: id }])
 const select = (text: string, kind: string) => parseRecords(text).rows
   .filter(row => row.type === kind).map(row => row.payload).filter(isObj)
+
+// The active branch ends on A. The result for B arrived before the final chunk of the same reply.
+const interleaved = [
+  line(0, null, 'user', 'read three'),
+  line(1, 0, 'assistant', [ask('a')], 'same'),
+  line(2, 1, 'assistant', [ask('b')], 'same'),
+  line(3, 2, 'user', [result('b', 'result B')]),
+  line(4, 2, 'assistant', [ask('c')], 'same'),
+  line(5, 4, 'user', [result('c', 'result C')]),
+  line(6, 1, 'user', [result('a', 'result A')]),
+  line(7, 6, 'assistant', 'done', 'last'),
+]
+
+it('preserves all three interleaved tool results and source times in the Codex projection', () => {
+  const projection = toNativeRollout(encode(interleaved), options)
+  const items = select(projection.body, 'response_item')
+  expect(items.slice(1, 4)).toMatchObject(['a', 'b', 'c'].map(call_id => ({ type: 'function_call', call_id })))
+  expect(items.slice(4, 7)).toMatchObject(['b', 'c', 'a'].map(call_id => ({
+    type: 'function_call_output', call_id, output: 'result ' + call_id.toUpperCase(),
+  })))
+  const times = parseRecords(projection.body).rows.filter(r => r.type === 'response_item').map(r => r.timestamp)
+  expect(times).toEqual([0, 1, 2, 4, 3, 5, 6, 7].map(i => interleaved[i]!.timestamp))
+  expect(projection.stats).toMatchObject({ repaired_dangling_calls: 0, dropped_orphan_results: 0 })
+})
+
+for (const format of ['v1', 'v2'] as const) {
+  it('pairs interleaved tools with real results and completion times in OpenCode ' + format, () => {
+    const { messages } = toOpenCode(encode(interleaved), { cwd: options.cwd, format })
+    const expected = [['a', 6], ['b', 3], ['c', 5]] as const
+    const tools = expected.map(([id, index]) => {
+      const completed = Date.parse(interleaved[index]!.timestamp)
+      const text = 'result ' + id.toUpperCase()
+      return format === 'v1'
+        ? { callID: id, state: { status: 'completed', output: text, time: { end: completed } } }
+        : { id, state: { status: 'completed', content: [{ type: 'text', text }] }, time: { completed } }
+    })
+    expect(messages[1]).toMatchObject(format === 'v1' ? { parts: tools } : { content: tools })
+  })
+}
+
+it('keeps a prompt with a tool result in place even when the same message ID recurs', () => {
+  const text = encode([
+    line(0, null, 'user', 'start'),
+    line(1, 0, 'assistant', [ask('a')], 'same'),
+    line(2, 1, 'user', [result('a', 'result A'), say('next request')]),
+    line(3, 2, 'assistant', [ask('b')], 'same'),
+    line(4, 3, 'user', [result('b', 'result B')]),
+  ])
+  const projection = toNativeRollout(text, options)
+  expect(projection.turns).toBe(2)
+  expect(select(projection.body, 'response_item')).toMatchObject([
+    { role: 'user' }, { call_id: 'a' }, { call_id: 'a', output: 'result A' },
+    { role: 'user', content: [{ text: 'next request' }] }, { call_id: 'b' }, { call_id: 'b', output: 'result B' },
+  ])
+})
 
 it('keeps both streams and original instants including parallel output across UTC midnight', () => {
   const result = toNativeRollout(sample, options)

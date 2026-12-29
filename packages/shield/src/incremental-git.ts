@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { realpathSync } from 'node:fs'
-import { delimiter, isAbsolute, join, relative, sep } from 'node:path'
+import { trustedGit } from '../../core/src/trusted-bin.js'
 
 /** Only fixed, non-secret diagnostics from this class may be sent to the Actions log. */
 export class IncrementalError extends Error {}
@@ -10,26 +10,14 @@ const oid = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
 const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
 const miB = 1024 * 1024
 
-// On Windows a bare git.exe could resolve to an executable in the checkout.
-function executable(root: string) {
-  for (const folder of (process.env.PATH ?? '').split(delimiter)) {
-    if (!isAbsolute(folder)) continue
-    try {
-      const file = realpathSync.native(join(folder, process.platform === 'win32' ? 'git.exe' : 'git'))
-      const rel = relative(root, file)
-      if (isAbsolute(rel) || rel.startsWith('..' + sep)) return file
-    } catch { /* continue searching absolute PATH entries */ }
-  }
-  throw new IncrementalError('Install Git on PATH outside the audited repository.')
-}
-
 interface Blob { id: string, bytes: number, linked: boolean }
 export type Tree = Map<string, Blob>
 export function gitObjects(workspace: string) {
   let root: string
   try { root = realpathSync.native(workspace) }
   catch { throw new IncrementalError('Choose an existing Git repository root.') }
-  const git = executable(root)
+  let git: string
+  try { git = trustedGit(root) } catch { throw new IncrementalError('Install Git on PATH outside the audited repository.') }
   function run(args: string[], input?: string, maxBuffer = 48 * miB) {
     try {
       return execFileSync(git, ['--no-replace-objects', '--no-pager', '-c', 'core.fsmonitor=false',

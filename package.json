@@ -11,11 +11,16 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/finalize.mjs",
+    "build": "npm run build:cli && npm run build:apps",
+    "build:cli": "tsc -p tsconfig.build.json && node scripts/finalize.mjs",
+    "build:apps": "tsc -p tsconfig.apps.json && node scripts/site-build.mjs",
+    "dev": "node scripts/observatory.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "node scripts/lint.mjs",
     "test": "vitest run",
-    "verify": "npm run typecheck && npm run lint && npm run build && npm test",
+    "test:observatory": "node scripts/verify-observatory.mjs",
+    "test:workerd": "npm exec --yes --package=wrangler@4.177.0 -- node scripts/verify-workerd.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run build && npm test && npm run test:observatory",
     "guard": "node scripts/scan-staged.mjs",
     "prepare": "node scripts/hooks.mjs"
   },

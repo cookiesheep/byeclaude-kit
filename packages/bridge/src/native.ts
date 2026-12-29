@@ -78,7 +78,7 @@ export function nativeItems(conv: CanonicalConversation) {
 // Codex app-server reconstructs visible turns from events. Function outputs are not user prompts.
 export function toNativeRollout(text: string, options: NativeOptions) {
   const { rows: source, invalid } = parseRecords(text)
-  const conv = loadAny(text, { linearFallback: true, allHistory: options.allHistory })
+  const conv = loadAny(text, { linearFallback: true, allHistory: options.allHistory, groupParallelCalls: true })
   const items = nativeItems(conv)
   const firstUser = items.find(item => item.type === 'message' && item.role === 'user')
   if (!firstUser) throw Error('No resumable user input. Keep this session as a local archive.')

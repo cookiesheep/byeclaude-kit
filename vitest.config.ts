@@ -6,6 +6,7 @@ export default defineConfig({
     testTimeout: 30000,
     hookTimeout: 30000,
     restoreMocks: true,
-    maxWorkers: 4,
+    // Leave capacity for the CLI clients and package builds spawned by integration tests.
+    maxWorkers: process.platform === 'win32' ? 2 : 4,
   },
 })
