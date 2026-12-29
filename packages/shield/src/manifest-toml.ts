@@ -2,6 +2,7 @@ import {
   addFields, addStrings, asString, keyPart, patch, replaceField, stringItems, tomlTables,
   type Edit, type Field, type Table,
 } from './toml.js'
+import type { LicenseCheck } from './manifest.js'
 
 function direct(tables: Table[], path: string[]) {
   const matches = tables.filter(t => t.path.length === path.length && t.path.every((k, i) => path[i] === k))
@@ -37,12 +38,28 @@ function failOnAliases(tables: Table[], name: string, keys: string[]) {
   }
 }
 
-function cargoField(table: Table, name: string, warnings: string[]) {
+/** undefined means continue to the parent. null stops at an unresolved workspace. */
+export function cargoWorkspaceLicense(text: string): string | null | undefined {
+  try {
+    const tables = tomlTables(text.replace(/^\uFEFF/, ''))
+    if (!tables.some(t => t.path[0] === 'workspace') && !tables[0]?.fields.some(f => f.path[0] === 'workspace')) {
+      return undefined
+    }
+    const licenses = tables.flatMap(t => t.fields.filter(f => {
+      const path = [...t.path, ...f.path]
+      return path.length === 3 && path[0] === 'workspace' && path[1] === 'package' && path[2] === 'license'
+    }))
+    return licenses.length === 1 ? oneString(licenses[0]!) : null
+  } catch { return null }
+}
+
+function cargoField(table: Table, name: string, warnings: string[], check?: LicenseCheck) {
   const f = field(table, name, true)
   if (!f) return
   const inline = f.value[0]?.raw === '{'
   if (!inline && f.path.length === 1) {
-    oneString(f)
+    const value = oneString(f)
+    check?.(name === 'license' ? 'expression' : 'file', value)
     return f
   }
   const pair = inline ? inlinePair(f) : { key: f.path[1], value: f.value[0]! }
@@ -50,11 +67,13 @@ function cargoField(table: Table, name: string, warnings: string[]) {
       (inline ? f.path.length !== 1 : f.path.length !== 2 || f.value.length !== 1)) {
     throw Error('Review ambiguous Cargo workspace inheritance before converting this package.')
   }
+  // A custom workspace path need not point at the nearest Cargo ancestor.
+  check?.('workspace', field(table, 'workspace') ? '' : name)
   warnings.push('This package will use its own license-file. The inherited ' + name + ' and other members stay unchanged in the workspace.')
   return f
 }
 
-export function cargoManifest(text: string, path: string, warnings: string[], eol: string) {
+export function cargoManifest(text: string, path: string, warnings: string[], eol: string, check?: LicenseCheck) {
   const tables = tomlTables(text)
   failOnAliases(tables, 'package', ['license', 'license-file'])
   const target = direct(tables, ['package'])
@@ -78,8 +97,8 @@ export function cargoManifest(text: string, path: string, warnings: string[], eo
   if (inherited?.fields.some(f => ['license', 'license-file'].includes(f.path[0]!))) {
     warnings.push('Workspace licensing defaults are unchanged. Verify the intended members separately.')
   }
-  const license = cargoField(target, 'license', warnings)
-  const file = cargoField(target, 'license-file', warnings)
+  const license = cargoField(target, 'license', warnings, check)
+  const file = cargoField(target, 'license-file', warnings, check)
   const edits: Edit[] = []
   const encoded = JSON.stringify(path)
   const main = file ?? license
@@ -173,7 +192,7 @@ function pyLegacy(tables: Table[], name: string, fields: string[]) {
   }
 }
 
-export function pythonManifest(text: string, path: string, spdx: string, warnings: string[], eol: string) {
+export function pythonManifest(text: string, path: string, spdx: string, warnings: string[], eol: string, check?: LicenseCheck) {
   const tables = tomlTables(text)
   failOnAliases(tables, 'project', ['license', 'license-files', 'dynamic', 'classifiers'])
   const target = direct(tables, ['project'])
@@ -209,6 +228,7 @@ export function pythonManifest(text: string, path: string, spdx: string, warning
     const pair = inline ? inlinePair(license) : { key: license.path[1], value: license.value[0]! }
     if (pair.key !== 'file' && pair.key !== 'text') throw Error('Unknown legacy Python license declaration')
     const old = asString(pair.value)
+    check?.(pair.key === 'file' ? 'file' : 'expression', old)
     if (pair.key === 'file') {
       if (!old || /^(?:[a-z]:|\/)/i.test(old) || /[\\*?[\]]/.test(old) || old.split('/').includes('..')) {
         throw Error('Review the legacy Python license file path before adding it to license-files.')
@@ -218,7 +238,11 @@ export function pythonManifest(text: string, path: string, spdx: string, warning
     warnings.push('Converting legacy Python license metadata. Review the original notice and built distributions.')
     if (!inline) edits.push({ from: license.start, to: license.key.at(-1)!.end, data: 'license' })
     edits.push(replaceField(license, JSON.stringify(spdx)))
-  } else if (oneString(license) !== spdx) edits.push(replaceField(license, JSON.stringify(spdx)))
+  } else {
+    const value = oneString(license)
+    check?.('expression', value)
+    if (value !== spdx) edits.push(replaceField(license, JSON.stringify(spdx)))
+  }
   const files = field(target, 'license-files')
   const required = [...new Set([...legacy, path])]
   if (files) {

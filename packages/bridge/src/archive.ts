@@ -4,6 +4,7 @@ import { renderArchive } from './archive-view.js'
 export interface ArchivePlan {
   /** Private files, relative to one user-selected offline archive directory. */
   files: Map<string, string>
+  memoryCharsByFile: ReadonlyMap<string, number>
   stats: {
     conversations: number
     messages: number
@@ -134,6 +135,7 @@ export function planArchive(inputs: readonly string[], options: ArchiveOptions =
   if (!Number.isSafeInteger(max) || max < 1024 || max > 65536) throw new Error('Capsule length must be from 1024 to 65536.')
   const { conversations, memories, warnings, duplicates, missingParts } = parseArchive(inputs)
   const files = new Map<string, string>()
+  const memoryCharsByFile = new Map<string, number>()
   const stats = {
     conversations: conversations.length, messages: 0, capsules: 0,
     memories: memories.length, memoryChars: 0, duplicates, missingParts,
@@ -159,10 +161,12 @@ export function planArchive(inputs: readonly string[], options: ArchiveOptions =
     const path = 'memories/' + note.id + '.md'
     files.set(path, '# ' + inline(note.title) + (note.time ? ' · ' + note.time : '') + '\n\n' + quote(note.content) + '\n')
     index.push('- [' + inline(note.title) + '](' + path + ')' + (note.project ? ' · Project' : ''))
+    const previous = stats.memoryChars
     for (const character of note.content) if (character) stats.memoryChars++
+    memoryCharsByFile.set(path, stats.memoryChars - previous)
   }
   files.set('index.md', index.join('\n') + '\n')
   files.set('MEMORY.md', memoryBook(memories, conversations))
   files.set('index.html', renderArchive(sessions, memories, warnings))
-  return { files, stats, warnings }
+  return { files, stats, warnings, memoryCharsByFile }
 }

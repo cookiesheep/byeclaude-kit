@@ -1,5 +1,6 @@
 import { dirname, join, resolve, isAbsolute } from 'node:path'
 import { statSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import {
   digest, getTitle, parseRecords, planArchive, recoverOriginal, recoveryRecord, toNativeClaude, toNativeRollout,
   toOpenCode,
@@ -50,6 +51,10 @@ function localTitle(homes: Homes, meta: unknown) {
 function sessionId(source: string, directory: string, target: string) {
   const h = digest(JSON.stringify([source, directory, target]))
   return [h.slice(0, 8), h.slice(8, 12), '8' + h.slice(13, 16), 'a' + h.slice(17, 20), h.slice(20, 32)].join('-')
+}
+
+function intent({ dryRun: _dryRun, ...rest }: MigrationOptions) {
+  return digest(JSON.stringify(rest))
 }
 
 export function prepareMigration(opts: MigrationOptions) {
@@ -112,8 +117,14 @@ export function prepareMigration(opts: MigrationOptions) {
     const history = parseRecords(text)
     const meta = history.rows.find(row => row.type === 'session_meta')?.payload
     const isCodex = !!meta && typeof meta === 'object'
-    const original = mapPath(recordedDirectory(text) ||
-      (isCodex && 'cwd' in meta && typeof meta.cwd === 'string' ? meta.cwd : h.project))
+    const recorded = recordedDirectory(text) ||
+      (isCodex && 'cwd' in meta && typeof meta.cwd === 'string' ? meta.cwd : undefined)
+    if (!recorded && opts.allProjects && !opts.sessions?.length) {
+      stats.skipped++
+      warnings.push('Unknown original directory. Use --source and --relocate for a specific project.')
+      continue
+    }
+    const original = mapPath(recorded || h.project)
     const cwd = opts.relocate ? h.project : original
     if (!isAbsolute(cwd) || !statSync(cwd, { throwIfNoEntry: false })?.isDirectory()) {
       if (opts.sessions?.length) throw Error('Original project unavailable. Select a project and pass --relocate.')
@@ -181,25 +192,28 @@ export function prepareMigration(opts: MigrationOptions) {
     for (const [path, data] of archive.files) {
       const item = planFile(join(dir, path), data, 'archive', 0o600, roots)
       if (item.beforeHash !== null && item.beforeHash !== digest(data)) {
-        throw Error('Archive file differs. Choose an empty --output directory or revert the earlier export.')
+        throw Error('Archive file differs. Choose an empty --out directory or revert the earlier export.')
       }
       changes.push(item)
+      if (item.beforeHash === null) {
+        if (path.startsWith('conversations/')) stats.archived++
+        if (path.startsWith('capsules/')) stats.capsules++
+        stats.memoryChars += archive.memoryCharsByFile.get(path) ?? 0
+      }
     }
     warnings.push(...archive.warnings)
-    stats.archived = archive.stats.conversations
-    stats.capsules = archive.stats.capsules
-    stats.memoryChars += archive.stats.memoryChars
   }
-  return { changes, warnings: [...new Set(warnings)], stats, records, executable, roots }
+  return { changes, warnings: [...new Set(warnings)], stats, records, executable, roots, intent: intent(opts) }
 }
 
-export async function migrate(opts: MigrationOptions) {
-  const { changes, warnings, stats, records, executable, roots } = prepareMigration(opts)
+export async function migrate(opts: MigrationOptions, plan = prepareMigration(opts)) {
+  if (plan.intent !== intent(opts)) throw Error('Migration options changed. Review a new preview before applying.')
+  const { changes, warnings, stats, records, executable, roots } = plan
   const homes = opts.homes
   const dryRun = opts.dryRun ?? true
   const snapshot = await applyChanges(changes, {
     roots, stateDir: homes.state, dryRun,
-    metadata: { kind: 'migration', stats, ...(records.length ? { codex: homes.codex, sqlite: homes.sqlite } : {}) },
+    metadata: { kind: 'migration', reportBatchId: randomUUID(), stats, ...(records.length ? { codex: homes.codex, sqlite: homes.sqlite } : {}) },
     ...(records.length ? {
       afterWrite: async (ctx: SnapshotContext) => verifyNativeCopies(executable, records, blank =>
         registerThreads(records, homes, blank, ctx)),

@@ -1,5 +1,6 @@
 // No model calls. A fresh directory owns every profile, SQLite database and session in this check.
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -65,6 +66,16 @@ try {
   assert.equal(entry.created_at, Date.parse('2024-02-29T23:59:54Z') / 1000)
   assert.equal(entry.updated_at, Date.parse('2024-03-01T00:00:04Z') / 1000)
   assert.equal((await migrate(opts)).changed, 0)
+  const command = (...args) => execFileSync(process.execPath, [
+    'packages/cli/dist/cli/src/main.js', '--home', root, '--sqlite-home', homes.sqlite, '--project', project, ...args, '--json',
+  ], { windowsHide: true, encoding: 'utf8', stdio: 'pipe', timeout: 90000 })
+  const ticket = command('receipt', '--id', first.id)
+  assert.deepEqual(JSON.parse(ticket).counts, { sessions: 1, skills: 1, mcp: 1, memoryChars: 0, coveredLines: 0 })
+  for (const privateValue of [id, first.id, root, title, 'demo space', homes.projectSlug]) assert.ok(!ticket.includes(privateValue))
+  const cliRepeat = JSON.parse(command('migrate', '--apply', '--codex-bin', exe))
+  assert.equal(cliRepeat.changed, 0)
+  assert.deepEqual(cliRepeat.verifiedSessions, [])
+  console.log('PASS', process.platform, cliVersion, 'packaged CLI, receipt counts and batch privacy')
   console.log('PASS', process.platform, cliVersion, 'dry run, assets, native registration, timeline, duplicate suppression')
 
   const reverse = await migrate({ ...opts, targets: ['claude'], sessions: [path] })

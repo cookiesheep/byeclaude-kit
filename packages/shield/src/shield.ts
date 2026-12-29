@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { lstatSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { applyChanges, previewChanges, type FileChange } from '../../core/src/snapshot.js'
-import { localPath, within, directories, digest } from '../../core/src/snapshot-io.js'
+import { assertVersion, localPath, within, directories, digest } from '../../core/src/snapshot-io.js'
 import type { Homes } from '../../core/src/paths.js'
 import { migrationRoots } from '../../core/src/migrate.js'
 import { looksSensitive } from '../../core/src/sensitive.js'
@@ -11,6 +11,7 @@ import { planEdge } from './edge.js'
 import { inspectHeader, isSource } from './headers.js'
 import { licenseText, verifyLicense } from './license.js'
 import { manifestKind, rewriteManifest } from './manifest.js'
+import { cargoWorkspaceLicense } from './manifest-toml.js'
 import { rightsCheck } from './rights.js'
 import { excluded, readText, slashPath, tree } from './walk.js'
 
@@ -28,7 +29,7 @@ export interface ShieldOptions {
   dryRun?: boolean
   check?: boolean
 }
-const copyright = /^Copyright\s+(?:\(c\)|©)\s+\d{4}(?:[-–]\d{4})?\s+(.+?)\s*$/im
+const copyright = /^Copyright[ \t]+(?:\(c\)|©)[ \t]+\d{4}(?:[-–]\d{4})?[ \t]+(.+?)[ \t]*$/im
 const otherNotice = /^(?:licen[cs]e|copying)(?:[-.](?:mit|apache|gpl|bsd|agpl|lgpl|unlicense|mpl)[.\w-]*)?(?:\.(?:md|txt|rst|html))?$/i
 
 // Match the entire whitespace-normalized grant. A familiar MIT opening may hide additional terms.
@@ -54,6 +55,26 @@ function knownFiles(scope: string) {
     })
     return new Set(out.split('\0'))
   } catch { return undefined }
+}
+
+function inheritedLicense(project: string, manifest: string, source: string, inspect: typeof readText) {
+  for (let dir = dirname(manifest); within(project, dir); dir = dirname(dir)) {
+    const path = join(dir, 'Cargo.toml')
+    const text = path === manifest ? source : inspect(path)?.text
+    if (text !== undefined) {
+      const license = cargoWorkspaceLicense(text)
+      if (license !== undefined) return license ?? undefined
+    } else if (lstatSync(path, { throwIfNoEntry: false })) break
+    if (dir === dirname(dir)) break
+  }
+  return undefined
+}
+
+// The dry-run flag alone can change between displaying a preview and applying it.
+function intent(opts: ShieldOptions) {
+  return digest(JSON.stringify([opts.homes.project, opts.homes.state, opts.scope, opts.holder, opts.year,
+    !!opts.confirmRights, !!opts.contributorsAuthorized, !!opts.check, opts.site, !!opts.blockSearch, !!opts.blockUser,
+    opts.badge?.base, opts.badge?.repo]))
 }
 
 function badgeChange(root: string, config: NonNullable<ShieldOptions['badge']>): FileChange | undefined {
@@ -88,13 +109,25 @@ export function planShield(opts: ShieldOptions) {
   const changes: FileChange[] = []
   const issues: Array<{ path: string, problem: string }> = []
   const stats = { scanned: 0, covered: 0, coveredLines: 0, added: 0, addedLines: 0, excluded: 0, manifests: 0 }
-  const original = readText(join(root, 'LICENSE'))?.text ?? ''
+  const evidence = new Map<string, string>()
+  function inspect(path: string) {
+    const file = readText(path)
+    if (file) {
+      if (evidence.has(path) && evidence.get(path) !== file.hash) throw Error('Licensing evidence changed during preview')
+      evidence.set(path, file.hash)
+    }
+    return file
+  }
+  const original = inspect(join(root, 'LICENSE'))?.text ?? ''
   const existing = verifyLicense(original)
-  const currentHolder = copyright.exec(original)?.[1]
+  const priorNotice = copyright.exec(original)
+  const currentHolder = priorNotice?.[1]
   const holder = opts.holder?.trim() || currentHolder
   if (holder && looksSensitive(holder)) throw Error('Invalid rights holder')
-  const notice = 'Copyright (c) ' + (opts.year ?? new Date().getUTCFullYear()) + ' ' + (holder || 'Rights holder pending')
-  const template = existing && !opts.holder && !opts.year ? original : licenseText(notice)
+  const notice = priorNotice && holder === currentHolder ? priorNotice[0].trimEnd()
+    : 'Copyright (c) ' + (opts.year ?? new Date().getUTCFullYear()) + ' ' + (holder || 'Rights holder pending')
+  if (priorNotice && opts.year !== undefined) warnings.push('Preserved the existing copyright notice. --year applies only to new notices.')
+  const template = existing ? original : licenseText(notice)
   const listing = tree(root, { omit: rel => /(^|\/)(?:\.claude|\.codex|\.agents|\.cursor|\.gemini|\.ssh)(\/|$)/.test(rel)
     || (!!rel && !!lstatSync(join(root, rel), { throwIfNoEntry: false })?.isDirectory()
       && !!lstatSync(join(root, rel, '.git'), { throwIfNoEntry: false })) })
@@ -108,10 +141,10 @@ export function planShield(opts: ShieldOptions) {
     return false
   }
   const relativeName = (file: string) => slashPath(relative(project, file))
-  for (const path of files) {
+  for (const path of listing.paths) {
     if (!otherNotice.test(basename(path))) continue
     const dir = dirname(path)
-    const data = readText(path)
+    const data = inspect(path)
     const own = data && verifyLicense(data.text)
     if (dir !== root && (!own || copyright.exec(data.text)?.[1] !== holder)) {
       omitted.add(dir)
@@ -119,6 +152,22 @@ export function planShield(opts: ShieldOptions) {
     } else if (dir === root && basename(path) !== 'LICENSE') {
       blockers.push('Review the additional license file before changing scope: ' + relativeName(path))
     }
+  }
+  // Classify complete package boundaries before planning *any* source edit. A source
+  // can precede its manifest in directory order, and an ancestor can cover several packages.
+  const manifests = new Map<string, { file: NonNullable<ReturnType<typeof readText>>, result: ReturnType<typeof rewriteManifest> }>()
+  for (const path of files) {
+    if (!manifestKind(path) || skip(path)) continue
+    const file = inspect(path)
+    if (!file) continue
+    const result = rewriteManifest(path, file.text, {
+      protectLicenses: true, workspaceLicense: () => inheritedLicense(project, path, file.text, inspect),
+    })
+    const dir = dirname(path)
+    if (result.foreign && dir !== root) {
+      omitted.add(dir)
+      warnings.push('A separately licensed or unresolved package was left unchanged: ' + relativeName(path))
+    } else manifests.set(path, { file, result })
   }
   if (dependencies.summary.high) warnings.push('Review high-risk license combinations before distribution.')
   if (rootName) warnings.push('Mixed scope. Keep the original licenses outside ' + rootName + ' and publish the boundary with the package.')
@@ -128,15 +177,16 @@ export function planShield(opts: ShieldOptions) {
     const rel = relativeName(path)
     const manifest = manifestKind(path)
     if (!manifest && !isSource(rel)) continue
-    const file = readText(path)
+    const checked = manifests.get(path)
+    const file = manifest ? checked?.file : readText(path)
     if (!file) {
       stats.excluded++
       if (manifest) blockers.push('Unreadable or linked manifest: ' + rel)
       else warnings.push('Skipped a linked, oversized or non-text source: ' + rel)
       continue
     }
-    if (manifest) {
-      const result = rewriteManifest(path, file.text)
+    if (checked) {
+      const { result } = checked
       for (const warning of result.warnings) warnings.push(rel + ' · ' + warning)
       if (result.blocked) { blockers.push('Review incompatible manifest: ' + rel); continue }
       if (result.warnings.some(w => w.startsWith('Virtual Cargo workspace') || w.startsWith('No [project] table'))) continue
@@ -171,7 +221,7 @@ export function planShield(opts: ShieldOptions) {
   }
   for (const unit of units) {
     const path = join(unit, 'LICENSE')
-    const prior = readText(path)
+    const prior = inspect(path)
     if (prior && verifyLicense(prior.text)) {
       if (holder && copyright.exec(prior.text)?.[1] !== holder) blockers.push('Existing license belongs to a different holder: ' + relativeName(path))
       continue
@@ -206,14 +256,19 @@ export function planShield(opts: ShieldOptions) {
     changes.push(...edge.changes)
     warnings.push(...edge.warnings)
   }
+  // Modified files already carry their own beforeHash in the transaction.
+  for (const change of changes) evidence.delete(change.path)
   return { changes, issues, blockers, warnings: [...new Set(warnings)], dependencies, rights, stats,
+    previewIntent: intent(opts), evidence: [...evidence],
     roots: migrationRoots(opts.homes, opts.site ? resolve(project, opts.site) : undefined) }
 }
 
-export async function shield(opts: ShieldOptions) {
-  const { changes, roots, ...report } = planShield(opts)
+export async function shield(opts: ShieldOptions, plan = planShield(opts)) {
+  const { changes, roots, previewIntent, evidence, ...report } = plan
+  if (previewIntent !== intent(opts)) throw Error('Shield options changed. Review a new preview before applying.')
   const options = { stateDir: opts.homes.state, roots, metadata: { kind: 'shield', stats: report.stats } }
   const preview = opts.check || opts.dryRun !== false || report.blockers.length > 0
+  if (!preview) for (const [path, hash] of evidence) assertVersion(path, hash)
   const result = preview ? previewChanges(changes, options) : await applyChanges(changes, options)
   return { ...report, ...result, verifiedLines: report.stats.coveredLines + (preview ? 0 : report.stats.addedLines),
     compliant: !report.blockers.length && (!preview || !report.issues.length) }

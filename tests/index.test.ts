@@ -51,7 +51,8 @@ it('bootstraps only with a native blank template, then restores empty state', as
   await undoThreads(h, ctx, false)
   expect(count()).toBe(1)
   await undoThreads(h, ctx, true)
-  expect(existsSync(dbFile)).toBe(false)
+  expect(existsSync(dbFile)).toBe(true)
+  expect(count()).toBe(0)
   expect(existsSync(idx)).toBe(false)
 })
 

@@ -35,6 +35,7 @@ it('combines all file-only targets and offline archives in one dry-run and rever
     expect(readFileSync(join(homes.project, 'GEMINI.md'), 'utf8')).toContain('Keep the formatting.')
     const second = await migrate({ ...opts, dryRun: false })
     expect(second.changed).toBe(0)
+    expect(second.stats).toMatchObject({ archived: 0, memoryChars: 0, capsules: 0 })
     await revert(homes, { id: result.id!, output, dryRun: false })
     expect(existsSync(output)).toBe(false)
     expect(existsSync(transcript)).toBe(true)
@@ -55,5 +56,17 @@ it('prevents implicit project relocation, accidental overwrite of an archive and
     await expect(migrate({ homes, targets: [], output: homes.project, archives: [archive], dryRun: false }))
       .rejects.toThrow(/Archive file/)
     expect(readFileSync(join(homes.project, 'index.html'), 'utf8')).toBe('untouched')
+  } finally { cleanup() }
+})
+
+it('never attributes transcripts without a recorded directory from other projects to this workspace', async () => {
+  const { homes, cleanup } = fixture()
+  try {
+    const folder = join(homes.claude, 'projects', 'unrelated')
+    mkdirSync(folder, { recursive: true })
+    writeFileSync(join(folder, 'sample.jsonl'), encode(branches.map(r => ({ ...r, cwd: undefined }))))
+    const result = await migrate({ homes, targets: ['opencode'], allProjects: true })
+    expect(result.stats).toMatchObject({ skipped: 1, openCodeExports: 0 })
+    expect(result.warnings.join(' ')).toContain('--relocate')
   } finally { cleanup() }
 })

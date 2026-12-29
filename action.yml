@@ -1,0 +1,41 @@
+name: ByeClaude Kit Shield
+description: Check new source headers and dependency license drift using local Git history.
+author: ByeClaude Kit contributors
+branding:
+  icon: shield
+  color: orange
+inputs:
+  base:
+    description: Explicit comparison commit. Defaults to PR merge base or push before SHA.
+    required: false
+  head:
+    description: Comparison head. Defaults to PR head, push after SHA, or HEAD with a manual base.
+    required: false
+  scope:
+    description: Owned source directory. Shared locks and dependency drift are checked repository-wide.
+    required: false
+    default: '.'
+  strict:
+    description: Fail on warnings too, including unknown and review-level dependencies.
+    required: false
+    default: 'false'
+outputs:
+  status:
+    description: passed, failed, skipped (branch deletion), or error.
+  passed:
+    description: Whether the check passed or the push deleted a branch.
+  checked-files:
+    description: Number of eligible new or renamed source files checked.
+  missing-headers:
+    description: Missing or conflicting two-line headers.
+  dependency-changes:
+    description: Dependency additions, removals, and changes.
+  dependency-risks:
+    description: New or changed high, review, or unknown dependencies.
+  warnings:
+    description: Warnings, including incomplete coverage.
+  errors:
+    description: Header and high-risk errors, or one for a failed audit.
+runs:
+  using: node24
+  main: action.mjs

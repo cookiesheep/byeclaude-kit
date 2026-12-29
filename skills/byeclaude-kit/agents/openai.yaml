@@ -1,0 +1,4 @@
+interface:
+  display_name: "ByeClaude Kit"
+  short_description: "Preview and verify local Claude migrations"
+  default_prompt: "Use $byeclaude-kit to audit this project and preview a local migration without writing any files or sending data."

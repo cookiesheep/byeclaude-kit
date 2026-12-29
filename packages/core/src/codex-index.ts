@@ -24,8 +24,6 @@ interface Delivery {
 interface IndexJournal {
   dbName: string
   createdDb: boolean
-  pristineHash?: string
-  dbHash?: string
   phase: 'initializing' | 'prepared' | 'ready' | 'undoing' | 'undone'
   entries: Delivery[]
   appendix?: { original: string | null, start: number, length: number, digest: string }
@@ -176,14 +174,13 @@ export async function registerThreads(records: ThreadRecord[], homes: Homes, bla
   const save = () => saveJournal(ctx, journal)
   if (!candidates.length) {
     // Never copy a live user's SQLite database. The source is a blank native store after clean shutdown.
-    const template = join(blankHome, name)
+    const template = localPath(join(blankHome, name))
     const fresh = open(template)
     try {
       fresh.exec('PRAGMA wal_checkpoint(TRUNCATE)')
       if (fresh.prepare('SELECT 1 FROM threads LIMIT 1').get()) throw Error('Unexpected initialized threads')
     } finally { fresh.close() }
     const initial = readRegular(template)!
-    journal.pristineHash = initial.hash
     save()
     publish(path, initial.data, null)
   } else save()
@@ -205,7 +202,6 @@ export async function registerThreads(records: ThreadRecord[], homes: Homes, bla
     }
     withoutNames(nameIndex(homes), journal, false)
   } finally { db.close() }
-  if (journal.createdDb) { journal.dbHash = readRegular(path)?.hash; save() }
 }
 
 export async function undoThreads(homes: Homes, ctx: SnapshotContext, apply: boolean) {
@@ -224,7 +220,6 @@ export async function undoThreads(homes: Homes, ctx: SnapshotContext, apply: boo
   }
   if (journal.phase === 'initializing' && !journal.createdDb) return
   const db = open(dbPath, !apply)
-  let isolated = false
   try {
     if (apply) await begin(db)
     for (const entry of journal.entries) {
@@ -234,27 +229,16 @@ export async function undoThreads(homes: Homes, ctx: SnapshotContext, apply: boo
     }
     withoutNames(nameIndex(homes), journal, false)
     if (!apply) return
-    // A later writer, a live WAL, or any change to the initial database rules out file deletion.
-    const expected = journal.dbHash ?? journal.pristineHash
-    isolated = journal.createdDb && !!expected && !lstatSync(dbPath + '-wal', { throwIfNoEntry: false })?.size
-      && readRegular(dbPath)?.hash === expected
+    // Only undo our rows. After COMMIT another client may immediately use even a newly
+    // created database, so replacing or unlinking a shared SQLite store is unsafe.
     journal.phase = 'undoing'
     saveJournal(ctx, journal)
     for (const entry of journal.entries) db.prepare('DELETE FROM threads WHERE id=?').run(entry.id)
     withoutNames(nameIndex(homes), journal, true)
-    if (db.prepare('SELECT 1 FROM threads LIMIT 1').get()) isolated = false
     db.exec('COMMIT')
   } finally {
     if (db.isTransaction) db.exec('ROLLBACK')
     db.close()
-  }
-  if (isolated && !['-wal', '-shm', '-journal'].some(s => lstatSync(dbPath + s, { throwIfNoEntry: false }))) {
-    const file = readRegular(dbPath)
-    if (file) {
-      assertVersion(dbPath, file.hash)
-      unlinkSync(dbPath)
-      syncParent(dbPath)
-    }
   }
   journal.phase = 'undone'
   saveJournal(ctx, journal)

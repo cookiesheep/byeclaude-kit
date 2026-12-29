@@ -1,4 +1,5 @@
 import { patch, type Edit } from './toml.js'
+import type { LicenseCheck } from './manifest.js'
 
 const annotation = 'org.opencontainers.image.licenses'
 
@@ -94,7 +95,7 @@ function labelWords(args: string, escape: string) {
   return words
 }
 
-export function dockerManifest(text: string, spdx: string, warnings: string[], eol: string) {
+export function dockerManifest(text: string, spdx: string, warnings: string[], eol: string, check?: LicenseCheck) {
   const { instructions: commands, escape } = instructions(text)
   const start = commands.findLastIndex(c => c.op === 'FROM')
   if (start < 0) throw Error('Cannot label a Dockerfile without a FROM stage')
@@ -104,6 +105,7 @@ export function dockerManifest(text: string, spdx: string, warnings: string[], e
   const encoded = JSON.stringify(spdx)
   const label = annotation + '=' + encoded
   let license: Edit | undefined
+  let declared = ''
   for (const command of commands.slice(start + 1)) {
     if (command.op !== 'LABEL') continue
     const { args, offsets } = command
@@ -111,6 +113,7 @@ export function dockerManifest(text: string, spdx: string, warnings: string[], e
     if (words[0]?.equal === -1) {
       if (words[0].key === annotation) {
         license = { from: offsets[words[0].start]!, to: offsets[words.at(-1)!.end - 1]! + 1, data: label }
+        declared = args.slice(words[0].end).trim()
       }
       continue
     }
@@ -119,9 +122,11 @@ export function dockerManifest(text: string, spdx: string, warnings: string[], e
       if (word.key !== annotation) continue
       const from = word.equal + 1 === word.end ? offsets[word.equal]! + 1 : offsets[word.equal + 1]!
       license = { from, to: offsets[word.end - 1]! + 1, data: encoded }
+      declared = args.slice(word.equal + 1, word.end)
     }
   }
   if (license) {
+    check?.('expression', declared.replace(/^(["'])(.*)\1$/, '$2'))
     if (/[\r\n]/.test(text.slice(license.from, license.to))) throw Error('Review a multiline license label before rewriting.')
     return patch(text, [license])
   }
