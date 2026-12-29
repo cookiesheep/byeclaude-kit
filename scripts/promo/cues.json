@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "frames": 900,
+  "bpm": 125,
+  "drop": 135,
+  "warnings": [
+    30,
+    63,
+    96
+  ],
+  "cuts": [
+    0,
+    135,
+    180,
+    225,
+    375,
+    540,
+    660,
+    780
+  ],
+  "stickers": [
+    279,
+    293,
+    308,
+    322
+  ],
+  "destinations": 337,
+  "stamp": 711,
+  "commands": [
+    {
+      "key": "move",
+      "text": "npx byeclaude-kit",
+      "start": 230,
+      "step": 2,
+      "enter": 267
+    },
+    {
+      "key": "resume",
+      "text": "codex resume",
+      "start": 380,
+      "step": 2,
+      "enter": 408
+    },
+    {
+      "key": "audit",
+      "text": "byeclaude audit",
+      "start": 542,
+      "step": 1,
+      "enter": 559
+    },
+    {
+      "key": "revert",
+      "text": "byeclaude revert",
+      "start": 608,
+      "step": 1,
+      "enter": 626
+    },
+    {
+      "key": "end",
+      "text": "npx byeclaude-kit",
+      "start": 786,
+      "step": 2,
+      "enter": 824
+    }
+  ]
+}

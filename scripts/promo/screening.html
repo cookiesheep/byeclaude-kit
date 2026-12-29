@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>ByeClaude Kit — 反击版 / Counterpunch</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff6df;--accent:#ff5425;--gold:#ffda38;--ink:#121211;--muted:#b9b5a7;--line:#48473f}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.4 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1500px;padding:0 4vw;margin:auto}
+button,a{color:inherit;cursor:pointer;background:none;border:0;font:inherit;text-decoration:none;padding:0}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.head,nav,.rule,.meta,.switch{display:flex;align-items:center;justify-content:space-between}
+.head{padding:24px 0 21px;border-bottom:2px solid var(--paper)}
+.brand{display:flex;align-items:center;gap:13px;font-size:clamp(23px,2.3vw,36px);letter-spacing:-1.4px;line-height:1;font-weight:950}
+.brand svg{width:1.36em;transform:rotate(-8deg)}
+.small,figcaption,time,.edition,.info{font:700 13px/1.35 "SFMono-Regular",Consolas,monospace;letter-spacing:.04em}
+.small{color:var(--muted)}
+.edition{color:var(--gold)}
+.edition span{font-size:19px;letter-spacing:-1px;margin-right:8px;color:var(--accent)}
+.switch{border:1px solid var(--line)}
+.switch button{padding:9px 17px;min-height:42px;font-size:15px;font-weight:800}
+.switch [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(276px,1fr);gap:clamp(24px,3vw,48px);margin:32px 0 55px;align-items:start}
+.player{min-width:0}
+.screen{position:relative;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px #2f302a}
+video{display:block;width:100%;height:100%;cursor:pointer}
+.open{position:absolute;inset:0}
+.open[hidden]{display:none}
+.bar{background:var(--accent);color:var(--ink);display:flex;align-items:stretch;font-size:16px;font-weight:850;min-height:56px}
+.bar button{padding:0 20px;font-weight:850}
+.bar button:hover{background:var(--gold)}
+.readout{margin-left:auto;align-self:center;padding:0 22px;font-size:15px}
+.sound{border-left:1px solid var(--ink)}
+.meta,.rule{gap:16px;padding:16px 0 0;flex-wrap:wrap}
+.meta{font-size:14px;color:var(--muted)}
+.meta a{font-weight:750;color:var(--paper);border-bottom:1px solid var(--line);padding:5px 0}
+.meta a:hover,figure a:hover{color:var(--gold)}
+h1,h2{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.035em;line-height:1.07;font-weight:900;margin:14px 0 24px}
+h2{margin:0}
+#beats button{display:flex;align-items:center;text-align:left;width:100%;padding:13px 4px 13px 0;border-top:1px solid var(--line);line-height:1.35;font-weight:720;gap:12px}
+#beats button:before{content:"";display:inline-block;width:9px;height:9px;border-radius:100%;background:var(--line)}
+#beats button[aria-current=true]:before{background:var(--accent)}
+#beats button[aria-current=true],#beats button:hover{color:var(--gold)}
+#beats button time{color:var(--muted);font-weight:500}
+#beats button:last-child{border-bottom:1px solid var(--line)}
+.note{color:var(--muted);font-size:14px;line-height:1.65;margin:20px 0 0}
+.rule{border-top:2px solid var(--paper);padding:24px 0 4px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:25px 0 52px}
+figure{margin:0;min-width:0}
+figure:nth-child(5){grid-column:1/-1}
+img{display:block;width:100%;height:auto}
+figure a{display:block}
+figure a:hover img{outline:2px solid var(--accent);outline-offset:3px}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:13px;font-size:15px}
+figcaption span:last-child{color:var(--muted);white-space:nowrap}
+footer{margin-bottom:30px}
+footer p{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr;margin:24px 0 36px}
+  #beats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  #beats button{font-size:14px;gap:8px}
+  #beats button:last-child{border-bottom:0}
+  .gallery{gap:20px}
+}
+@media(max-width:650px){
+  .edition{display:none}
+  .head{padding:17px 0}
+  .brand{gap:6px;font-size:22px;letter-spacing:-1.1px}
+  .switch button{padding:6px 12px;font-size:14px}
+  .layout{margin-top:14px;gap:30px}
+  main{padding:0}
+  .meta,.layout>aside,section{padding-left:4vw;padding-right:4vw}
+  .screen,.bar{width:100%}
+  .bar button{padding:0 14px;font-size:14px}
+  .readout{font-size:12px;padding:0 14px}
+  .meta{gap:11px;font-size:14px}
+  .meta>.small{flex:1 0 100%}
+  #beats{display:block}
+  #beats button{font-size:16px;gap:19px;padding:14px 0}
+  .gallery{grid-template-columns:1fr;gap:30px}
+  .rule{padding-top:22px;gap:10px}
+  h1{margin:9px 0 18px}
+  figcaption{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="head">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 42"><path fill="#ff5425" d="M18 0h7l-1 12L34 2l5 5-10 10 13-2v8l-13-1 10 10-5 5-10-10 1 13h-8l2-14L8 38l-5-6 11-11-13 2v-8l13 2L4 7l6-5 10 11Z"/><path fill="#fff6df" stroke="#121211" stroke-width="1.6" d="M3 10 8 3l15 13L37 2l-2 5 7-4-13 17 14 15-8-3 2 6-14-12L6 42l3-9-7 3 14-15Z"/></svg>ByeClaude Kit</div>
+  <div class="edition"><span>///</span>COUNTERPUNCH &nbsp; 02</div>
+  <nav class="switch" aria-label="Language"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">EN</button></nav>
+</div></header>
+<main>
+ <div class="layout">
+  <div class="player">
+   <div class="screen">
+    <video id="v" playsinline preload="metadata" poster="byeclaude-cn-cover.png" src="byeclaude-cn.mp4"></video>
+    <button id="open" class="open" aria-label="播放"></button>
+   </div>
+   <div class="bar"><button id="play"></button><button id="sound" class="sound"></button><time id="time" class="readout">00:00 / 00:30</time></div>
+   <div id="files" class="meta"></div>
+  </div>
+  <aside>
+    <div class="info" style="color:var(--accent)">#DeClaude &nbsp; / &nbsp; 125 BPM</div>
+    <h1 id="title"></h1><div id="beats"></div>
+    <p id="note" class="note"></p>
+  </aside>
+ </div>
+ <section>
+  <div class="rule"><h2 id="posters"></h2><div id="download" class="small"></div></div>
+  <div id="gallery" class="gallery"></div>
+ </section>
+</main>
+<footer><p class="note" id="credits"></p></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const v=$('v')
+const times=[0,4.5,7.5,12.5,18,22,26]
+let zh=true
+const t=(c,e)=>zh?c:e
+const pad=n=>String(Math.floor(n)).padStart(2,'0')
+const format=s=>'00:'+pad(s)
+function paint(){
+  $('play').textContent=v.paused?'▶ '+t('播放','Play'):'Ⅱ '+t('暂停','Pause')
+  $('open').setAttribute('aria-label',$('play').textContent)
+  $('sound').textContent=v.muted?t('打开声音','Unmute'):t('静音','Mute')
+  $('sound').setAttribute('aria-pressed',String(v.muted))
+  $('time').textContent=format(v.currentTime)+' / 00:30'
+  const active=times.findLastIndex(sec=>v.currentTime>=sec)
+  Array.from($('beats').children,(node,i)=>node.setAttribute('aria-current',String(i===active)))
+}
+function start(){
+  v.controls=true
+  $('open').hidden=true
+  v.play().catch(err=>{if(err.name!=='AbortError')$('note').textContent=t('请先完整解压素材包，再播放 MP4。','Extract the whole media kit before playback.')})
+}
+function edition(lang){
+  zh=lang==='zh'
+  document.documentElement.lang=zh?'zh-Hans':'en'
+  document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
+  const file=zh?'byeclaude-cn':'byeclaude-x-en'
+  if(v.getAttribute('src')!==file+'.mp4'){
+    const pos=v.currentTime,playing=!v.paused
+    v.poster=file+'-cover.png'
+    v.src=file+'.mp4'
+    if(pos>0) v.currentTime=pos
+    if(playing) start()
+  }
+  const chapters=t(['三道封条','砸开封锁','带走会话和配置','接着修同一个错误','只读检查与回退','交割单盖章','离开 Claude'],
+    ['Three warnings','Break the seal','Move sessions and config','Pick up the failing test','Audit and rollback','Stamp the receipt','Leave Claude'])
+  $('title').textContent=t('反击版放映室','Counterpunch')
+  $('posters').textContent=t('海报与封面','Posters and cover')
+  $('download').textContent=t('点图保存原图','Select a print to save the PNG')
+  $('note').textContent=t('封条为情景演绎。两轮示例对话使用了本机真实测试输出，回执只显示演示计数。','The warnings are dramatized. The two-turn example uses real local test output. The receipt shows demo counts.')
+  $('credits').textContent=t('独立项目，与 Anthropic 无隶属关系。画面、配乐和拟音由 ByeClaude Kit 原创制作。','Independent project, unaffiliated with Anthropic. Original artwork, score and sound design by ByeClaude Kit.')
+  $('beats').replaceChildren(...times.map((sec,i)=>{
+    const b=document.createElement('button')
+    b.innerHTML=`<time>${format(sec)}${sec%1?'.5':'.0'}</time>${chapters[i]}`
+    b.onclick=()=>{ v.currentTime=sec; start() }
+    return b
+  }))
+  $('files').innerHTML='<span class="small">1920 × 1080 &nbsp; / &nbsp; 30 FPS</span>'+
+    [['.mp4','1080p'],['-720p.mp4','720p'],['.gif','GIF'],['-cover.png',t('封面','Cover')]].map(([ext,label])=>
+      `<a download href="${file+ext}">${label} ↓</a>`).join('')
+  const cards=[
+    ['cards/x-counterpunch-1920x1080-'+lang,t('别碰我的代码','Hands off my work'),'1920×1080'],
+    [file+'-cover',t('三道封条','Three warnings'),'1920×1080'],
+    ['cards/x-before-after-1600x900-'+lang,t('搬家前后','Before and after'),'1600×900'],
+    ['cards/x-desktop-audit-1600x900-'+lang,t('桌面自查','Desktop audit'),'1600×900'],
+    ['cards/github-social-preview-1280x640','GitHub','1280×640'],
+    ['cards/x-receipt-showcase-1200x1350',t('交割单 · 8∶9','Exit receipt · 8∶9'),'1200×1350'],
+    ['cards/x-receipt-showcase-1200x1500',t('交割单 · 4∶5','Exit receipt · 4∶5'),'1200×1500']]
+  $('gallery').innerHTML=cards.map(([path,label,size])=>`<figure><a href="${path}.png" download><img src="${path}.png" alt="${label}"><figcaption>${label}<span>${size} ↓</span></figcaption></a></figure>`).join('')
+  v.setAttribute('aria-label',$('title').textContent)
+  paint()
+}
+$('open').onclick=start
+$('play').onclick=()=>v.paused?start():v.pause()
+$('sound').onclick=()=>{v.muted=!v.muted;paint()}
+document.querySelectorAll('button[data-lang]').forEach(b=>b.onclick=()=>edition(b.dataset.lang))
+for(const ev of ['play','pause','volumechange','seeked','timeupdate','loadedmetadata']) v.addEventListener(ev,paint)
+edition('zh')
+</script>
+</body>
+</html>
