@@ -10,6 +10,8 @@ const files = ['README.md','README.zh-CN.md','docs/migration.md','docs/shield.md
 const read = (path: string) => readFileSync(path,'utf8').replaceAll('\r\n','\n')
 const scripts = JSON.parse(read('package.json')).scripts as Record<string,string>
 const homes = profile({ home:resolve('synthetic-home'),project:resolve('synthetic-project') })
+const candidate = VERSION.includes('-')
+const ref = candidate ? 'v' + VERSION : 'main'
 
 it.each(files)('validates local links and parses every CLI example in %s without invoking it', file => {
   const body = read(file)
@@ -17,8 +19,8 @@ it.each(files)('validates local links and parses every CLI example in %s without
   for (const [,target,image] of body.matchAll(/\]\(([^)\s]+)\)|<img [^>]*?src="([^"]+)"/g)) {
     const link = target ?? image
     if (!link || link.startsWith('#')) continue
-    const path = link.replace('https://github.com/cookiesheep/byeclaude-kit/blob/v' + VERSION + '/','')
-      .replace('https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/v' + VERSION + '/','')
+    const path = link.replace('https://github.com/cookiesheep/byeclaude-kit/blob/' + ref + '/','')
+      .replace('https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/' + ref + '/','')
     if (/^https:\/\//.test(path) || /^http:\/\/127\.0\.0\.1:43103(?:\/|$)/.test(path)) continue
     expect(existsSync(resolve(dirname(file),path.split('#')[0]!)),path).toBe(true)
   }
@@ -33,7 +35,7 @@ it.each(files)('validates local links and parses every CLI example in %s without
   }
 })
 
-it('keeps both quickstarts consistent with the package, receipt renderer and pinned release', () => {
+it('keeps both quickstarts consistent with the package, receipt renderer and distribution channel', () => {
   const guide = (file: string) => Array.from(read(file).matchAll(/```sh\n([\s\S]+?)```/g), m => m[1])
   expect(guide(files[0]!)).toEqual(guide(files[1]!))
   const svg = receiptSvg({ sessions:12, skills:4, mcp:2, memoryChars:18360, coveredLines:720 },'preview')
@@ -42,21 +44,34 @@ it('keeps both quickstarts consistent with the package, receipt renderer and pin
   expect(pkg.version).toBe(VERSION)
   expect(new Set(Object.values(pkg.bin))).toEqual(new Set(['dist/cli/src/main.js']))
   expect(Object.keys(pkg.bin).sort()).toEqual(['byeclaude','byeclaude-kit'])
-  const runner = 'npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v' + VERSION
+  const runner = candidate
+    ? 'npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v' + VERSION
+    : 'npx byeclaude-kit'
   expect(read('apps/observatory/src/evidence.ts')).toContain(runner)
   for (const file of files.slice(0,2)) {
     const doc = read(file)
-    expect(doc).toContain(runner)
+    expect(guide(file)[0]).toBe(runner + '\n')
+    if (!candidate) {
+      expect(doc).toContain('npm install -g byeclaude-kit\n')
+      expect(doc).toContain('https://www.npmjs.com/package/byeclaude-kit')
+      expect(doc).not.toMatch(/codeload\.github|候选版|\bRC\b|\/v\d+\.\d+\.\d+\//)
+    }
     expect(doc).toContain('npx byeclaude-kit')
     expect(doc).toContain('byeclaude migrate --dry-run\nbyeclaude migrate --apply\ncodex resume')
     expect(doc).not.toMatch(/xiaohongshu|小红书/i)
     expect(doc).toMatch(/--copy x\n.*--copy hn\n.*--copy v2ex/)
     const first = doc.split('\n').slice(0,30).join('\n')
+    expect(first).toContain(runner)
     expect(first).toContain('docs/hero.svg')
     expect(first).toContain('docs/receipt.svg')
     expect(doc).toContain('docs/observatory-card.svg')
     expect(doc).toContain('docs/observatory-sample.json')
   }
+})
+
+it('runs the source launcher with the same version as the published executable', () => {
+  const version = execFileSync(process.execPath,['scripts/try.mjs','--version'],{encoding:'utf8',stdio:'pipe'})
+  expect(version.trim()).toBe(VERSION)
 })
 
 it('keeps the lowest tested Node release in the workspace, package and operating system matrix', () => {

@@ -28,6 +28,7 @@
     "test:codex": "node scripts/verify-codex.mjs",
     "ci:codex": "node scripts/ci-codex.mjs",
     "preflight": "npm run build:cli && node scripts/preflight.mjs",
+    "release:stable": "node scripts/prepare-stable.mjs",
     "example:receipt": "node scripts/receipt-example.mjs",
     "art": "node scripts/brand-art.mjs && npm run example:receipt"
   },
