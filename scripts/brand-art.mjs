@@ -44,7 +44,7 @@ function headline(label,x,y,height,width,color) {
 
 const letter = (x, y, label, size, c, w = 850) => `<text x="${x}" y="${y}" font-family="${mono}" font-size="${size}" font-weight="${w}" fill="${c}">${label}</text>`
 function banner() {
-  return svg(1200,464,'ByeClaude Kit · Bye, Claude. Keep your work. Sessions to Codex or OpenCode. Configuration to Codex, Gemini CLI or Cursor.',`
+  return svg(1200,464,'ByeClaude Kit · Bye, Claude. My PC. Ask first. Sessions to Codex or OpenCode. Configuration to Codex, Gemini CLI or Cursor.',`
  <rect width="1200" height="464" fill="${vermilion}"/>
  ${halftone('sleeve-hatch',ink)}${halftone('case-hatch',paper)}
  <path d="M0 12L234 0 0 291ZM1200 83L1200 399L736 399Z" fill="url(#sleeve-hatch)" opacity=".43"/>
@@ -68,7 +68,7 @@ function banner() {
  </g>
  <g transform="translate(337 328) rotate(-4)">
   ${torn(458,56,ink)}
-  ${typeset(229,40,'KEEP YOUR WORK.',39,paper)}
+  ${typeset(229,40,'MY PC. ASK FIRST.',39,paper)}
  </g>
  <g transform="translate(1009 246) rotate(9)">
     <path d="M-218-53h41m-58 23h60m-37 23h36" stroke="${ink}" stroke-width="6"/>

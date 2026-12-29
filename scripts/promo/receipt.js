@@ -53,7 +53,7 @@ function outro(f) {
     +row(copy.credit,91,1021,43,P,'Sans',1733,660)
 }
 function frame(f) {
-  const scenes=[intro,lock,work,move,resume,audit,checkout,outro]
+  const scenes=[intro,challenge,reply,move,resume,audit,checkout,outro]
   const index=cues.cuts.findLastIndex(n=>n<=f)
   return scenes[index](f)
 }

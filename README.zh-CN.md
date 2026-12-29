@@ -1,8 +1,8 @@
-# <img src="docs/hero.svg" width="100%" alt="ByeClaude Kit · 告别 Claude，带走会话、技能、MCP 和记忆">
+# <img src="docs/hero.svg" width="100%" alt="ByeClaude Kit · 我的电脑，先问我。离线自查，带走会话和配置。">
 
-**Claude，我不用了。我的工作，我带走。**
+**Anthropic，要查我的电脑，先问我。**
 
-本地会话能去 **Codex 或 OpenCode**。规则、技能和 MCP 能搬到 **Codex、Gemini CLI 或 Cursor**。
+离线检查 Claude 桌面端留下的痕迹。想换工具，把 Claude Code 会话带到 **Codex 或 OpenCode**，把规则、技能和 MCP 配置带到 **Codex、Gemini CLI 或 Cursor**。
 
 [![CI](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/toolkit-MIT-333333)](LICENSE)
@@ -17,11 +17,23 @@
 npx byeclaude-kit
 ```
 
-<img align="right" width="158" alt="标有 PREVIEW 的分手交割单，数字均为演示值" src="docs/receipt.svg">
-
 核对文件清单后再输入 `yes`。原始对话留在原处。
 
-**想在 Codex 原生续聊？** 先[全局安装 CLI](#全局安装)和 [Codex CLI](https://developers.openai.com/codex/cli/)，再回到项目目录。先看预览再写入，回读通过后续聊。
+**只想查隐私风险？** 单独运行只读体检就行。
+
+```sh
+npx byeclaude-kit audit
+```
+
+<img align="right" width="158" alt="标有 PREVIEW 的分手交割单，数字均为演示值" src="docs/receipt.svg">
+
+`npx` 可能需要联网下载工具。体检本身全程离线。[怎么看检查结果](#2-只读体检)。
+
+**想在 Codex 接着聊？** 先[全局安装 CLI](#全局安装)和 [Codex CLI](https://developers.openai.com/codex/cli/)，再回到项目目录。逐行执行，核对预览后再写入，回读通过后续聊。
+
+默认处理当前项目的会话、用户和项目配置，以及**所有本地 Claude 项目**的记忆笔记。只想带走当前项目的对话，给两条迁移命令都加上 `--sessions-only`。右侧 PREVIEW 小票使用演示数字。
+
+<br clear="both">
 
 ```sh
 byeclaude migrate --dry-run
@@ -29,11 +41,7 @@ byeclaude migrate --apply
 codex resume
 ```
 
-默认处理当前项目的会话、用户和项目配置，以及**所有本地 Claude 项目**的记忆笔记。只想带走当前项目的对话，给两条迁移命令都加上 `--sessions-only`。右侧 PREVIEW 小票使用演示数字。
-
-<br clear="both">
-
-哪个测试挂了，试过哪两种修法，哪条路已经走不通，你都查过了。凭什么换家公司的工具，就得从头交代一遍？用 `codex resume` 打开导入的会话，翻到上一轮对话和能迁移的工具结果，接着写代码。
+**接着上一句写。** 比如购物车测试预期是 42，实际只有 40。你已经排除了舍入误差，上一次工具调用又查到手续费是 2。用 `codex resume` 打开导入的会话，直接说“把手续费加上”。前面的对话和受支持的工具结果都在。
 
 **本地迁移 · 运行时零 npm 依赖 · 验收不调用模型 · CLI 默认不上报**
 
@@ -75,7 +83,9 @@ codex resume SESSION_ID
 
 ### 2. 只读体检
 
-离线检查 Desktop 文件、进程启动日志、遥测配置、异常指令和疑似明文凭证。
+据 [Anthropic 的说明](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)，2026 年 12 月的 Claude 桌面端测试在部分设备上收集了杀毒软件状态、是否使用 VPN 或代理等信息。测试已结束，终端里的 Claude Code 不在这次测试范围内。
+
+体检会离线检查桌面端文件、进程启动日志、遥测配置、异常指令和疑似明文凭证。只找到 `umber-finch` 文件，无法确认检查是否运行过。有启动日志，也无法据此确认哪些数据传了出去。[逐项解读检查结果](docs/shield.md#read-local-evidence--只读体检)。
 
 ```sh
 byeclaude audit --json

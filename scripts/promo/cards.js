@@ -4,14 +4,14 @@ function split() {
   const r=random(1153)
   const edge=Array.from({length:77},(_,i)=>[Math.round(693-1.18*i+38*r()),i*12])
   const d='M0 0L'+edge.map(v=>v.join(' ')).join(' ')+'H0Z'
-  const a=cn?['平台','锁死。','封号 / 拒答 / 扫描','半年的对话，','说丢就丢？','Skills 和 MCP 也得重配？']:
-    ['VENDOR','LOCK-IN','BANS / REFUSALS / SCANS','Six months of','context, gone?','Rebuild skills and MCP?']
+  const a=cn?['我的电脑，','我做主。','检查之前，先问我。','想换工具，','舍不得对话？','会话和配置可以带走。']:
+    ['MY PC.','MY RULES.','ASK BEFORE YOU CHECK.','Leaving Claude?','Keep your chats.','Bring your skills and MCP, too.']
   const b=cn?['一条命令','带走。','保留原件 · 可回退','10 秒内完成一次演示迁移¹','¹ 单个测试会话，已安装 CLI，耗时因项目而异。']:
     ['1-COMMAND','CLEAN EXIT','Keep originals · Roll back','Under 10s in one local demo¹','¹ One test thread. Installed CLI. Times vary.']
   return rect(0,0,1600,900,O)+path('M1066 0H1600V405L1277 66ZM1600 692L1281 898H1600Z',dot('dots'))
     +group(tr(14,0),path(d,P))+path(d,K)+path('M0 0H327L0 87ZM0 775L108 900H0Z',dot('dial'))
-    +group(tr(58,92,-5),ink(a[0],0,0,cn?222:328,108,P)+ink(a[1],0,127,cn?301:357,133,O))
-    +group(tr(465,146,7),ripped(164,176,P)+burst(82,81,147))
+    +group(tr(58,92,-5),ink(a[0],0,0,cn?386:328,cn?85:108,P)+ink(a[1],0,127,cn?341:351,cn?104:133,O))
+    +group(tr(487,146,7),ripped(164,176,P)+burst(82,81,147))
     +tape(a[2],50,393,554,79,-4,P,K,'Mono')
     +ink(a[3],55,510,cn?423:481,cn?68:60,P,'Sans')
     +ink(a[4],55,606,cn?396:489,cn?71:73,P,'Sans')
@@ -52,7 +52,7 @@ function auditCard() {
     +rows+rect(0,720,1600,180,K)
     +ink('npx byeclaude-kit audit',69,758,cn?722:730,59,P,'Mono')
     +rect(816,756,30,66,Y)
-    +row(cn?'发现配置，不能证明数据外传。':'Settings can’t prove data was sent.',920,786,37,Y,'Sans',634,730)
+    +row(cn?'发现文件，不能证明数据外传。':'Files alone can’t prove a transfer.',920,786,37,Y,'Sans',634,730)
     +row(cn?'没发现，也不能排除过去发生过。':'A clean result can’t rule out past activity.',920,848,35,P,'Sans',634,680)
 }
 function showcase() {
@@ -68,7 +68,7 @@ function social() {
     +group(tr(92,188,-9),ripped(272,289,P,5)+burst(130,134,244))
     +group(tr(424,162,-3),ink('BYE,',0,0,268,119)+rays(283,69,-10,.77)
       +ink('CLAUDE.',1,146,408,120))
-    +flightCase(1048,349,.754,-6)+tape('KEEP YOUR WORK.',411,459,484,74,-3,K,P,'Sans')
+    +flightCase(1048,349,.754,-6)+tape('MY PC. ASK FIRST.',411,459,484,74,-3,K,P,'Sans')
     +row('ByeClaude Kit',426,103,43,K,'Sans',304,880)+row('/  MIT',779,102,36,K)
 }
 function cover() {
@@ -78,7 +78,7 @@ window.cards=[
   ['x-before-after-1600x900-'+lang,1600,900,split],
   ['x-desktop-audit-1600x900-'+lang,1600,900,auditCard],
   ['cover-'+lang,1920,1080,cover],
-  ['x-counterpunch-1920x1080-'+lang,1920,1080,()=>lock(156,true)],
+  ['x-counterpunch-1920x1080-'+lang,1920,1080,()=>challenge(156,true)],
   ...(cn?[]:[['x-receipt-showcase-1200x1350',1200,1350,showcase],['github-social-preview-1280x640',1280,640,social],
     ['x-receipt-showcase-1200x1500',1200,1500,()=>rect(0,0,1200,1500,K)+group(tr(0,75),showcase())]]),
 ]

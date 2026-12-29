@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<title>ByeClaude Kit — 反击版 / Counterpunch</title>
+<title>ByeClaude Kit — 先问我 / Ask First</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#fff6df;--accent:#ff5425;--gold:#ffda38;--ink:#121211;--muted:#b9b5a7;--line:#48473f}
@@ -91,7 +91,7 @@ footer p{border-top:1px solid var(--line);padding-top:18px}
 <body>
 <header><div class="head">
   <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 42"><path fill="#ff5425" d="M18 0h7l-1 12L34 2l5 5-10 10 13-2v8l-13-1 10 10-5 5-10-10 1 13h-8l2-14L8 38l-5-6 11-11-13 2v-8l13 2L4 7l6-5 10 11Z"/><path fill="#fff6df" stroke="#121211" stroke-width="1.6" d="M3 10 8 3l15 13L37 2l-2 5 7-4-13 17 14 15-8-3 2 6-14-12L6 42l3-9-7 3 14-15Z"/></svg>ByeClaude Kit</div>
-  <div class="edition"><span>///</span>COUNTERPUNCH &nbsp; 02</div>
+  <div class="edition"><span>///</span>ASK FIRST &nbsp; 03</div>
   <nav class="switch" aria-label="Language"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">EN</button></nav>
 </div></header>
 <main>
@@ -151,12 +151,12 @@ function edition(lang){
     if(pos>0) v.currentTime=pos
     if(playing) start()
   }
-  const chapters=t(['三道封条','砸开封锁','带走会话和配置','接着修同一个错误','只读检查与回退','交割单盖章','离开 Claude'],
-    ['Three warnings','Break the seal','Move sessions and config','Pick up the failing test','Audit and rollback','Stamp the receipt','Leave Claude'])
-  $('title').textContent=t('反击版放映室','Counterpunch')
+  const chapters=t(['桌面端查了什么','查之前先问我','带走会话和配置','接着修同一个错误','只读检查与回退','交割单盖章','离开 Claude'],
+    ['The Desktop test','Ask me first','Move sessions and config','Pick up the failing test','Audit and rollback','Stamp the receipt','Leave Claude'])
+  $('title').textContent=t('我的电脑，先问我。','My PC. Ask first.')
   $('posters').textContent=t('海报与封面','Posters and cover')
   $('download').textContent=t('点图保存原图','Select a print to save the PNG')
-  $('note').textContent=t('封条为情景演绎。两轮示例对话使用了本机真实测试输出，回执只显示演示计数。','The warnings are dramatized. The two-turn example uses real local test output. The receipt shows demo counts.')
+  $('note').textContent=t('封条取材于 Anthropic 对 2026 年 12 月桌面端测试的说明。测试已结束，各设备涉及的信息不同。终端演示使用合成对话和真实测试输出，小票显示演示数字。','The strips refer to Anthropic’s December 2026 Desktop test. It has ended. Data varied by device. The separate demo uses a synthetic thread, real test output and sample counts.')
   $('credits').textContent=t('独立项目，与 Anthropic 无隶属关系。画面、配乐和拟音由 ByeClaude Kit 原创制作。','Independent project, unaffiliated with Anthropic. Original artwork, score and sound design by ByeClaude Kit.')
   $('beats').replaceChildren(...times.map((sec,i)=>{
     const b=document.createElement('button')
@@ -168,8 +168,8 @@ function edition(lang){
     [['.mp4','1080p'],['-720p.mp4','720p'],['.gif','GIF'],['-cover.png',t('封面','Cover')]].map(([ext,label])=>
       `<a download href="${file+ext}">${label} ↓</a>`).join('')
   const cards=[
-    ['cards/x-counterpunch-1920x1080-'+lang,t('别碰我的代码','Hands off my work'),'1920×1080'],
-    [file+'-cover',t('三道封条','Three warnings'),'1920×1080'],
+    ['cards/x-counterpunch-1920x1080-'+lang,t('别碰我的电脑','Hands off my PC'),'1920×1080'],
+    [file+'-cover',t('桌面端三问','Three questions'),'1920×1080'],
     ['cards/x-before-after-1600x900-'+lang,t('搬家前后','Before and after'),'1600×900'],
     ['cards/x-desktop-audit-1600x900-'+lang,t('桌面自查','Desktop audit'),'1600×900'],
     ['cards/github-social-preview-1280x640','GitHub','1280×640'],

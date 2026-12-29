@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 464" width="1200" height="464" fill="none" role="img">
-<title>ByeClaude Kit · Bye, Claude. Keep your work. Sessions to Codex or OpenCode. Configuration to Codex, Gemini CLI or Cursor.</title>
+<title>ByeClaude Kit · Bye, Claude. My PC. Ask first. Sessions to Codex or OpenCode. Configuration to Codex, Gemini CLI or Cursor.</title>
 
  <rect width="1200" height="464" fill="#ff5425"/>
  <defs><pattern id="sleeve-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
@@ -33,7 +33,7 @@
  </g>
  <g transform="translate(337 328) rotate(-4)">
   <path fill="#121211" d="M0 0 3 3 2 6 -3 8 -3 11 1 14 4 17 1 20 -3 22 -2 25 2 28 3 31 0 34 -4 36 -1 39 3 42 3 45 -1 48 -4 50 0 53 458 53 454 50 457 48 461 45 461 42 457 39 454 36 458 34 461 31 460 28 456 25 455 22 459 20 462 17 459 14 455 11 455 8 460 6 461 3 458 0Z"/>
-  <text transform="translate(229 40)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="39" letter-spacing="-.4" font-weight="900" stroke="#fff6df" stroke-width=".4" fill="#fff6df">KEEP YOUR WORK.</text>
+  <text transform="translate(229 40)" text-anchor="middle" font-family="'Arial Black','Arial','Liberation Sans',sans-serif" font-size="39" letter-spacing="-.4" font-weight="900" stroke="#fff6df" stroke-width=".4" fill="#fff6df">MY PC. ASK FIRST.</text>
  </g>
  <g transform="translate(1009 246) rotate(9)">
     <path d="M-218-53h41m-58 23h60m-37 23h36" stroke="#121211" stroke-width="6"/>

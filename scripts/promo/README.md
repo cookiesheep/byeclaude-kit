@@ -1,6 +1,6 @@
-# Counterpunch · ByeClaude Kit
+# Ask First · ByeClaude Kit
 
-The two 30-second cuts share `cues.json`, one original instrumental score and the screen-print shapes from the project. The warning notices are dramatic illustrations. The example uses a synthetic troubleshooting thread with local command results. No transcript from a real account is needed.
+The two 30-second cuts share `cues.json`, one original instrumental score and the screen-print shapes from the project. The protest strips ask about three categories in [Anthropic’s description of its December 2026 Desktop test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude). That test is over. The strips do not describe findings on the viewer’s computer. The terminal scene demonstrates migration separately. The example uses a synthetic troubleshooting thread with local command results. No transcript from a real account is needed.
 
 ## Build away from the CLI
 

@@ -1,8 +1,8 @@
-# <img src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/hero.svg" width="100%" alt="ByeClaude Kit · Leave Claude with your sessions, skills, MCP and memory">
+# <img src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/hero.svg" width="100%" alt="ByeClaude Kit · My PC. Ask first. Audit Claude Desktop and take your work with you.">
 
-**I’m leaving Claude. My work comes with me.**
+**Anthropic, ask before you check my computer.**
 
-Move local sessions to **Codex or OpenCode**. Take your setup to **Codex, Gemini CLI or Cursor**.
+Check for Claude Desktop traces offline. Take Claude Code sessions to **Codex or OpenCode** and your setup to **Codex, Gemini CLI or Cursor**.
 
 [![CI](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/toolkit-MIT-333333)](https://github.com/cookiesheep/byeclaude-kit/blob/main/LICENSE)
@@ -17,11 +17,23 @@ Run [byeclaude-kit](https://www.npmjs.com/package/byeclaude-kit) in your project
 npx byeclaude-kit
 ```
 
-<img align="right" width="158" alt="PREVIEW exit receipt with example counts" src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/receipt.svg">
-
 Review the files before typing `yes`. Your originals stay put.
 
-**For native Codex sessions**, [install the CLI](#install-globally) and [Codex CLI](https://developers.openai.com/codex/cli/). Review the first command’s preview before applying. Resume after verification.
+**Just want a privacy check?** Run the read-only audit on its own.
+
+```sh
+npx byeclaude-kit audit
+```
+
+<img align="right" width="158" alt="PREVIEW exit receipt with example counts" src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/receipt.svg">
+
+`npx` may download the CLI. The audit itself runs offline. [See what the results mean](#2-audit-local-traces).
+
+**To resume in Codex**, [install the CLI](#install-globally) and [Codex CLI](https://developers.openai.com/codex/cli/). Run each line separately. Review the preview before applying, then resume after verification.
+
+The default includes this project’s sessions, user and project settings, and memory notes from **all local Claude projects**. For this project’s history alone, add `--sessions-only` to both migration commands. The PREVIEW receipt uses example counts.
+
+<br clear="both">
 
 ```sh
 byeclaude migrate --dry-run
@@ -29,11 +41,7 @@ byeclaude migrate --apply
 codex resume
 ```
 
-The default includes this project’s sessions, user and project settings, and memory notes from **all local Claude projects**. For this project’s history alone, add `--sessions-only` to both migration commands. The PREVIEW receipt uses example counts.
-
-<br clear="both">
-
-You already found the failing test, tried two fixes and ruled one out. No company should get to make you explain all that again. Open the imported thread in `codex resume` and pick up from the last exchange, including supported tool results.
+**Pick up where you left off.** Your cart test expected 42 and got 40. You ruled out rounding. The last tool result showed a fee of 2. Open the imported thread in `codex resume` and ask it to apply the fee. The conversation and supported tool results are already there.
 
 **Local migration · Zero runtime npm dependencies · No model call during verification · No automatic CLI reports**
 
@@ -75,7 +83,9 @@ codex resume SESSION_ID
 
 ### 2. Audit local traces
 
-Check Desktop files, worker startup logs, telemetry settings, suspicious instructions and possible plaintext secrets. The audit is read-only and offline.
+[Anthropic says](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) its December 2026 Claude Desktop test collected information such as antivirus status and VPN or proxy use on some devices. It has ended. The test excluded Claude Code in the terminal.
+
+The offline audit checks Desktop files, worker startup logs, telemetry settings, suspicious instructions and possible plaintext secrets. An `umber-finch` file alone cannot tell you whether the check ran. A startup log cannot tell you what left your machine. [How to read each finding](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/shield.md#read-local-evidence--只读体检).
 
 ```sh
 byeclaude audit --json

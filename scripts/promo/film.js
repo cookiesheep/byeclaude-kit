@@ -32,17 +32,26 @@ function ultimatum(f) {
     +group(tr(176,-71,-1.85),ripped(693,164,Y,9)+ink(copy.enough,37,16,617,131,K))
     +underline(-865,80,726,O))
 }
+// Keep the Desktop test distinct from the coding demo behind the first cut.
+function desktopPanel() {
+  return rect(72,335,942,544,dot('dust'))+
+    group(tr(543,617,-6),rect(-209,-164,418,289,P,19)+rect(-188,-142,376,225,K,6)
+      +path('M-43 117H43L57 166H112V186H-112V166H-57Z',P)
+      +point(0,103,8,K)+ink('?',-49,-119,98,176,Y))
+}
 function openingPlate(f) {
   const protest=f>=96
-  const lines=[rect(0,0,1920,1080,W),terminal(72,227,942,693,copy.task,'','warm'),
-    row('$ npm test',137,422,63,W),fault(f,512,10,4,true),
-    ink(copy.opener[0],1162,385,cn?510:576,cn?118:121,K,'Book'),
-    ink(copy.opener[1],1140,551,cn?590:670,cn?128:111,K,'Book'),
+  const desktop=f>=cues.warnings[0]
+  const lines=[rect(0,0,1920,1080,W),terminal(72,227,942,693,desktop?'Claude Desktop':copy.task,'','warm'),
+    desktop ? desktopPanel() : row('$ npm test',137,422,63,W)+fault(f,512,10,4,true),
+    ink(desktop?'Claude':copy.opener[0],1162,385,cn?510:576,cn?118:121,K,'Book'),
+    ink(desktop?(cn?'桌面端':'Desktop'):copy.opener[1],1140,551,cn?590:670,cn?128:111,K,'Book'),
     group(tr(1551,293,0,5.5)+' translate(-12 -10)',art.star.replace(O,'#ca6842'))]
-  if ((f%24)<15) lines.push(rect(153,818,31,60,'#efca92'))
+  if (!desktop && (f%24)<15) lines.push(rect(153,818,31,60,'#efca92'))
   lines.push(copy.warnings.map((s,i)=>penalty(s,i,f)).join(''))
   if (protest) lines.push(ultimatum(f))
-  lines.push(ink('CLAUDE CODE   /   '+copy.demo,84,989,cn?492:630,cn?43:40,'#48433e','Mono'))
+  else if (desktop) lines.push(ink(copy.question,88,56,cn?1420:1660,122,K)+underline(91,189,570,O))
+  lines.push(ink(desktop?copy.test:'CLAUDE CODE   /   '+copy.demo,84,985,desktop?875:503,44,'#393530','Mono'))
   if (protest) lines.push(ink('#DeClaude',1027,982,295,48,K,'Sans'),
     rect(1360,978,5,59,O),ink('ByeClaude Kit',1404,979,432,51,K,'Sans'))
   return lines.join('')
@@ -77,7 +86,7 @@ function counterpunch(f) {
     +pressure(807,164,567,P,84)+'</g>'
     +chips(868,298,age,736)+fist(cx,y+134+68*u,1.97*kick,-34-6*u,1-u*.64)
 }
-function lock(f,poster=false) {
+function challenge(f,poster=false) {
   if (f<143) return counterpunch(f)
   const age=f-143
   const kick=[1.05,.981,1.014,.99][age]??1
@@ -85,14 +94,14 @@ function lock(f,poster=false) {
     ink('ANTHROPIC,',0,0,1008,186)+
     group(tr(-14,202,1),ripped(1047,265,K)+
       ink(cn?'别 碰':'HANDS OFF',38,27,971,211,Y))+
-    ink(cn?'我的代码。':'MY WORK.',10,519,1013,235)+
+    ink(cn?'我的电脑。':'MY PC.',10,519,1013,235)+
     underline(12,774,982,P)+
     row('ByeClaude Kit',11,915,70,K,'Sans',525)+
     tape('#DeClaude',581,842,420,111,2,K,P,'Sans')):
     group(tr(85,155,-3),
-    ink(copy.lock[0],0,0,1004,203)+
-    ink(copy.lock[1],0,244,cn?812:997,229)+
-    ink(copy.lock[2],0,518,cn?918:1018,cn?256:253)+
+    ink(copy.challenge[0],0,0,1004,203)+
+    ink(copy.challenge[1],0,244,cn?812:997,229)+
+    ink(copy.challenge[2],0,518,cn?918:1018,cn?256:253)+
     underline(5,808,997,P))
   const cx=1553
   const strike=group(tr(cx,474,-11,kick)+' scale(.61 1)',
@@ -103,11 +112,11 @@ function lock(f,poster=false) {
     +typeface
     +group(tr(1389,753,-9),ripped(274,259,P)+burst(135,116,249,3,seg(age,-1,6)))
 }
-function work(f) {
+function reply(f) {
   const scale=[1.036,.986,1.014,.996][f-180]??1
   return rect(0,0,1920,1080,K)+path('M0 0H739L0 224ZM1920 1080H1170L1920 767Z',dot('dial'))
-    +group(tr(960,538,-3,scale),ink(copy.work[0],-778,-411,cn?1187:1240,cn?314:310,P)+
-      rays(cn?488:541,-265,-10,1.44,Y)+ink(copy.work[1],-782,-39,cn?1548:1570,cn?339:322,Y)
+    +group(tr(960,538,-3,scale),ink(copy.reply[0],-778,-411,cn?1187:1240,cn?314:310,P)+
+      rays(cn?488:541,-265,-10,1.44,Y)+ink(copy.reply[1],-782,-39,cn?1548:1570,cn?339:322,Y)
       +(f<F(4)?'':underline(-770,cn?357:335,1547*ease(seg(f,F(4)-1,F(4)+7)),O)))
     +marks(1820,90,P)+marks(94,982,P)
 }

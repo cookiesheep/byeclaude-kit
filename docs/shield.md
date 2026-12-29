@@ -145,7 +145,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: cookiesheep/byeclaude-kit@v0.1.0-rc.2
+      - uses: cookiesheep/byeclaude-kit@v0.1.0
         with:
           scope: packages/owned
           strict: 'false'
@@ -158,12 +158,12 @@ PR 从共同祖先比较到分支最新提交。推送比较前后提交，首�
 ## Agent Skill and rollback · 技能与回退
 
 ```sh
-npx skills add cookiesheep/byeclaude-kit@v0.1.0-rc.2 --skill byeclaude-kit
+npx skills add cookiesheep/byeclaude-kit@v0.1.0 --skill byeclaude-kit
 ```
 
-Review [SKILL.md](../skills/byeclaude-kit/SKILL.md) and select your agent in the [Skills CLI](https://github.com/vercel-labs/skills). Install the toolkit CLI separately. Start a new agent session and ask “Use byeclaude-kit to audit this project and preview Shield for packages/owned. Show blockers and write nothing.”
+The separate Skills CLI requires Node.js 22.20 or newer. Review [SKILL.md](../skills/byeclaude-kit/SKILL.md) and select your agent in the [Skills CLI](https://github.com/vercel-labs/skills). Install the toolkit CLI separately. Start a new agent session and ask “Use byeclaude-kit to audit this project and preview Shield for packages/owned. Show blockers and write nothing.”
 
-检查技能文件，在安装器中选择 Codex、Claude Code 或 Cursor。另行安装 CLI。在新会话中输入「使用 byeclaude-kit 只读体检，预览 packages/owned 的 Shield 变更，列出阻塞项，先不写入」。
+Skills 安装器需要 Node.js 22.20 或更高版本。检查技能文件，在安装器中选择 Codex、Claude Code 或 Cursor。另行安装 CLI。在新会话中输入「使用 byeclaude-kit 只读体检，预览 packages/owned 的 Shield 变更，列出阻塞项，先不写入」。
 
 ```sh
 byeclaude revert --list

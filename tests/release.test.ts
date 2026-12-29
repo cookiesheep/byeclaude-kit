@@ -25,7 +25,7 @@ it.each(files)('validates local links and parses every CLI example in %s without
     expect(existsSync(resolve(dirname(file),path.split('#')[0]!)),path).toBe(true)
   }
   for (const [,script] of body.matchAll(/^npm run ([\w:-]+)/gm)) expect(scripts[script!]).toBeTruthy()
-  const commands = Array.from(body.matchAll(/^byeclaude(?:-kit)? (.+)$/gm))
+  const commands = Array.from(body.matchAll(/^(?:npx )?byeclaude(?:-kit)? (.+)$/gm))
   expect(commands.length).toBeGreaterThan(0)
   for (const [,line] of commands) {
     const argv = line!.match(/"[^"]*"|\S+/g)!.map(token => token.replace(/^"|"$/g,''))
@@ -52,6 +52,8 @@ it('keeps both quickstarts consistent with the package, receipt renderer and dis
     const doc = read(file)
     expect(guide(file)[0]).toBe(runner + '\n')
     if (!candidate) {
+      expect(guide(file)[1]).toBe('npx byeclaude-kit audit\n')
+      expect(doc.split('\n').slice(0,30)).toContain('npx byeclaude-kit audit')
       expect(doc).toContain('npm install -g byeclaude-kit\n')
       expect(doc).toContain('https://www.npmjs.com/package/byeclaude-kit')
       expect(doc).not.toMatch(/codeload\.github|候选版|\bRC\b|\/v\d+\.\d+\.\d+\//)
