@@ -51,6 +51,9 @@ jobs:
         run: npm run test:codex
       - name: Audit npm pack and install both CLI names in isolated prefixes
         run: npm run preflight
+      - name: Build a scratch image and verify its license through the CLI
+        if: matrix.os == 'ubuntu-latest'
+        run: node scripts/verify-oci.mjs --build
       - name: Verify D1 in the local Cloudflare runtime
         if: matrix.os == 'ubuntu-latest'
         run: npm run test:workerd
