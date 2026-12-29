@@ -2,13 +2,13 @@ import type { Repo } from '../../api/src/github.js'
 import { ApiError, copyText, date, escape, get, icon, modal, number, request, source, t, validRepo } from './ui.js'
 
 export function install() {
-  const command = 'npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v0.1.0-rc.2'
+  const command = 'npx byeclaude-kit'
   modal(t('Try the CLI','试用迁移工具'), `<p>${t(
     'Run this in your project with Node.js 22.13+ LTS or 24+. The wizard previews changes before writing.',
     '在目标项目内用 Node.js 22.13+ LTS 或 24+ 运行。向导先预览变更，确认后才写入。')}</p>
     <pre class="code"><code>${escape(command)}</code></pre>
     <div class="actions"><button class="button primary" id="copy-install">${icon('copy',16)}${t('Copy command','复制命令')}</button>
-    <a class="button" href="${source}/tree/v0.1.0-rc.2">GitHub ${icon('external',16)}</a></div>
+    <a class="button" href="${source}">GitHub ${icon('external',16)}</a></div>
     <p class="note">${t('Choose Codex for native sessions, OpenCode for import files, or Gemini CLI and Cursor for settings and skills. Native verification needs the Codex CLI.',
     'Codex 可原生续聊，需本机安装 Codex CLI。OpenCode 可导入会话文件。Gemini CLI 和 Cursor 可接收规则、技能和配置。')}</p>`)
   get('copy-install').onclick = () => copyText(command, get('copy-install'))

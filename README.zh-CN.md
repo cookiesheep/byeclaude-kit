@@ -11,17 +11,17 @@
 
 ## 快速开始
 
-在项目目录用 npm 和 Node.js 22.13+ LTS 或 24+ 运行**候选版向导**。`npx byeclaude-kit` 留到正式发布 npm 后使用。
+在项目目录用 npm 和 Node.js 22.13+ LTS 或 24+ 运行 [byeclaude-kit](https://www.npmjs.com/package/byeclaude-kit)。
 
 ```sh
-npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v0.1.0-rc.2
+npx byeclaude-kit
 ```
 
 <img align="right" width="158" alt="标有 PREVIEW 的分手交割单，数字均为演示值" src="docs/receipt.svg">
 
-向导从 GitHub 指定标签临时运行，原始对话留在原处。核对文件清单后再输入 `yes`。
+核对文件清单后再输入 `yes`。原始对话留在原处。
 
-**想在 Codex 原生续聊？** 先[安装候选版](#安装候选版)和 [Codex CLI](https://developers.openai.com/codex/cli/)，再回到项目目录。先看预览再写入，回读通过后续聊。
+**想在 Codex 原生续聊？** 先[全局安装 CLI](#全局安装)和 [Codex CLI](https://developers.openai.com/codex/cli/)，再回到项目目录。先看预览再写入，回读通过后续聊。
 
 ```sh
 byeclaude migrate --dry-run
@@ -37,21 +37,17 @@ codex resume
 
 **本地迁移 · 运行时零 npm 依赖 · 验收不调用模型 · CLI 默认不上报**
 
-## 安装候选版
+## 全局安装
 
-**候选版通过 GitHub 分发。** 要长期使用两个命令，请在项目外另选一个目录，用 Git 拉取指定标签并构建。需要 Node.js `^22.13.0 || >=24.0.0`。
+使用 npm 和 Node.js `^22.13.0 || >=24.0.0` 全局安装两个命令。
 
 ```sh
-git clone --branch v0.1.0-rc.2 --depth 1 https://github.com/cookiesheep/byeclaude-kit.git
-cd byeclaude-kit
-npm ci --ignore-scripts
-npm run build:cli
-npm install --global --ignore-scripts --install-links ./packages/cli
+npm install -g byeclaude-kit
 byeclaude-kit --version
 byeclaude --help
 ```
 
-预期版本为 `0.1.0-rc.2`。Node 22 可能提示 `node:sqlite` 或 TypeScript 支持仍为实验性功能。`byeclaude-kit` 和 `byeclaude` 指向同一个 CLI。切回自己的项目目录，直接运行任一命令即可进入向导。脚本调用时可给子命令加 `--json`。
+如需固定此版本，请运行 `npm install -g byeclaude-kit@0.1.0`。Node 22 可能提示 `node:sqlite` 或 TypeScript 支持仍为实验性功能。`byeclaude-kit` 和 `byeclaude` 指向同一个 CLI。在自己的项目目录直接运行任一命令即可进入向导。脚本调用时可给子命令加 `--json`。
 
 ## 哪些东西能带走？
 
@@ -162,6 +158,6 @@ npm run guard:history
 
 `test:codex` 使用本机程序和合成配置目录。`test:archive` 通过本机回环地址试跑源码入口。`test:workerd` 可能下载指定版本的 Wrangler，它需要 Node 22.19 以上版本，CI 在 Node 24 上运行该项。`preflight` 按已跟踪源码核对实际 tarball，在隔离目录测试安装、双命令和回退，全程不发包。
 
-运行 `npm run build` 后执行 `npm run art`，即可重绘标志、两张插图和预览小票。2280 × 3300 PNG 保存在 `output/release/rc.2/receipt.png`。
+运行 `npm run build` 后执行 `npm run art`，即可重绘标志、两张插图和预览小票。2280 × 3300 PNG 保存在 `output/release/0.1.0/receipt.png`。
 
 [MIT 许可](LICENSE) · 独立社区项目，与 Anthropic 和 OpenAI 无隶属关系。

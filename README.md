@@ -1,27 +1,27 @@
-# <img src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/v0.1.0-rc.2/docs/hero.svg" width="100%" alt="ByeClaude Kit · Leave Claude with your sessions, skills, MCP and memory">
+# <img src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/hero.svg" width="100%" alt="ByeClaude Kit · Leave Claude with your sessions, skills, MCP and memory">
 
 **I’m leaving Claude. My work comes with me.**
 
 Move local sessions to **Codex or OpenCode**. Take your setup to **Codex, Gemini CLI or Cursor**.
 
 [![CI](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cookiesheep/byeclaude-kit/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/toolkit-MIT-333333)](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/LICENSE)
+[![MIT](https://img.shields.io/badge/toolkit-MIT-333333)](https://github.com/cookiesheep/byeclaude-kit/blob/main/LICENSE)
 ![Node.js](https://img.shields.io/badge/Node.js-%5E22.13.0%20%7C%7C%20%3E%3D24.0.0-237a51)
-[简体中文](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/README.zh-CN.md)
+[简体中文](https://github.com/cookiesheep/byeclaude-kit/blob/main/README.zh-CN.md)
 
 ## Quick Start
 
-Run the **RC wizard** in your project with npm and Node.js 22.13+ LTS or 24+. Save `npx byeclaude-kit` for the official npm release.
+Run [byeclaude-kit](https://www.npmjs.com/package/byeclaude-kit) in your project with npm and Node.js 22.13+ LTS or 24+.
 
 ```sh
-npx --yes --ignore-scripts https://codeload.github.com/cookiesheep/byeclaude-kit/tar.gz/v0.1.0-rc.2
+npx byeclaude-kit
 ```
 
-<img align="right" width="158" alt="PREVIEW exit receipt with example counts" src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/v0.1.0-rc.2/docs/receipt.svg">
+<img align="right" width="158" alt="PREVIEW exit receipt with example counts" src="https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/receipt.svg">
 
-The wizard runs once from the GitHub tag. Review the files before typing `yes`. Your originals stay put.
+Review the files before typing `yes`. Your originals stay put.
 
-**For native Codex sessions**, [install the RC](#install-the-rc) and [Codex CLI](https://developers.openai.com/codex/cli/). Review the first command’s preview before applying. Resume after verification.
+**For native Codex sessions**, [install the CLI](#install-globally) and [Codex CLI](https://developers.openai.com/codex/cli/). Review the first command’s preview before applying. Resume after verification.
 
 ```sh
 byeclaude migrate --dry-run
@@ -37,21 +37,17 @@ You already found the failing test, tried two fixes and ruled one out. No compan
 
 **Local migration · Zero runtime npm dependencies · No model call during verification · No automatic CLI reports**
 
-## Install the RC
+## Install globally
 
-**The RC is distributed via GitHub.** For both permanent commands, build the pinned tag in a separate directory with Node.js `^22.13.0 || >=24.0.0`.
+Install both commands with npm and Node.js `^22.13.0 || >=24.0.0`.
 
 ```sh
-git clone --branch v0.1.0-rc.2 --depth 1 https://github.com/cookiesheep/byeclaude-kit.git
-cd byeclaude-kit
-npm ci --ignore-scripts
-npm run build:cli
-npm install --global --ignore-scripts --install-links ./packages/cli
+npm install -g byeclaude-kit
 byeclaude-kit --version
 byeclaude --help
 ```
 
-Expect `0.1.0-rc.2`. Node 22 may warn about experimental `node:sqlite` or TypeScript support. Both `byeclaude-kit` and `byeclaude` run the same CLI. Switch back to your project and run either name alone for the wizard, or add `--json` to a subcommand for scripts.
+To pin this release, use `npm install -g byeclaude-kit@0.1.0`. Node 22 may warn about experimental `node:sqlite` or TypeScript support. Both `byeclaude-kit` and `byeclaude` run the same CLI. In your project, run either name alone for the wizard, or add `--json` to a subcommand for scripts.
 
 ## What can I take with me?
 
@@ -63,7 +59,7 @@ Expect `0.1.0-rc.2`. Node 22 may warn about experimental `node:sqlite` or TypeSc
 | Claude Web or Desktop exports | Searchable offline HTML, Markdown, memory drafts and continuation capsules | Review excerpts before reuse. Cloud chat lists stay untouched. |
 | Rules, skills, commands, MCP and memory | Codex, Gemini CLI or Cursor configuration, plus private review files | Check permissions and scope. New Codex MCP entries start disabled. |
 
-The [migration and recovery guide](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/docs/migration.md) covers Windows, WSL, macOS and Linux, moved projects, custom profiles, multi-part exports and other clients.
+The [migration and recovery guide](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/migration.md) covers Windows, WSL, macOS and Linux, moved projects, custom profiles, multi-part exports and other clients.
 
 ## Run just the parts you want
 
@@ -94,7 +90,7 @@ byeclaude shield --scope packages/owned --holder "Example Team" --dry-run
 byeclaude shield --site ./site --edge-only --dry-run
 ```
 
-Read the [rights, packaging and edge guide](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/docs/shield.md) before applying. The [GitHub Action](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/action.yml) runs on Node 24 and checks Git history for new file headers and dependency license changes. An [agent skill](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/skills/byeclaude-kit/SKILL.md) is also available.
+Read the [rights, packaging and edge guide](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/shield.md) before applying. The [GitHub Action](https://github.com/cookiesheep/byeclaude-kit/blob/main/action.yml) runs on Node 24 and checks Git history for new file headers and dependency license changes. An [agent skill](https://github.com/cookiesheep/byeclaude-kit/blob/main/skills/byeclaude-kit/SKILL.md) is also available.
 
 ### 4. Print your exit receipt
 
@@ -131,9 +127,9 @@ Use the same project, profile and state directory. For external exports or sites
 
 ## Live Observatory
 
-[![Static local sample from 2026-12-29 at 07:29 UTC. 14 verified public repositories and 5,330 stars.](https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/v0.1.0-rc.2/docs/observatory-card.svg)](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/docs/observatory-sample.json)
+[![Static local sample from 2026-12-29 at 07:29 UTC. 14 verified public repositories and 5,330 stars.](https://raw.githubusercontent.com/cookiesheep/byeclaude-kit/main/docs/observatory-card.svg)](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/observatory-sample.json)
 
-The [sample data](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/docs/observatory-sample.json) comes from a partial local scan of real public repositories on **2026-12-29 at 07:29 UTC**. This static card contains no production aggregates. Each deployment counts three sources separately.
+The [sample data](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/observatory-sample.json) comes from a partial local scan of real public repositories on **2026-12-29 at 07:29 UTC**. This static card contains no production aggregates. Each deployment counts three sources separately.
 
 | Signal | Source | Limit |
 | --- | --- | --- |
@@ -143,11 +139,11 @@ The [sample data](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/
 
 From the toolkit checkout after `npm ci`, run `npm run build` and `npm run dev`. Open [127.0.0.1:43103](http://127.0.0.1:43103). The local database starts empty with collection off. The dashboard polls its API while visible. Manual edits in the browser receipt studio stay local and never increase totals.
 
-**CLI reporting is opt-in.** With a trusted `--observatory` origin, `receipt --preview-report` shows the destination, random batch ID, protocol version and two counts. Only a matching `--confirm-report` sends them. The receiver can see your network address. Local rollback cannot retract an accepted report. See the [Pages, Workers, D1 and reporting guide](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/docs/observatory.md) for deployments, badges and verification.
+**CLI reporting is opt-in.** With a trusted `--observatory` origin, `receipt --preview-report` shows the destination, random batch ID, protocol version and two counts. Only a matching `--confirm-report` sends them. The receiver can see your network address. Local rollback cannot retract an accepted report. See the [Pages, Workers, D1 and reporting guide](https://github.com/cookiesheep/byeclaude-kit/blob/main/docs/observatory.md) for deployments, badges and verification.
 
 ## Develop and verify
 
-Use a full clone for history checks. `npm run prepare` enables the pre-commit scanner if no hook path is set. [CI](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/.github/workflows/ci.yml) covers Ubuntu, Windows and macOS with Node 22.13.0 and 24.19.0 and a pinned Codex client.
+Use a full clone for history checks. `npm run prepare` enables the pre-commit scanner if no hook path is set. [CI](https://github.com/cookiesheep/byeclaude-kit/blob/main/.github/workflows/ci.yml) covers Ubuntu, Windows and macOS with Node 22.13.0 and 24.19.0 and a pinned Codex client.
 
 ```sh
 npm ci --ignore-scripts
@@ -162,6 +158,6 @@ npm run guard:history
 
 `test:codex` uses a local executable and a synthetic profile. `test:archive` exercises the source runner over loopback. `test:workerd` can download the pinned Wrangler tool, which requires Node 22.19+ and runs on Node 24 in CI. `preflight` checks the tarball against tracked sources, tests isolated installs, both aliases and rollback, and never publishes.
 
-To regenerate the logo, both illustrations and the preview receipt, run `npm run build` followed by `npm run art`. The 2280 × 3300 PNG goes to `output/release/rc.2/receipt.png`.
+To regenerate the logo, both illustrations and the preview receipt, run `npm run build` followed by `npm run art`. The 2280 × 3300 PNG goes to `output/release/0.1.0/receipt.png`.
 
-[MIT license](https://github.com/cookiesheep/byeclaude-kit/blob/v0.1.0-rc.2/LICENSE) · Independent community project, unaffiliated with Anthropic or OpenAI.
+[MIT license](https://github.com/cookiesheep/byeclaude-kit/blob/main/LICENSE) · Independent community project, unaffiliated with Anthropic or OpenAI.

@@ -1,8 +1,8 @@
 # Migration and recovery · 迁移与恢复
 
-For `v0.1.0-rc.2` with `byeclaude-kit` installed. `byeclaude` is the same command. Run examples from the project root. Replace uppercase placeholders and example filenames with your own.
+For `v0.1.0` with `byeclaude-kit` installed. `byeclaude` is the same command. Run examples from the project root. Replace uppercase placeholders and example filenames with your own.
 
-适用于已安装 CLI 的 `v0.1.0-rc.2`。`byeclaude` 是同一命令的简写。在项目根目录运行，按实际情况替换大写占位符和示例文件名。
+适用于已安装 CLI 的 `v0.1.0`。`byeclaude` 是同一命令的简写。在项目根目录运行，按实际情况替换大写占位符和示例文件名。
 
 ## First session · 先试一个会话
 
