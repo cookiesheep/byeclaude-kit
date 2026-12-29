@@ -1,0 +1,4859 @@
+{
+  "branch": {
+    "inspect": {
+      "counts": {
+        "messages": 6,
+        "user_messages": 3,
+        "assistant_messages": 3,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 1,
+        "thinking_unsigned": 0,
+        "tool_use": 2,
+        "tool_result": 2,
+        "tool_result_errors": 1,
+        "images": 3,
+        "invalid_tool_ids": 1
+      },
+      "loader_stats": {
+        "total_rows": 14,
+        "skipped_sidechain_or_internal": 2,
+        "siblings_added": 0,
+        "parallel_results_added": 1,
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 6
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "检查两项"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nnotes\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_slash_A_01015656",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            },
+            {
+              "id": "B",
+              "type": "function",
+              "function": {
+                "name": "Count",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_slash_A_01015656",
+          "content": "[tool execution error]\nretry\n[image omitted: url]"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "B",
+          "content": "32"
+        },
+        {
+          "role": "assistant",
+          "content": "first done"
+        },
+        {
+          "role": "user",
+          "content": "second turn"
+        },
+        {
+          "role": "assistant",
+          "content": "finished"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "检查两项"
+            },
+            {
+              "type": "image",
+              "source": {
+                "type": "base64",
+                "media_type": "image/gif",
+                "data": " R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\n"
+              }
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_slash_A_01015656",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "B",
+              "name": "Count",
+              "input": {
+                "file_path": "fixture.txt",
+                "pages": "",
+                "offset": 1000000
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_slash_A_01015656",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "retry"
+                },
+                {
+                  "type": "image",
+                  "source": {
+                    "type": "base64",
+                    "media_type": "image/gif",
+                    "data": " R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\n"
+                  }
+                },
+                {
+                  "type": "image",
+                  "source": {
+                    "type": "url",
+                    "url": "https://example.org/diagram.png"
+                  }
+                }
+              ],
+              "is_error": true
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "B",
+              "content": "32"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "first done"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id3",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "second turn"
+            }
+          ]
+        },
+        "uuid": "id4",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id4",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "finished"
+            }
+          ],
+          "id": "m5",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id5",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "inspect": {
+      "counts": {
+        "messages": 6,
+        "user_messages": 3,
+        "assistant_messages": 3,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 1,
+        "thinking_unsigned": 0,
+        "tool_use": 2,
+        "tool_result": 2,
+        "tool_result_errors": 1,
+        "images": 3,
+        "invalid_tool_ids": 1
+      },
+      "loader_stats": {
+        "total_rows": 14,
+        "skipped_sidechain_or_internal": 2,
+        "siblings_added": 0,
+        "parallel_results_added": 1,
+        "merged_same_role": 2,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 6
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "legacy"
+            },
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "legacy"
+            },
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "legacy"
+            },
+            {
+              "type": "text",
+              "text": "检查两项"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nnotes\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_slash_A_01015656",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            },
+            {
+              "id": "B",
+              "type": "function",
+              "function": {
+                "name": "Count",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_slash_A_01015656",
+          "content": "[tool execution error]\nretry\n[image omitted: url]"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "B",
+          "content": "32"
+        },
+        {
+          "role": "assistant",
+          "content": "first done"
+        },
+        {
+          "role": "user",
+          "content": "second turn"
+        },
+        {
+          "role": "assistant",
+          "content": "finished"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "legacy"
+            },
+            {
+              "type": "text",
+              "text": "检查两项"
+            },
+            {
+              "type": "image",
+              "source": {
+                "type": "base64",
+                "media_type": "image/gif",
+                "data": " R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\n"
+              }
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_slash_A_01015656",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "B",
+              "name": "Count",
+              "input": {
+                "file_path": "fixture.txt",
+                "pages": "",
+                "offset": 1000000
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_slash_A_01015656",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "retry"
+                },
+                {
+                  "type": "image",
+                  "source": {
+                    "type": "base64",
+                    "media_type": "image/gif",
+                    "data": " R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\n"
+                  }
+                },
+                {
+                  "type": "image",
+                  "source": {
+                    "type": "url",
+                    "url": "https://example.org/diagram.png"
+                  }
+                }
+              ],
+              "is_error": true
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "B",
+              "content": "32"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "first done"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id3",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "second turn"
+            }
+          ]
+        },
+        "uuid": "id4",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id4",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "finished"
+            }
+          ],
+          "id": "m5",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id5",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "legacy"
+            },
+            {
+              "type": "input_text",
+              "text": "检查两项"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnotes\n</previous_reasoning>"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_slash_A_01015656",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "B",
+          "name": "Count",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_slash_A_01015656",
+          "output": [
+            {
+              "type": "input_text",
+              "text": "[tool execution error]"
+            },
+            {
+              "type": "input_text",
+              "text": "retry"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            },
+            {
+              "type": "input_text",
+              "text": "[image omitted: url]"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "B",
+          "output": "32"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "first done"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "second turn"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "finished"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "sibling": {
+    "inspect": {
+      "counts": {
+        "messages": 4,
+        "user_messages": 2,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 0,
+        "tool_use": 2,
+        "tool_result": 2,
+        "tool_result_errors": 0,
+        "images": 0,
+        "invalid_tool_ids": 0
+      },
+      "loader_stats": {
+        "total_rows": 6,
+        "skipped_sidechain_or_internal": 0,
+        "siblings_added": 1,
+        "parallel_results_added": 1,
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 4
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "user",
+          "content": "read"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "sibling-B",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            },
+            {
+              "id": "sibling-A",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "sibling-A",
+          "content": "a"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "sibling-B",
+          "content": "b"
+        },
+        {
+          "role": "assistant",
+          "content": "summary"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "read"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "sibling-B",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "sibling-A",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "sibling-A",
+              "content": "a"
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "sibling-B",
+              "content": "b"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "summary"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "repair": {
+    "inspect": {
+      "counts": {
+        "messages": 5,
+        "user_messages": 3,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 1,
+        "tool_use": 3,
+        "tool_result": 3,
+        "tool_result_errors": 2,
+        "images": 0,
+        "invalid_tool_ids": 2
+      },
+      "loader_stats": {
+        "merged_same_role": 1,
+        "dropped_orphan_results": 1,
+        "repaired_dangling_calls": 2,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 5
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "output": "done"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "trailing-id",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "trailing-id",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "instructions": "Fixture rules",
+      "tools": [
+        {
+          "type": "function",
+          "name": "Match",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object",
+                "default": {
+                  "pattern": "literal"
+                }
+              },
+              "list": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "strict": false,
+          "description": "fixture"
+        }
+      ]
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "additional_tools",
+          "role": "developer",
+          "tools": [
+            {
+              "type": "function",
+              "name": "Match",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "config": {
+                    "type": "object",
+                    "default": {
+                      "pattern": "literal"
+                    }
+                  },
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "strict": false,
+              "description": "fixture"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "developer",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Fixture rules"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "output": "done"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "trailing-id",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "trailing-id",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "developer",
+          "content": "Fixture rules"
+        },
+        {
+          "role": "user",
+          "content": "start\nmore"
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nnote\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_63d50dd550224151_2e71ec8d",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            },
+            {
+              "id": "toolu_4838a0c252e24a61_a03b221c",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "content": "done"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "content": "[tool execution error]\n[migrated: tool result unavailable]"
+        },
+        {
+          "role": "user",
+          "content": "next"
+        },
+        {
+          "role": "assistant",
+          "content": "now",
+          "tool_calls": [
+            {
+              "id": "trailing-id",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "trailing-id",
+          "content": "[tool execution error]\n[migrated: tool result unavailable]"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "Match",
+            "description": "fixture",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "pattern": {
+                  "type": "string"
+                },
+                "config": {
+                  "type": "object",
+                  "default": {
+                    "pattern": "literal"
+                  }
+                },
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "start"
+            },
+            {
+              "type": "text",
+              "text": "more"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_63d50dd550224151_2e71ec8d",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_4838a0c252e24a61_a03b221c",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_4838a0c252e24a61_a03b221c",
+              "content": "done"
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_63d50dd550224151_2e71ec8d",
+              "content": "[migrated: tool result unavailable]",
+              "is_error": true
+            },
+            {
+              "type": "text",
+              "text": "next"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "now"
+            },
+            {
+              "type": "tool_use",
+              "id": "trailing-id",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id3",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "trailing-id",
+              "content": "[migrated: tool result unavailable]",
+              "is_error": true
+            }
+          ]
+        },
+        "uuid": "id4",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge",
+          "instructions": "Fixture rules"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_4838a0c252e24a61_a03b221c",
+          "output": "done"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_2e71ec8d",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "trailing-id",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "trailing-id",
+          "output": "[tool execution error]\n[migrated: tool result unavailable]"
+        }
+      }
+    ]
+  },
+  "drop": {
+    "inspect": {
+      "counts": {
+        "messages": 5,
+        "user_messages": 3,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 1,
+        "tool_use": 3,
+        "tool_result": 3,
+        "tool_result_errors": 2,
+        "images": 0,
+        "invalid_tool_ids": 2
+      },
+      "loader_stats": {
+        "merged_same_role": 1,
+        "dropped_orphan_results": 1,
+        "repaired_dangling_calls": 2,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 5
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "output": "done"
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "instructions": "Fixture rules",
+      "tools": [
+        {
+          "type": "function",
+          "name": "Match",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object",
+                "default": {
+                  "pattern": "literal"
+                }
+              },
+              "list": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "strict": false,
+          "description": "fixture"
+        }
+      ]
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "additional_tools",
+          "role": "developer",
+          "tools": [
+            {
+              "type": "function",
+              "name": "Match",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "config": {
+                    "type": "object",
+                    "default": {
+                      "pattern": "literal"
+                    }
+                  },
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "strict": false,
+              "description": "fixture"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "developer",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Fixture rules"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "output": "done"
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "developer",
+          "content": "Fixture rules"
+        },
+        {
+          "role": "user",
+          "content": "start\nmore"
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nnote\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_63d50dd550224151_a03b221c",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_63d50dd550224151_a03b221c",
+          "content": "done"
+        },
+        {
+          "role": "user",
+          "content": "next"
+        },
+        {
+          "role": "assistant",
+          "content": "now"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "Match",
+            "description": "fixture",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "pattern": {
+                  "type": "string"
+                },
+                "config": {
+                  "type": "object",
+                  "default": {
+                    "pattern": "literal"
+                  }
+                },
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "start"
+            },
+            {
+              "type": "text",
+              "text": "more"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_63d50dd550224151_a03b221c",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_63d50dd550224151_a03b221c",
+              "content": "done"
+            },
+            {
+              "type": "text",
+              "text": "next"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "now"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge",
+          "instructions": "Fixture rules"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "start"
+            },
+            {
+              "type": "input_text",
+              "text": "more"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_63d50dd550224151_a03b221c",
+          "output": "done"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "next"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "now"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "codex": {
+    "inspect": {
+      "counts": {
+        "messages": 4,
+        "user_messages": 2,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 1,
+        "thinking_unsigned": 0,
+        "tool_use": 1,
+        "tool_result": 1,
+        "tool_result_errors": 0,
+        "images": 1,
+        "invalid_tool_ids": 1
+      },
+      "loader_stats": {
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 4
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "instructions": "test"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "developer",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "test"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "developer",
+          "content": "test"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "inspect"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nshort\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_a_b_300273da",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_a_b_300273da",
+          "content": "ok"
+        },
+        {
+          "role": "assistant",
+          "content": "complete"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "inspect"
+            },
+            {
+              "type": "image",
+              "source": {
+                "type": "base64",
+                "media_type": "image/gif",
+                "data": "R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nshort\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_a_b_300273da",
+              "name": "Read",
+              "input": {
+                "pages": " ",
+                "file_path": "item"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_a_b_300273da",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok"
+                }
+              ]
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "complete"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge",
+          "instructions": "test"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chat": {
+    "inspect": {
+      "counts": {
+        "messages": 4,
+        "user_messages": 2,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 0,
+        "tool_use": 2,
+        "tool_result": 2,
+        "tool_result_errors": 0,
+        "images": 0,
+        "invalid_tool_ids": 0
+      },
+      "loader_stats": {
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 4
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "one"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "lookup"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "a",
+          "name": "Search",
+          "arguments": "{\"raw\": \"{bad json\"}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "b",
+          "name": "Count",
+          "arguments": "{\"q\": \"csv\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "a",
+          "output": "A"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "b",
+          "output": "B"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "done"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "instructions": "system"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "developer",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "system"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "one"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "lookup"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "a",
+          "name": "Search",
+          "arguments": "{\"raw\": \"{bad json\"}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "b",
+          "name": "Count",
+          "arguments": "{\"q\": \"csv\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "a",
+          "output": "A"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "b",
+          "output": "B"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "done"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "developer",
+          "content": "system"
+        },
+        {
+          "role": "user",
+          "content": "one"
+        },
+        {
+          "role": "assistant",
+          "content": "lookup",
+          "tool_calls": [
+            {
+              "id": "a",
+              "type": "function",
+              "function": {
+                "name": "Search",
+                "arguments": "{\"raw\": \"{bad json\"}"
+              }
+            },
+            {
+              "id": "b",
+              "type": "function",
+              "function": {
+                "name": "Count",
+                "arguments": "{\"q\": \"csv\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "a",
+          "content": "A"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "b",
+          "content": "B"
+        },
+        {
+          "role": "assistant",
+          "content": "done"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "one"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "lookup"
+            },
+            {
+              "type": "tool_use",
+              "id": "a",
+              "name": "Search",
+              "input": {
+                "raw": "{bad json"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "b",
+              "name": "Count",
+              "input": {
+                "q": "csv"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "a",
+              "content": "A"
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "b",
+              "content": "B"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "done"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge",
+          "instructions": "system"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "one"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "lookup"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "a",
+          "name": "Search",
+          "arguments": "{\"raw\": \"{bad json\"}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "b",
+          "name": "Count",
+          "arguments": "{\"q\": \"csv\"}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "a",
+          "output": "A"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "b",
+          "output": "B"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "done"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "signatures": {
+    "inspect": {
+      "counts": {
+        "messages": 2,
+        "user_messages": 1,
+        "assistant_messages": 1,
+        "thinking_claude_signed": 1,
+        "thinking_codex_signed": 3,
+        "thinking_unsigned": 0,
+        "tool_use": 0,
+        "tool_result": 0,
+        "tool_result_errors": 0,
+        "images": 0,
+        "invalid_tool_ids": 0
+      },
+      "loader_stats": {
+        "merged_same_role": 0,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 2
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "go"
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_1",
+          "summary": [],
+          "encrypted_content": "opaque"
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_2",
+          "summary": [],
+          "encrypted_content": "opaque2"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nplain\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnative\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "check"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "go"
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_1",
+          "summary": [],
+          "encrypted_content": "opaque"
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_2",
+          "summary": [],
+          "encrypted_content": "opaque2"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nplain\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnative\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "check"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "user",
+          "content": "go"
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nnote\n</previous_reasoning>\n\n<previous_reasoning>\nnote\n</previous_reasoning>\n\n<previous_reasoning>\nplain\n</previous_reasoning>\n\n<previous_reasoning>\nnative\n</previous_reasoning>\n\ncheck"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "go"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            },
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nnote\n</previous_reasoning>"
+            },
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nplain\n</previous_reasoning>"
+            },
+            {
+              "type": "thinking",
+              "signature": "other",
+              "thinking": "native"
+            },
+            {
+              "type": "text",
+              "text": "check"
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "go"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "reasoning",
+          "id": "rs_1",
+          "summary": [],
+          "encrypted_content": "opaque"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "reasoning",
+          "id": "rs_2",
+          "summary": [],
+          "encrypted_content": "opaque2"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nplain\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "<previous_reasoning>\nnative\n</previous_reasoning>"
+            },
+            {
+              "type": "output_text",
+              "text": "check"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "responses": {
+    "inspect": {
+      "counts": {
+        "messages": 4,
+        "user_messages": 2,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 1,
+        "thinking_unsigned": 0,
+        "tool_use": 1,
+        "tool_result": 1,
+        "tool_result_errors": 0,
+        "images": 1,
+        "invalid_tool_ids": 1
+      },
+      "loader_stats": {
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 4
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "instructions": "demo"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "developer",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "demo"
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        },
+        {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "developer",
+          "content": "demo"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "inspect"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "<previous_reasoning>\nshort\n</previous_reasoning>",
+          "tool_calls": [
+            {
+              "id": "toolu_a_b_300273da",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "toolu_a_b_300273da",
+          "content": "ok"
+        },
+        {
+          "role": "assistant",
+          "content": "complete"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "inspect"
+            },
+            {
+              "type": "image",
+              "source": {
+                "type": "base64",
+                "media_type": "image/gif",
+                "data": "R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              }
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "<previous_reasoning>\nshort\n</previous_reasoning>"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_a_b_300273da",
+              "name": "Read",
+              "input": {
+                "pages": " ",
+                "file_path": "item"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_a_b_300273da",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ok"
+                }
+              ]
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "complete"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge",
+          "instructions": "demo"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "inspect"
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "reasoning",
+          "id": "rs_demo",
+          "summary": [],
+          "encrypted_content": "opaque-data"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "toolu_a_b_300273da",
+          "name": "Read",
+          "arguments": "{\"pages\": \" \", \"file_path\": \"item\"}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "toolu_a_b_300273da",
+          "output": "ok"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "complete"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "empty": {
+    "inspect": {
+      "counts": {
+        "messages": 0,
+        "user_messages": 0,
+        "assistant_messages": 0,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 0,
+        "tool_use": 0,
+        "tool_result": 0,
+        "tool_result_errors": 0,
+        "images": 0,
+        "invalid_tool_ids": 0
+      },
+      "loader_stats": {}
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      }
+    ]
+  },
+  "truncated": {
+    "inspect": {
+      "counts": {
+        "messages": 4,
+        "user_messages": 2,
+        "assistant_messages": 2,
+        "thinking_claude_signed": 0,
+        "thinking_codex_signed": 0,
+        "thinking_unsigned": 0,
+        "tool_use": 2,
+        "tool_result": 2,
+        "tool_result_errors": 0,
+        "images": 0,
+        "invalid_tool_ids": 0
+      },
+      "loader_stats": {
+        "total_rows": 6,
+        "skipped_sidechain_or_internal": 0,
+        "siblings_added": 1,
+        "parallel_results_added": 1,
+        "merged_same_role": 1,
+        "dropped_orphan_results": 0,
+        "repaired_dangling_calls": 0,
+        "dropped_empty_messages": 0,
+        "canonical_messages": 4
+      }
+    },
+    "to-responses": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": true,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075"
+    },
+    "lite": {
+      "model": "gpt-6.3-astra",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      ],
+      "store": false,
+      "stream": true,
+      "parallel_tool_calls": false,
+      "text": {
+        "verbosity": "low"
+      },
+      "reasoning": {
+        "effort": "high",
+        "context": "all_turns"
+      },
+      "include": [
+        "reasoning.encrypted_content"
+      ],
+      "prompt_cache_key": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+      "client_metadata": {
+        "ws_request_header_x_openai_internal_codex_responses_lite": "true"
+      }
+    },
+    "to-chat": {
+      "model": "gpt-6.3-astra",
+      "messages": [
+        {
+          "role": "user",
+          "content": "read"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "sibling-B",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            },
+            {
+              "id": "sibling-A",
+              "type": "function",
+              "function": {
+                "name": "Read",
+                "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "sibling-A",
+          "content": "a"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "sibling-B",
+          "content": "b"
+        },
+        {
+          "role": "assistant",
+          "content": "summary"
+        }
+      ],
+      "stream": true,
+      "reasoning_effort": "high"
+    },
+    "to-claude": [
+      {
+        "parentUuid": null,
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "read"
+            }
+          ]
+        },
+        "uuid": "id0",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id0",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "sibling-B",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "sibling-A",
+              "name": "Read",
+              "input": {
+                "file_path": "fixture.txt"
+              }
+            }
+          ],
+          "id": "m1",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id1",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id1",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "sibling-A",
+              "content": "a"
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "sibling-B",
+              "content": "b"
+            }
+          ]
+        },
+        "uuid": "id2",
+        "timestamp": "<now>"
+      },
+      {
+        "parentUuid": "id2",
+        "isSidechain": false,
+        "userType": "external",
+        "cwd": ".",
+        "sessionId": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+        "version": "jsonl_bridge-1.0",
+        "type": "assistant",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "summary"
+            }
+          ],
+          "id": "m3",
+          "type": "message",
+          "model": "claude-opus-5-5"
+        },
+        "uuid": "id3",
+        "timestamp": "<now>"
+      }
+    ],
+    "to-rollout": [
+      {
+        "timestamp": "<now>",
+        "type": "session_meta",
+        "payload": {
+          "id": "5430a5d1-1f25-485b-846d-f49f23ef3075",
+          "timestamp": "<now>",
+          "cwd": ".",
+          "originator": "jsonl_bridge"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "read"
+            }
+          ]
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "sibling-B",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call",
+          "call_id": "sibling-A",
+          "name": "Read",
+          "arguments": "{\"file_path\": \"fixture.txt\", \"pages\": \"\", \"offset\": 1000000}"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "sibling-A",
+          "output": "a"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "function_call_output",
+          "call_id": "sibling-B",
+          "output": "b"
+        }
+      },
+      {
+        "timestamp": "<now>",
+        "type": "response_item",
+        "payload": {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "summary"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
