@@ -1,0 +1,27 @@
+{
+  "name": "byeclaude-workspace",
+  "private": true,
+  "version": "0.1.0-rc.1",
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/finalize.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run lint && npm run build && npm test",
+    "guard": "node scripts/scan-staged.mjs",
+    "prepare": "node scripts/hooks.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

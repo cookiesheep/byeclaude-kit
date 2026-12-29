@@ -1,0 +1,29 @@
+{
+  "name": "byeclaude-kit",
+  "version": "0.1.0-rc.1",
+  "description": "Local-first Claude migration, recovery verification, license checks and private receipts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "cookiesheep",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cookiesheep/byeclaude-kit.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/cookiesheep/byeclaude-kit",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "bin": {
+    "byeclaude-kit": "dist/cli/src/main.js",
+    "byeclaude": "dist/cli/src/main.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
