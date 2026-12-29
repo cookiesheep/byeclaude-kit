@@ -1,6 +1,6 @@
 {
   "name": "byeclaude-kit",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0",
   "description": "Local-first Claude migration, recovery verification, license checks and private receipts.",
   "type": "module",
   "license": "MIT",
@@ -25,5 +25,18 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "opencode",
+    "migration",
+    "agent-skills",
+    "mcp",
+    "mitnc",
+    "cli"
+  ],
+  "bugs": {
+    "url": "https://github.com/cookiesheep/byeclaude-kit/issues"
   }
 }

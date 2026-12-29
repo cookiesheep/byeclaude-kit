@@ -55,6 +55,37 @@ it.each(['docs/jsonl_bridge.py', 'nested/JSONL_BRIDGE.PY', 'docs/开发进度与
     expect(scan().stderr).toContain('protected filename')
   })
 
+it.each(['RATE_SECRET','BYECLAUDE_SITE_SECRET','SITE_KEYS'])('protects static %s assignments but accepts runtime references', key => {
+  const marker = 'not-for-publication-'.repeat(2)
+  stage('worker.ts', key + ': process.env.' + key)
+  expect(scan().status).toBe(0)
+  for (const value of [marker, JSON.stringify(marker), ...(key === 'SITE_KEYS'
+    ? [JSON.stringify({ sample_site: marker }), JSON.stringify(JSON.stringify({ sample_site: marker }))] : [])]) {
+    stage('worker.ts', key + ' = ' + value)
+    const result = scan()
+    expect(result.status).toBe(1)
+    expect(result.stdout + result.stderr).not.toContain(marker)
+  }
+})
+
+it('finds a protected filename even after a later commit removes it', () => {
+  // Isolated synthetic Git objects. No secrets, transcripts, hooks or network.
+  stage('output/transient.txt', 'synthetic')
+  git('config', 'user.name', 'Synthetic')
+  git('config', 'user.email', 'fixture@example.invalid')
+  git('config', 'commit.gpgsign', 'false')
+  git('config', 'core.hooksPath', 'empty-hooks')
+  git('commit', '-qm', 'test: transient fixture')
+  git('rm', '-q', '--cached', 'output/transient.txt')
+  stage('okay.md', 'public')
+  git('commit', '-qm', 'test: sanitized fixture')
+  expect(scan('--all').status).toBe(0)
+  const history = scan('--history')
+  expect(history.status).toBe(1)
+  expect(history.stderr).toContain('protected filename')
+  expect(history.stderr).not.toContain('transient')
+})
+
 it('rejects a staged symlink without following the target', () => {
   stage('base', 'ordinary text')
   const hash = git('rev-parse', ':base')

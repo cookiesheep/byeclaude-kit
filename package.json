@@ -1,7 +1,7 @@
 {
   "name": "byeclaude-workspace",
   "private": true,
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0",
   "type": "module",
   "engines": {
     "node": ">=24.14.0"
@@ -22,7 +22,12 @@
     "test:workerd": "npm exec --yes --package=wrangler@4.177.0 -- node scripts/verify-workerd.mjs",
     "verify": "npm run typecheck && npm run lint && npm run build && npm test && npm run test:observatory",
     "guard": "node scripts/scan-staged.mjs",
-    "prepare": "node scripts/hooks.mjs"
+    "prepare": "node scripts/hooks.mjs",
+    "guard:history": "node scripts/scan-staged.mjs --history",
+    "test:codex": "node scripts/verify-codex.mjs",
+    "ci:codex": "node scripts/ci-codex.mjs",
+    "preflight": "npm run build:cli && node scripts/preflight.mjs",
+    "example:receipt": "node scripts/receipt-example.mjs"
   },
   "devDependencies": {
     "@types/node": "24",

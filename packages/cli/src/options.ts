@@ -132,7 +132,7 @@ export const helpText = [
   '',
   'byeclaude-kit [command] [options]    alias: byeclaude',
   'Run without arguments in a terminal for the four-step guide.',
-  'Migrations, Shield and recovery preview changes. Add --apply to write.',
+  'Migrate, Shield, recover and revert default to --dry-run. Add --apply to write.',
   '',
   '  migrate    --to codex,gemini,cursor,opencode,claude    (default codex)',
   '             --source session.jsonl ...  --archive export.zip ...  --out DIR',

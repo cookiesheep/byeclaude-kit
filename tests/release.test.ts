@@ -1,0 +1,62 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { expect, it } from 'vitest'
+import { parseOptions, migration, protection, profile } from '../packages/cli/src/options.js'
+import { receiptSvg } from '../packages/cli/src/receipt.js'
+import { VERSION } from '../packages/core/src/version.js'
+
+const files = ['README.md','README.zh-CN.md','docs/migration.md','docs/shield.md','docs/observatory.md']
+const read = (path: string) => readFileSync(path,'utf8').replaceAll('\r\n','\n')
+const scripts = JSON.parse(read('package.json')).scripts as Record<string,string>
+const homes = profile({ home:resolve('synthetic-home'),project:resolve('synthetic-project') })
+
+it.each(files)('validates local links and parses every CLI example in %s without invoking it', file => {
+  const body = read(file)
+  expect(body.match(/^```/gm)!.length % 2).toBe(0)
+  for (const [,target,image] of body.matchAll(/\]\(([^)\s]+)\)|<img [^>]*?src="([^"]+)"/g)) {
+    const link = target ?? image
+    if (!link || link.startsWith('#')) continue
+    const path = link.replace(/^https:\/\/github\.com\/cookiesheep\/byeclaude-kit\/blob\/main\//,'')
+    if (/^https:\/\//.test(path) || /^http:\/\/127\.0\.0\.1:43103(?:\/|$)/.test(path)) continue
+    expect(existsSync(resolve(dirname(file),path.split('#')[0]!)),path).toBe(true)
+  }
+  for (const [,script] of body.matchAll(/^npm run ([\w:-]+)/gm)) expect(scripts[script!]).toBeTruthy()
+  const commands = Array.from(body.matchAll(/^byeclaude(?:-kit)? (.+)$/gm))
+  expect(commands.length).toBeGreaterThan(0)
+  for (const [,line] of commands) {
+    const argv = line!.match(/"[^"]*"|\S+/g)!.map(token => token.replace(/^"|"$/g,''))
+    const { command, v } = parseOptions(argv,false)
+    if (command === 'migrate') migration(homes,v)
+    if (command === 'shield') protection(homes,v)
+  }
+})
+
+it('keeps both quickstarts consistent with the package, receipt renderer and pinned release', () => {
+  const guide = (file: string) => Array.from(read(file).matchAll(/```sh\n([\s\S]+?)```/g), m => m[1])
+  expect(guide(files[0]!)).toEqual(guide(files[1]!))
+  const svg = receiptSvg({ sessions:12, skills:4, mcp:2, memoryChars:18360, coveredLines:720 },'preview')
+  expect(read('docs/receipt.svg').trim()).toBe(svg)
+  const pkg = JSON.parse(read('packages/cli/package.json'))
+  expect(pkg.version).toBe(VERSION)
+  expect(new Set(Object.values(pkg.bin))).toEqual(new Set(['dist/cli/src/main.js']))
+  expect(Object.keys(pkg.bin).sort()).toEqual(['byeclaude','byeclaude-kit'])
+  for (const file of files.slice(0,2)) {
+    expect(read(file)).toContain('v' + VERSION + '-rc.1')
+    expect(read(file)).toContain('docs/receipt.svg')
+  }
+})
+
+it('rejects stale pack files, protected names, opaque bytes and embedded credentials', () => {
+  const program = [
+    "import assert from 'node:assert/strict'",
+    "import { assertPaths, checkContent } from './scripts/package-contents.mjs'",
+    "assert.throws(() => assertPaths(['entry.js','leftover.js'],['entry.js']))",
+    "assert.throws(() => assertPaths([],['entry.js']))",
+    "assert.throws(() => checkContent('dist/.env.backup',Buffer.from('fixture')))",
+    "assert.throws(() => checkContent('dist/a.js',Buffer.from([0,1,2])))",
+    "assert.throws(() => checkContent('dist/a.js',Buffer.from('ghp' + '_' + 'X'.repeat(36))))",
+    "checkContent('dist/a.js',Buffer.from('export const value = 1'))",
+  ]
+  execFileSync(process.execPath,['--input-type=module','-'],{input:program.join('\n'),stdio:'pipe',windowsHide:true})
+})
